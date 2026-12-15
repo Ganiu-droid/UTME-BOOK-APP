@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SCIENCE SQUARE TUTORIALS - Mathematics Part V (Statistics)</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- MathJax for crisp mathematical equations & fractions -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    
+    <style>
+        :root {
+            --brand-primary: #0f294a;
+            --brand-secondary: #1d4ed8;
+            --brand-accent: #f59e0b;
+            --bg-surface: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-surface);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Prevent MathJax & long equations from overflowing on narrow screens */
+        mjx-container {
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            vertical-align: middle;
+        }
+
+        /* Branded Header Styling */
+        .brand-header {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, #1e3a8a 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--brand-accent);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .phone-badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .subject-banner {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* Card & Layout Enhancements */
+        .quiz-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            background: #ffffff;
+        }
+
+        /* Option Buttons */
+        .option-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            text-align: left;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.85rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background-color: #ffffff;
+            color: #1e293b;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--brand-secondary);
+            background-color: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .option-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 8px;
+            background-color: #f1f5f9;
+            color: #475569;
+            font-weight: 700;
+            margin-right: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        /* Active Selection State (During Quiz) */
+        .option-btn.selected {
+            border-color: var(--brand-secondary);
+            background-color: #dbeafe;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+
+        .option-btn.selected .option-badge {
+            background-color: var(--brand-secondary);
+            color: #ffffff;
+        }
+
+        /* Review Mode States */
+        .option-btn.review-correct {
+            border-color: #16a34a !important;
+            background-color: #dcfce7 !important;
+            color: #14532d !important;
+            font-weight: 600;
+        }
+
+        .option-btn.review-correct .option-badge {
+            background-color: #16a34a !important;
+            color: #ffffff !important;
+        }
+
+        .option-btn.review-wrong {
+            border-color: #dc2626 !important;
+            background-color: #fee2e2 !important;
+            color: #7f1d1d !important;
+            font-weight: 600;
+        }
+
+        .option-btn.review-wrong .option-badge {
+            background-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 0.95;
+        }
+
+        /* Question Navigator Grid */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        @media (min-width: 576px) and (max-width: 991px) {
+            .nav-grid {
+                grid-template-columns: repeat(10, 1fr);
+            }
+        }
+
+        .grid-btn {
+            aspect-ratio: 1 / 1;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            padding: 0;
+        }
+
+        .grid-btn:hover {
+            border-color: var(--brand-secondary);
+            background-color: #e2e8f0;
+        }
+
+        /* Answered State in Grid */
+        .grid-btn.answered {
+            background-color: #2563eb;
+            border-color: #1d4ed8;
+            color: #ffffff;
+        }
+
+        /* Review Mode Grid Colors */
+        .grid-btn.review-pass {
+            background-color: #16a34a !important;
+            border-color: #15803d !important;
+            color: #ffffff !important;
+        }
+
+        .grid-btn.review-fail {
+            background-color: #dc2626 !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+
+        /* Active Question Indicator in Grid */
+        .grid-btn.active-q {
+            outline: 3px solid var(--brand-accent);
+            outline-offset: 2px;
+            transform: scale(1.06);
+            z-index: 2;
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            background-color: #f8fafc;
+            border-left: 5px solid var(--brand-secondary);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Score Card Styling */
+        .score-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+
+        /* Study Note Landing Cards */
+        .note-section-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            background-color: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+        }
+
+        .note-section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 41, 74, 0.06);
+        }
+
+        .note-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .note-list li {
+            margin-bottom: 0.5rem;
+            line-height: 1.55;
+        }
+
+        /* Diagram Containers */
+        .diagram-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 0.85rem;
+            margin-top: 0.85rem;
+            text-align: center;
+        }
+
+        .diagram-box svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .question-diagram-wrapper {
+            background-color: #f8fafc;
+            border: 1px dashed #94a3b8;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+            text-align: center;
+        }
+
+        .question-diagram-wrapper svg {
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* =========================================================
+           JAMB UTME CBT EXAM DISPLAY STYLING
+           ========================================================= */
+        .jamb-cbt-shell {
+            background-color: #eef2f6;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .jamb-topbar {
+            background: linear-gradient(90deg, #065f46 0%, #047857 100%);
+            color: #ffffff;
+            padding: 0.65rem 1.25rem;
+            border-bottom: 3px solid #fbbf24;
+        }
+
+        .jamb-subject-tab {
+            background-color: #ffffff;
+            color: #065f46;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 0.4rem 1rem;
+            border-radius: 6px 6px 0 0;
+            border-bottom: 3px solid #fbbf24;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            letter-spacing: 0.3px;
+        }
+
+        .jamb-timer-box {
+            background-color: #022c22;
+            border: 1px solid #34d399;
+            color: #fef08a;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 800;
+            font-size: 1.15rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+
+        .jamb-timer-box.timer-warning {
+            background-color: #7f1d1d;
+            border-color: #f87171;
+            color: #ffffff;
+            animation: pulseTimer 1s infinite;
+        }
+
+        @keyframes pulseTimer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .jamb-question-pane {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        .jamb-q-header {
+            background-color: #f1f5f9;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 0.65rem 1.1rem;
+            border-radius: 8px 8px 0 0;
+        }
+
+        /* JAMB Radio-Style Option Rows */
+        .jamb-option-btn {
+            display: flex;
+            align-items: flex-start;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            margin-bottom: 0.6rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #0f172a;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.45;
+            word-break: break-word;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .jamb-option-btn:hover:not(:disabled) {
+            background-color: #ecfdf5;
+            border-color: #059669;
+        }
+
+        .jamb-radio-circle {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            border-radius: 50%;
+            border: 2px solid #64748b;
+            margin-right: 0.65rem;
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .jamb-option-letter {
+            font-weight: 800;
+            margin-right: 0.5rem;
+            color: #0f172a;
+        }
+
+        .jamb-option-btn.selected {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.selected .jamb-radio-circle {
+            border-color: #16a34a;
+            background-color: #16a34a;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        .jamb-option-btn.review-correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.review-correct .jamb-radio-circle {
+            border-color: #16a34a;
+            background-color: #16a34a;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        .jamb-option-btn.review-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.review-wrong .jamb-radio-circle {
+            border-color: #dc2626;
+            background-color: #dc2626;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        /* JAMB Question Number Palette Grid (Desktop, Tablet & Mobile) */
+        .jamb-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 6px;
+            max-height: 290px;
+            overflow-y: auto;
+            padding: 6px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        @media (min-width: 576px) and (max-width: 991.98px) {
+            .jamb-nav-grid {
+                grid-template-columns: repeat(10, minmax(0, 1fr));
+                gap: 6px;
+            }
+        }
+
+        /* Small-Screen Responsive Adjustments */
+        @media (max-width: 575.98px) {
+            .brand-header h1 {
+                font-size: 1.05rem;
+            }
+            .phone-badge {
+                font-size: 0.82rem;
+                padding: 0.3rem 0.75rem;
+            }
+            #subjectHeading {
+                font-size: 0.95rem;
+                line-height: 1.35;
+            }
+            .jamb-topbar {
+                padding: 0.6rem 0.85rem;
+            }
+            .jamb-timer-box {
+                font-size: 0.98rem;
+                padding: 0.25rem 0.6rem;
+            }
+            .jamb-subject-tab {
+                font-size: 0.75rem;
+                padding: 0.35rem 0.7rem;
+            }
+            .jamb-nav-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 5px;
+                max-height: 220px;
+            }
+            .jamb-grid-btn {
+                height: 34px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .jamb-grid-btn {
+            width: 100%;
+            height: 36px;
+            border: 1.5px solid #94a3b8;
+            border-radius: 5px;
+            background-color: #ffffff;
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .jamb-grid-btn:hover {
+            border-color: #059669;
+            background-color: #f0fdf4;
+        }
+
+        .jamb-grid-btn.answered {
+            background-color: #16a34a;
+            border-color: #15803d;
+            color: #ffffff;
+        }
+
+        .jamb-grid-btn.review-pass {
+            background-color: #16a34a !important;
+            border-color: #14532d !important;
+            color: #ffffff !important;
+        }
+
+        .jamb-grid-btn.review-fail {
+            background-color: #dc2626 !important;
+            border-color: #991b1b !important;
+            color: #ffffff !important;
+        }
+
+        .jamb-grid-btn.active-q {
+            outline: 2.5px solid #f59e0b;
+            outline-offset: 1px;
+            box-shadow: 0 0 0 2px #0f172a;
+            z-index: 2;
+        }
+
+        .kbd-hint {
+            font-size: 0.72rem;
+            background-color: #e2e8f0;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-family: monospace;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BRANDED HEADER -->
+    <header class="brand-header py-3">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
+                <div>
+                    <h1 class="h4 fw-extrabold mb-0 tracking-tight">
+                        <i class="bi bi-mortarboard-fill text-warning me-2"></i>THE SCIENCE SQUARE TUTORIALS
+                    </h1>
+                    <small class="text-white-50">Excellence in Science &amp; Examination Preparation</small>
+                </div>
+                <div class="phone-badge">
+                    <i class="bi bi-telephone-fill text-warning"></i>
+                    <span>08137450840</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SUBJECT & TOPIC HEADING BAR -->
+    <div class="subject-banner py-3 mb-3 mb-md-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+                <div class="w-100">
+                    <span class="badge bg-primary text-uppercase mb-1" id="modeBadge">Topic Selection &amp; Study Guide</span>
+                    <h2 class="h5 fw-bold text-dark mb-1" id="subjectHeading">SUBJECT: MATHEMATICS — PART V: STATISTICS</h2>
+                    <p class="text-muted small mb-0" id="topicHeading">Select a section below to study its key points, diagrams, and take the CBT assessment</p>
+                </div>
+                <div class="d-flex align-items-center justify-content-between justify-content-md-end gap-2 flex-wrap w-100 w-md-auto pt-2 pt-md-0 border-top border-md-0">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <!-- Quick switch topic button -->
+                        <button type="button" id="switchTopicBtn" class="btn btn-outline-dark btn-sm fw-semibold rounded-pill px-3 d-none">
+                            <i class="bi bi-collection me-1"></i> Change Section
+                        </button>
+                        <!-- Quick toggle back to Study Notes while in Quiz Mode -->
+                        <button type="button" id="viewNotesBtn" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3 d-none">
+                            <i class="bi bi-book-half me-1"></i> Study Notes
+                        </button>
+                        <!-- Progress History Button -->
+                        <button type="button" id="openHistoryBtn" class="btn btn-outline-success btn-sm fw-semibold rounded-pill px-3">
+                            <i class="bi bi-clock-history me-1"></i> Progress (<span id="savedAttemptsBadge">0</span>)
+                        </button>
+                    </div>
+                    <div class="text-start text-md-end ms-md-2" id="progressWrapper">
+                        <span class="d-block small text-muted fw-semibold" style="font-size: 0.72rem;">Quiz Status</span>
+                        <span class="fw-bold text-primary fs-6" id="answeredCounter">0 / 12 Answered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOPIC SELECTOR & KEY POINT STUDY NOTES LANDING VIEW -->
+    <section id="studyNotesSection" class="container flex-grow-1 pb-5">
+        <!-- Student Profile & Saved Device Progress Summary Bar -->
+        <div id="progressOverviewBanner" class="quiz-card p-3 p-md-4 mb-4 border-start border-4 border-success">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <div class="note-icon-box bg-success-subtle text-success flex-shrink-0">
+                            <i class="bi bi-person-check-fill"></i>
+                        </div>
+                        <div>
+                            <h4 class="h6 fw-extrabold text-dark mb-0">Candidate Profile &amp; Device Progress</h4>
+                            <small class="text-muted" id="lastStudentGreeting">Enter your name once below to personalize your exam &amp; save progress.</small>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <div class="input-group input-group-sm flex-grow-1">
+                            <span class="input-group-text bg-light fw-bold text-dark">
+                                <i class="bi bi-person-fill text-success me-1"></i>Name
+                            </span>
+                            <input type="text" id="candidateNameInput" class="form-control fw-semibold" placeholder="Enter full name (e.g., Adewale Samuel)">
+                        </div>
+                        <button type="button" id="saveCandidateNameBtn" class="btn btn-success btn-sm fw-bold px-3 py-2 py-sm-1 flex-shrink-0">
+                            Save Name
+                        </button>
+                    </div>
+                    <div class="invalid-feedback d-block small text-danger fw-semibold d-none" id="candidateNameError">
+                        Please enter your full name before starting or submitting the quiz.
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-2 text-center">
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Attempts</small>
+                                <span class="fw-extrabold text-dark fs-6" id="statTotalAttempts">0</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Avg Score</small>
+                                <span class="fw-extrabold text-primary fs-6" id="statAvgScore">0%</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Best Score</small>
+                                <span class="fw-extrabold text-success fs-6" id="statBestScore">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Topic Selector Bar + Randomized Exam Generator -->
+        <div class="quiz-card p-4 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                <div>
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-bold px-3 py-1 rounded-pill mb-1">
+                        <i class="bi bi-ui-checks-grid me-1"></i> STEP 1: CHOOSE A SECTION OR RANDOMIZED EXAM
+                    </span>
+                    <h3 class="h5 fw-extrabold text-dark mb-0" id="selectorHeading">Part V: Statistics (60 Questions)</h3>
+                </div>
+                <span class="text-muted small fw-semibold" id="totalBankSummary"><i class="bi bi-check2-circle text-success me-1"></i>Total Bank Questions</span>
+            </div>
+
+            <div id="topicSelectorGrid" class="row g-2 mb-3">
+                <!-- Dynamically populated topic selector cards -->
+            </div>
+
+            <!-- Randomized Multi-Topic Exam Generator Card -->
+            <div class="p-3 p-md-4 rounded-4 border border-2 border-warning-subtle" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);">
+                <div class="row align-items-center g-3">
+                    <div class="col-lg-6">
+                        <span class="badge bg-dark text-warning fw-bold px-2 py-1 rounded-pill mb-1">
+                            <i class="bi bi-shuffle me-1"></i> EXAM SIMULATOR MODE
+                        </span>
+                        <h4 class="h6 fw-extrabold text-dark mb-1">Randomized Cross-Topic Question Generator</h4>
+                        <p class="text-secondary small mb-0">
+                            Randomly shuffles questions and answer options across <strong>all sections</strong> in the question bank. Ideal for mock exam practice!
+                        </p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-lg-end gap-2">
+                            <div class="input-group w-100" style="max-width: 100%;">
+                                <label class="input-group-text bg-white fw-semibold small" for="randomCountSelect">Questions:</label>
+                                <select id="randomCountSelect" class="form-select fw-bold text-dark">
+                                    <option value="10">10 Questions</option>
+                                    <option value="15">15 Questions</option>
+                                    <option value="20" selected>20 Questions</option>
+                                    <option value="30">30 Questions</option>
+                                    <option value="45">45 Questions</option>
+                                    <option value="ALL">All Available (60)</option>
+                                </select>
+                            </div>
+                            <button type="button" id="startRandomQuizBtn" class="btn btn-dark fw-bold px-4 py-2 rounded-3 shadow-sm flex-shrink-0">
+                                <i class="bi bi-shuffle text-warning me-1"></i> Start Random Set
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selected Topic Key Point Study Notes -->
+        <div class="quiz-card p-3 p-sm-4 p-md-5 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 pb-4 mb-4 border-bottom">
+                <div>
+                    <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill mb-2">
+                        <i class="bi bi-journal-bookmark-fill me-1"></i> STEP 2: KEY POINT REVISION NOTES &amp; DIAGRAMS
+                    </span>
+                    <h3 class="h5 h4-md fw-extrabold text-dark mb-1" id="noteTopicTitle">Section 1: Separation of Mixtures and Purification</h3>
+                    <p class="text-muted small mb-0" id="noteTopicSubtitle">Review these key thermal formulas, calibration rules, and diagrams before starting your assessment.</p>
+                </div>
+                <div class="flex-shrink-0">
+                    <button type="button" id="startQuizTopBtn" class="btn btn-primary w-100 w-md-auto px-4 py-3 fw-bold rounded-3 shadow-sm">
+                        Proceed to CBT Quiz <i class="bi bi-arrow-right-circle-fill ms-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Study Note Cards for the Active Topic -->
+            <div id="topicNotesContainer" class="row g-3 g-md-4">
+                <!-- Dynamically injected study note cards -->
+            </div>
+
+            <!-- Bottom Call-to-Action Banner -->
+            <div class="mt-4 pt-4 border-top d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-3 bg-light p-3 p-md-4 rounded-4">
+                <div>
+                    <h5 class="h6 fw-bold text-dark mb-1" id="bottomCtaTitle">Ready for the quiz on this section?</h5>
+                    <p class="text-muted small mb-0">You can switch sections or return to these study notes and diagrams at any time.</p>
+                </div>
+                <button type="button" id="startQuizBottomBtn" class="btn btn-success px-4 py-3 fw-bold rounded-3 shadow-sm flex-shrink-0">
+                    Start Quiz Now <i class="bi bi-play-fill ms-1"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN JAMB UTME CBT EXAM CONTAINER (Hidden until student proceeds from study notes) -->
+    <main id="quizMainSection" class="container flex-grow-1 pb-5 d-none">
+        <div class="jamb-cbt-shell">
+            <!-- JAMB CBT TOP CONTROL BAR -->
+            <div class="jamb-topbar">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+                    <div class="d-flex align-items-center gap-2 gap-sm-3">
+                        <div class="bg-white text-success rounded-circle d-flex align-items-center justify-content-center fw-bold flex-shrink-0" style="width: 34px; height: 34px;">
+                            <i class="bi bi-person-badge-fill fs-6"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="fw-bold small text-uppercase text-warning" style="letter-spacing: 0.4px; font-size: 0.72rem;">UTME COMPUTER-BASED TEST (CBT)</div>
+                            <div class="fw-semibold small text-white text-break" id="jambCandidateLabel">Candidate: Practice Mode &bull; <span id="jambSectionLabel">Section 1</span></div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between justify-content-md-end gap-2 w-100 w-md-auto pt-1 pt-md-0 border-top border-success-subtle border-md-0">
+                        <!-- Built-in JAMB On-Screen Calculator Button -->
+                        <button type="button" id="openCalcBtn" class="btn btn-light btn-sm fw-bold text-dark px-2 px-sm-3" title="Open UTME Calculator">
+                            <i class="bi bi-calculator-fill text-success me-1"></i> Calculator
+                        </button>
+
+                        <!-- Countdown Timer -->
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="small fw-semibold text-white-50">Time:</span>
+                            <div id="jambTimerDisplay" class="jamb-timer-box">00:08:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subject Tab Strip -->
+                <div class="mt-2 pt-1 d-flex justify-content-between align-items-end">
+                    <div class="jamb-subject-tab" id="jambSubjectTab">
+                        <i class="bi bi-journal-check"></i> MATHEMATICS (PART V)
+                    </div>
+                    <small class="text-white-50 d-none d-md-inline">
+                        Keyboard Shortcuts: <span class="badge bg-dark text-warning">A</span> <span class="badge bg-dark text-warning">B</span> <span class="badge bg-dark text-warning">C</span> <span class="badge bg-dark text-warning">D</span> to Answer &bull; <span class="badge bg-dark text-warning">P</span> Prev &bull; <span class="badge bg-dark text-warning">N</span> Next
+                    </small>
+                </div>
+            </div>
+
+            <!-- JAMB CBT BODY (TWO-COLUMN EXAM WORKSPACE) -->
+            <div class="p-2 p-sm-3 p-md-4">
+                <div class="row g-3">
+                    <!-- LEFT COLUMN: QUESTION PANE -->
+                    <div class="col-lg-8">
+                        <div class="jamb-question-pane h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <!-- Question Header Strip -->
+                                <div class="jamb-q-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="fw-extrabold text-dark fs-6" id="questionNumberBadge">
+                                            Question 1 of 12
+                                        </span>
+                                        <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle px-2 py-1 d-none" id="questionSourceTopicBadge">
+                                            Section
+                                        </span>
+                                    </div>
+                                    <span id="reviewStatusBadge" class="badge d-none px-3 py-1"></span>
+                                </div>
+
+                                <!-- Question Prompt & Options Body -->
+                                <div class="p-3 p-md-4">
+                                    <h3 class="h6 h5-md fw-bold text-dark lh-base mb-3" id="questionText">
+                                        Loading question...
+                                    </h3>
+
+                                    <!-- Optional Question Diagram Container -->
+                                    <div id="questionDiagramContainer" class="question-diagram-wrapper d-none"></div>
+
+                                    <!-- JAMB Radio Options Container -->
+                                    <div id="optionsContainer" class="mt-3">
+                                        <!-- Dynamically injected radio-style option rows -->
+                                    </div>
+
+                                    <!-- Hidden Explanation Box (Revealed in Review Mode) -->
+                                    <div id="explanationBox" class="explanation-box d-none">
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <i class="bi bi-lightbulb-fill text-warning fs-5"></i>
+                                            <h6 class="fw-bold mb-0 text-dark">Answer &amp; Worked Solution</h6>
+                                        </div>
+                                        <p class="mb-0 text-secondary small lh-base" id="explanationText"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- JAMB Bottom Control Footer -->
+                            <div class="bg-light border-top p-2 p-sm-3 d-flex flex-wrap justify-content-between align-items-center gap-2 rounded-bottom">
+                                <div class="d-flex gap-2 flex-grow-1 flex-sm-grow-0">
+                                    <button type="button" id="prevBtn" class="btn btn-secondary fw-bold px-3 px-md-4 flex-fill flex-sm-grow-0">
+                                        <i class="bi bi-caret-left-fill me-1"></i> Prev <span class="kbd-hint ms-1 d-none d-sm-inline">P</span>
+                                    </button>
+                                    <button type="button" id="nextBtn" class="btn btn-success fw-bold px-3 px-md-4 flex-fill flex-sm-grow-0">
+                                        Next <i class="bi bi-caret-right-fill ms-1"></i> <span class="kbd-hint ms-1 d-none d-sm-inline">N</span>
+                                    </button>
+                                </div>
+
+                                <button type="button" id="clearChoiceBtn" class="btn btn-outline-secondary btn-sm fw-semibold w-100 w-sm-auto">
+                                    <i class="bi bi-eraser me-1"></i> Clear Choice
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: JAMB QUESTION PALETTE & SUBMIT -->
+                    <div class="col-lg-4">
+                        <div class="jamb-question-pane p-3 sticky-lg-top" style="top: 16px; z-index: 10;">
+                            <!-- SCORE CARD (Hidden until submitted) -->
+                            <div id="scoreCard" class="score-card mb-3 d-none">
+                                <div class="text-center border-bottom pb-2 mb-2">
+                                    <span class="badge bg-success text-white px-3 py-1 rounded-pill mb-1">
+                                        <i class="bi bi-check-circle-fill me-1"></i> UTME RESULT SLIP
+                                    </span>
+                                    <h5 class="fw-bold text-dark mb-0 mt-1" id="studentNameDisplay">Student Name</h5>
+                                    <small class="text-muted d-block" id="scoreSubjectTopic">Chemistry — Part One</small>
+                                </div>
+
+                                <div class="row text-center g-2 mb-2">
+                                    <div class="col-6">
+                                        <div class="p-2 bg-white rounded-3 border">
+                                            <small class="text-muted d-block fw-semibold">Raw Score</small>
+                                            <span class="fs-4 fw-extrabold text-success" id="actualScoreText">0/20</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-2 bg-white rounded-3 border">
+                                            <small class="text-muted d-block fw-semibold">Percentage</small>
+                                            <span class="fs-4 fw-extrabold text-dark" id="percentageText">0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-1">
+                                    <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                        <span>Performance</span>
+                                        <span id="gradeRemarkText" class="text-success">Pending</span>
+                                    </div>
+                                    <div class="progress" style="height: 12px; border-radius: 50px;">
+                                        <div id="scoreProgressBar" class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Palette Header -->
+                            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                                <h6 class="fw-extrabold mb-0 text-dark text-uppercase">
+                                    <i class="bi bi-grid-3x3-gap-fill text-success me-1"></i> Question Palette
+                                </h6>
+                                <span class="badge bg-dark text-white" id="totalQuestionsBadge">1 - 20</span>
+                            </div>
+
+                            <!-- JAMB Palette Color Key -->
+                            <div id="quizLegend" class="d-flex flex-wrap gap-2 small text-muted mb-2 pb-2 border-bottom" style="font-size: 0.78rem;">
+                                <span><i class="bi bi-square-fill text-success me-1"></i>Attempted</span>
+                                <span><i class="bi bi-square border border-secondary me-1"></i>Unattempted</span>
+                                <span><i class="bi bi-square-fill text-warning me-1"></i>Current</span>
+                            </div>
+
+                            <div id="reviewLegend" class="d-none d-flex flex-wrap gap-2 small text-muted mb-2 pb-2 border-bottom" style="font-size: 0.78rem;">
+                                <span><i class="bi bi-square-fill text-success me-1"></i>Correct</span>
+                                <span><i class="bi bi-square-fill text-danger me-1"></i>Wrong</span>
+                                <span><i class="bi bi-square-fill text-warning me-1"></i>Viewing</span>
+                            </div>
+
+                            <!-- JAMB Question Grid -->
+                            <div id="navigatorGrid" class="jamb-nav-grid mb-3">
+                                <!-- Dynamically generated grid buttons -->
+                            </div>
+
+                            <!-- Prominent Submit Button -->
+                            <button type="button" id="submitQuizBtn" class="btn btn-danger btn-lg w-100 py-2 fw-bold shadow-sm">
+                                <i class="bi bi-check2-square me-1"></i> SUBMIT EXAM <span class="kbd-hint ms-1">S</span>
+                            </button>
+
+                            <!-- Retake Button (Visible only in Review Mode) -->
+                            <button type="button" id="retakeQuizBtn" class="btn btn-outline-success w-100 py-2 fw-bold mt-2 d-none">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Retake Current Section
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- BUILT-IN JAMB UTME CALCULATOR MODAL -->
+    <div class="modal fade" id="jambCalcModal" tabindex="-1" aria-labelledby="jambCalcModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-3">
+                <div class="modal-header bg-success text-white py-2">
+                    <h6 class="modal-title fw-bold" id="jambCalcModalLabel"><i class="bi bi-calculator me-1"></i> UTME Calculator</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-light p-3">
+                    <input type="text" id="calcScreen" class="form-control form-control-lg text-end fw-bold font-monospace mb-2 bg-white" value="0" readonly>
+                    <div class="row g-1">
+                        <div class="col-3"><button type="button" class="btn btn-danger w-100 fw-bold calc-key" data-val="C">C</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-secondary w-100 fw-bold calc-key" data-val="DEL">⌫</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-secondary w-100 fw-bold calc-key" data-val="SQRT">√</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="/">÷</button></div>
+
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="7">7</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="8">8</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="9">9</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="*">×</button></div>
+
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="4">4</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="5">5</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="6">6</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="-">−</button></div>
+
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="1">1</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="2">2</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="3">3</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="+">+</button></div>
+
+                        <div class="col-6"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="0">0</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val=".">.</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-success w-100 fw-bold calc-key" data-val="=">=</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-top py-3 mt-auto">
+        <div class="container text-center text-muted small">
+            &copy; 2026 <strong>THE SCIENCE SQUARE TUTORIALS</strong> (08137450840). All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- SUBMISSION CONFIRMATION & STUDENT DETAILS MODAL -->
+    <div class="modal fade" id="submitConfirmModal" tabindex="-1" aria-labelledby="submitConfirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-danger text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="submitConfirmModalLabel">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Quiz Submission
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-warning border-warning d-flex align-items-center gap-2 mb-3" role="alert">
+                        <i class="bi bi-info-circle-fill fs-5"></i>
+                        <div id="confirmProgressMessage" class="fw-semibold">
+                            Are you sure? You have answered 0/20 questions.
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-light rounded-3 border">
+                        <div class="small text-muted fw-semibold">Candidate Name</div>
+                        <div class="fw-bold text-dark fs-6" id="confirmCandidateNameDisplay">Candidate</div>
+                        <hr class="my-2">
+                        <div class="row g-2 small">
+                            <div class="col-sm-5">
+                                <span class="text-muted d-block">Subject</span>
+                                <span class="fw-semibold text-dark" id="confirmSubjectDisplay">Mathematics (Part V)</span>
+                            </div>
+                            <div class="col-sm-7">
+                                <span class="text-muted d-block">Selected Section</span>
+                                <span class="fw-semibold text-dark" id="confirmTopicDisplay">Section 1: Representation of Data</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light rounded-bottom-4">
+                    <button type="button" class="btn btn-secondary px-4 fw-semibold" data-bs-dismiss="modal">Return to Quiz</button>
+                    <button type="button" id="confirmFinalSubmitBtn" class="btn btn-danger px-4 fw-bold">
+                        Yes, Submit &amp; View Result
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PROGRESS HISTORY MODAL -->
+    <div class="modal fade" id="progressHistoryModal" tabindex="-1" aria-labelledby="progressHistoryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="progressHistoryModalLabel">
+                        <i class="bi bi-trophy-fill text-warning me-2"></i>Saved Quiz Attempts &amp; Topic Mastery
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="topicMasterySummary" class="mb-4">
+                        <!-- Per-topic best scores injected here -->
+                    </div>
+                    <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Recent Attempt Log (Stored on This Device)</h6>
+                    <div id="attemptHistoryList">
+                        <!-- Attempt history table/cards injected here -->
+                    </div>
+                </div>
+                <div class="modal-footer bg-light rounded-bottom-4 d-flex justify-content-between">
+                    <button type="button" id="clearHistoryBtn" class="btn btn-outline-danger btn-sm fw-semibold">
+                        <i class="bi bi-trash3 me-1"></i>Clear Saved History
+                    </button>
+                    <button type="button" class="btn btn-secondary px-4 fw-semibold" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modular Boilerplate & Multi-Topic Quiz Application Logic -->
+    <script>
+        /**
+         * ============================================================================
+         * BOILERPLATE CONFIGURATION (Mathematics Part V: Statistics)
+         * ============================================================================
+         */
+        const QUIZ_CONFIG = {
+            appId: "science_square_math_part5_statistics_v1",
+            institutionName: "THE SCIENCE SQUARE TUTORIALS",
+            contactPhone: "08137450840",
+            subjectTitle: "MATHEMATICS — PART V: STATISTICS",
+            subjectShort: "Mathematics (Part V)",
+            sectionSelectorHeading: "Part V: Statistics (60 Questions)",
+            defaultRandomCount: 20,
+            shuffleOptionsInRandomMode: true,
+            jambTotalQuestions: 180,
+            jambTotalMinutes: 120 // 120 mins / 180 Qs = 40 seconds per question
+        };
+
+        function getProportionalSeconds(questionCount) {
+            return Math.round(questionCount * ((QUIZ_CONFIG.jambTotalMinutes * 60) / QUIZ_CONFIG.jambTotalQuestions));
+        }
+
+        // Reusable SVG Visual Diagrams for Study Notes
+        const svgDiagrams = {
+            dataRepGuide: `
+                <svg viewBox="0 0 360 155" width="340" height="145" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="360" height="155" rx="8" fill="#ffffff"/>
+                    <text x="14" y="18" font-size="9.5" font-weight="bold" fill="#0f294a">Statistical Graphs &amp; Charts Summary</text>
+                    <rect x="12" y="27" width="164" height="58" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+                    <text x="20" y="42" font-size="8.3" font-weight="bold" fill="#1e3a8a">Pie Charts &amp; Bar Charts</text>
+                    <text x="20" y="55" font-size="7.5" fill="#334155">&bull; Sector Angle = (Item / Total) &times; 360&deg;</text>
+                    <text x="20" y="67" font-size="7.5" fill="#334155">&bull; Sum of all angles in a pie chart = 360&deg;</text>
+                    <text x="20" y="79" font-size="7.4" font-weight="bold" fill="#1d4ed8">&bull; Bar charts have equal-width bars &amp; equal gaps</text>
+                    <rect x="184" y="27" width="164" height="58" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+                    <text x="192" y="42" font-size="8.3" font-weight="bold" fill="#78350f">Histograms &amp; Frequency Polygons</text>
+                    <text x="192" y="55" font-size="7.5" fill="#92400e">&bull; Histogram bar area &prop; Class frequency</text>
+                    <text x="192" y="67" font-size="7.5" fill="#92400e">&bull; Polygon joins top mid-points of bars</text>
+                    <text x="192" y="79" font-size="7.4" font-weight="bold" fill="#b45309">&bull; Line graph tracks continuous time trends</text>
+                    <rect x="12" y="92" width="336" height="53" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+                    <text x="20" y="106" font-size="8.3" font-weight="bold" fill="#14532d">Cumulative Frequency Curve (Ogive)</text>
+                    <text x="20" y="120" font-size="7.5" fill="#166534">&bull; Cumulative frequency = running sum of a class frequency and all preceding class frequencies.</text>
+                    <text x="20" y="133" font-size="7.5" fill="#166534">&bull; Plot cumulative frequencies against Upper Class Boundaries to estimate median &amp; quartiles.</text>
+                </svg>
+            `,
+            locationDispersionGuide: `
+                <svg viewBox="0 0 360 155" width="340" height="145" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="360" height="155" rx="8" fill="#ffffff"/>
+                    <text x="14" y="18" font-size="9.5" font-weight="bold" fill="#0f294a">Measures of Location &amp; Dispersion</text>
+                    <rect x="12" y="27" width="164" height="58" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+                    <text x="20" y="42" font-size="8.3" font-weight="bold" fill="#9a3412">Averages (Location)</text>
+                    <text x="20" y="55" font-size="7.5" fill="#334155">&bull; Mean x&#772; = &Sigma;fx / &Sigma;f | GM = &radic;(ab)</text>
+                    <text x="20" y="67" font-size="7.5" fill="#334155">&bull; Harmonic Mean HM = 2ab / (a + b)</text>
+                    <text x="20" y="79" font-size="7.4" font-weight="bold" fill="#c2410c">&bull; Symmetric data: Mean = Median = Mode</text>
+                    <rect x="184" y="27" width="164" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="192" y="42" font-size="8.3" font-weight="bold" fill="#1e3a8a">Spread (Dispersion)</text>
+                    <text x="192" y="55" font-size="7.5" fill="#1e40af">&bull; Range = Max &minus; Min | IQR = Q&sub3; &minus; Q&sub1;</text>
+                    <text x="192" y="67" font-size="7.5" fill="#1e40af">&bull; Variance &sigma;&sup2; = &Sigma;f(x &minus; x&#772;)&sup2; / &Sigma;f</text>
+                    <text x="192" y="79" font-size="7.4" font-weight="bold" fill="#1d4ed8">&bull; Standard Deviation &sigma; = &radic;Variance</text>
+                    <rect x="12" y="92" width="336" height="53" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="1.5"/>
+                    <text x="20" y="106" font-size="8.3" font-weight="bold" fill="#0f172a">Effect of Linear Transformations (y = ax + b)</text>
+                    <text x="20" y="120" font-size="7.5" fill="#1e293b">&bull; Adding a constant (+b) shifts Mean/Median/Mode by +b, but leaves Range, MD, IQR &amp; SD unchanged.</text>
+                    <text x="20" y="133" font-size="7.5" fill="#1e293b">&bull; Multiplying by a constant (&times;a) scales Mean, Range, MD &amp; SD by |a|, and Variance by a&sup2;.</text>
+                </svg>
+            `,
+            countingProbGuide: `
+                <svg viewBox="0 0 360 155" width="340" height="145" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="0" y="0" width="360" height="155" rx="8" fill="#ffffff"/>
+                    <text x="14" y="18" font-size="9.5" font-weight="bold" fill="#0f294a">Permutations, Combinations &amp; Probability</text>
+                    <rect x="12" y="27" width="164" height="58" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+                    <text x="20" y="42" font-size="8.3" font-weight="bold" fill="#065f46">Counting Techniques</text>
+                    <text x="20" y="55" font-size="7.5" fill="#047857">&bull; Permutation: &#8319;P_r = n! / (n &minus; r)!</text>
+                    <text x="20" y="67" font-size="7.5" fill="#047857">&bull; Combination: &#8319;C_r = n! / [r!(n &minus; r)!]</text>
+                    <text x="20" y="79" font-size="7.4" font-weight="bold" fill="#065f46">&bull; Circular seating of n = (n &minus; 1)!</text>
+                    <rect x="184" y="27" width="164" height="58" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+                    <text x="192" y="42" font-size="8.3" font-weight="bold" fill="#1e3a8a">Probability Laws</text>
+                    <text x="192" y="55" font-size="7.5" fill="#1e40af">&bull; Complement: P(A') = 1 &minus; P(A)</text>
+                    <text x="192" y="67" font-size="7.5" fill="#1e40af">&bull; Mutually Exclusive: P(A&cup;B) = P(A)+P(B)</text>
+                    <text x="192" y="79" font-size="7.4" font-weight="bold" fill="#1d4ed8">&bull; Independent: P(A&cap;B) = P(A) &times; P(B)</text>
+                    <rect x="12" y="92" width="336" height="53" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+                    <text x="20" y="106" font-size="8.3" font-weight="bold" fill="#991b1b">Repeated Letters &amp; Drawing Without Replacement</text>
+                    <text x="20" y="120" font-size="7.5" fill="#7f1d1d">&bull; Arrangements with identical letters = n! / (p! &middot; q! ...) — e.g., NIGERIA has two I's &rArr; 7! / 2! = 2520.</text>
+                    <text x="20" y="133" font-size="7.5" fill="#7f1d1d">&bull; Without replacement: reduce both favorable items and total sample space by 1 on the second draw.</text>
+                </svg>
+            `
+        };
+
+        // Complete Mathematics Part V Question Bank (60 Questions across 5 Sections)
+        const subjectTopics = [
+            {
+                id: "secDataRep",
+                shortTitle: "Section 1: Representation of Data",
+                title: "Section 1: Representation of Data (12 MCQs)",
+                subtitle: "Master pie chart sector calculations, histograms, frequency polygons, bar charts, line graphs, and cumulative frequency curves (ogives).",
+                badgeClass: "bg-primary",
+                icon: "bi-pie-chart-fill",
+                notes: [
+                    {
+                        title: "Pie Charts, Bar Charts & Line Graphs",
+                        icon: "bi-pie-chart",
+                        colorClass: "bg-primary-subtle text-primary",
+                        diagram: svgDiagrams.dataRepGuide,
+                        points: [
+                            "<strong>Pie Charts:</strong> Total angle in a circle is \\(360^\\circ\\). Sector angle \\(\\theta = \\frac{\\text{Item Value}}{\\text{Total Value}} \\times 360^\\circ\\), and Item Value \\(= \\frac{\\theta}{360^\\circ} \\times \\text{Total Value}\\).",
+                            "<strong>Bar Charts &amp; Line Graphs:</strong> Bar charts display discrete categories using rectangular bars of equal width separated by equal gaps. Line graphs track continuous trends over time."
+                        ]
+                    },
+                    {
+                        title: "Histograms, Polygons & Ogives",
+                        icon: "bi-bar-chart-line-fill",
+                        colorClass: "bg-success-subtle text-success",
+                        points: [
+                            "<strong>Histogram &amp; Frequency Polygon:</strong> In a histogram, the area of each bar is proportional to its class frequency. Joining the top mid-points of adjacent histogram bars (plotting frequency against class mid-points) produces a frequency polygon.",
+                            "<strong>Ogive (Cumulative Frequency Curve):</strong> Constructed by plotting cumulative frequencies against <strong>upper class boundaries</strong>."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "In a pie chart representing the budget of a school, an item with an allocation of ₦45,000 out of a total budget of ₦180,000 will have a sector angle of:", options: ["45°", "60°", "90°", "120°"], answer: 2, explanation: "Sector angle \\(= \\frac{45,000}{180,000} \\times 360^\\circ = \\frac{1}{4} \\times 360^\\circ = 90^\\circ\\)." },
+                    { q: "A cumulative frequency curve is also commonly referred to as an:", options: ["Histogram", "Ogive", "Frequency Polygon", "Bar Chart"], answer: 1, explanation: "An ogive is the smooth S-shaped curve obtained by plotting cumulative frequencies against upper class boundaries." },
+                    { q: "In a histogram, the area of each rectangular bar is directly proportional to the:", options: ["Class frequency", "Mid-point", "Class width", "Cumulative frequency"], answer: 0, explanation: "By definition, the area of every bar in a histogram is directly proportional to the frequency of that class interval." },
+                    { q: "The sectoral angle for food in a pie chart is \\(108^\\circ\\). If the total expenditure is ₦50,000, how much is spent on food?", options: ["₦15,000", "₦18,000", "₦20,000", "₦25,000"], answer: 0, explanation: "Amount spent \\(= \\frac{108^\\circ}{360^\\circ} \\times 50,000 = 0.3 \\times 50,000 = \\text{₦}15,000\\)." },
+                    { q: "Which of the following graphical representations is best suited for showing the trend of data collected over a continuous period of time?", options: ["Pie chart", "Bar chart", "Line graph", "Pictogram"], answer: 2, explanation: "A line graph connects data points across continuous time intervals, clearly illustrating trends and rate changes." },
+                    { q: "Given a grouped frequency distribution table, the cumulative frequency of a particular class interval is obtained by:", options: ["Multiplying the frequency of that class by the class width", "Adding its frequency to the sum of all frequencies of preceding classes", "Finding the average of the class boundaries", "Dividing the class frequency by total frequency"], answer: 1, explanation: "Cumulative frequency is the running total formed by adding a class's frequency to the sum of frequencies of all earlier classes." },
+                    { q: "In an Ogive curve, the cumulative frequencies are plotted against the:", options: ["Lower class boundaries", "Upper class boundaries", "Class mid-points", "Class frequencies"], answer: 1, explanation: "Because cumulative frequency represents the number of observations less than or equal to the end of each interval, it is plotted against upper class boundaries." },
+                    { q: "A pie chart shows three sectors with angles \\(120^\\circ\\), \\(150^\\circ\\), and \\(x^\\circ\\). Find the value of \\(x\\).", options: ["90°", "60°", "80°", "70°"], answer: 0, explanation: "The angles at the centre of a circle sum to \\(360^\\circ\\): \\(120^\\circ + 150^\\circ + x^\\circ = 360^\\circ \\Rightarrow x = 360 - 270 = 90^\\circ\\)." },
+                    { q: "When constructing a frequency polygon, the frequency of each class is plotted against its corresponding:", options: ["Class width", "Class boundary", "Class mid-point", "Cumulative frequency"], answer: 2, explanation: "A frequency polygon plots class frequencies on the vertical axis against class mid-points (class marks) on the horizontal axis." },
+                    { q: "In a bar chart, the gaps between consecutive rectangular bars must be:", options: ["Equal", "Unequal", "Proportional to the frequencies", "Zero"], answer: 0, explanation: "A bar chart separates categorical bars with uniform (equal) gaps, whereas a histogram has zero gaps between adjacent bars." },
+                    { q: "If the total number of items represented in a pie chart is 720, what value does a sector with an angle of \\(45^\\circ\\) represent?", options: ["45", "90", "60", "120"], answer: 1, explanation: "Value \\(= \\frac{45^\\circ}{360^\\circ} \\times 720 = \\frac{1}{8} \\times 720 = 90\\)." },
+                    { q: "To change a grouped frequency distribution histogram into a frequency polygon, we connect the:", options: ["Bottom corners of the bars", "Top mid-points of the bars", "Top right corners of the bars", "Centers of the bars horizontally"], answer: 1, explanation: "Connecting the mid-points of the tops of consecutive rectangular bars in a histogram produces a frequency polygon." }
+                ]
+            },
+            {
+                id: "secLocation",
+                shortTitle: "Section 2: Measures of Location",
+                title: "Section 2: Measures of Location (15 MCQs)",
+                subtitle: "Calculate arithmetic, geometric, and harmonic means, ungrouped and grouped medians, modes, and distribution symmetry properties.",
+                badgeClass: "bg-success",
+                icon: "bi-bullseye",
+                notes: [
+                    {
+                        title: "Arithmetic, Geometric & Harmonic Means",
+                        icon: "bi-calculator-fill",
+                        colorClass: "bg-success-subtle text-success",
+                        diagram: svgDiagrams.locationDispersionGuide,
+                        points: [
+                            "<strong>Arithmetic Mean:</strong> \\(\\bar{x} = \\frac{\\sum x}{n}\\) or \\(\\frac{\\sum fx}{\\sum f}\\). Mean of first \\(n\\) natural numbers is \\(\\frac{n(n+1)/2}{n} = \\frac{n+1}{2}\\).",
+                            "<strong>Geometric &amp; Harmonic Means:</strong> For two positive numbers \\(a\\) and \\(b\\), \\(\\text{GM} = \\sqrt{ab}\\) and \\(\\text{HM} = \\frac{2ab}{a + b}\\)."
+                        ]
+                    },
+                    {
+                        title: "Grouped Median & Mode Formulas",
+                        icon: "bi-sliders",
+                        colorClass: "bg-warning-subtle text-warning-emphasis",
+                        points: [
+                            "<strong>Grouped Median:</strong> Locate the median class containing the \\(\\frac{N}{2}\\)-th item, then apply \\(\\text{Median} = L + \\left(\\frac{\\frac{N}{2} - cf}{f}\\right)w\\).",
+                            "<strong>Grouped Mode:</strong> Using the modal class lower boundary \\(L\\), \\(\\text{Mode} = L + \\left(\\frac{f_m - f_1}{2f_m - f_1 - f_2}\\right)w\\). For a symmetric distribution, \\(\\text{Mean} = \\text{Median} = \\text{Mode}\\)."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "Find the median of the following set of raw scores: 12, 18, 14, 11, 19, 15, 13.", options: ["11", "14", "13", "15"], answer: 1, explanation: "Arrange in ascending order: 11, 12, 13, <strong>14</strong>, 15, 18, 19. The middle (4th) value is 14." },
+                    { q: "The mean of five numbers is 12. If a sixth number is added, the new mean becomes 13. Find the sixth number.", options: ["13", "15", "18", "20"], answer: 2, explanation: "Sum of 5 numbers \\(= 5 \\times 12 = 60\\). Sum of 6 numbers \\(= 6 \\times 13 = 78\\). Sixth number \\(= 78 - 60 = 18\\)." },
+                    { q: "Calculate the mean of the numbers: 3, 6, 7, 8, 11, 13.", options: ["7", "8", "9", "10"], answer: 1, explanation: "Mean \\(= \\frac{3 + 6 + 7 + 8 + 11 + 13}{6} = \\frac{48}{6} = 8\\)." },
+                    { q: "Find the mode of the distribution given by the following numbers: 4, 3, 5, 4, 6, 4, 7, 3, 5, 4.", options: ["3", "4", "5", "6"], answer: 1, explanation: "The number 4 appears four times (more frequently than any other value), so the mode is 4." },
+                    { q: "The scores of 5 students in an assignment are \\(x\\), \\(x+2\\), \\(x+4\\), \\(x+6\\), and \\(x+8\\). If the mean score is 12, find \\(x\\).", options: ["6", "8", "10", "12"], answer: 1, explanation: "Mean \\(= \\frac{5x + 20}{5} = x + 4 = 12 \\Rightarrow x = 8\\)." },
+                    { q: "For a grouped data distribution, the class interval containing the median is called the:", options: ["Modal class", "Median class", "Mean class", "Frequency class"], answer: 1, explanation: "The class interval into which the \\(\\frac{N}{2}\\)-th observation falls is termed the median class." },
+                    { q: "Calculate the geometric mean of 4 and 9.", options: ["6.5", "6", "5.5", "36"], answer: 1, explanation: "Geometric mean \\(= \\sqrt{4 \\times 9} = \\sqrt{36} = 6\\)." },
+                    { q: "Find the harmonic mean of 2 and 4.", options: ["3.0", "2.67", "2.5", "1.5"], answer: 1, explanation: "\\(\\text{HM} = \\frac{2ab}{a + b} = \\frac{2(2)(4)}{2 + 4} = \\frac{16}{6} = \\frac{8}{3} \\approx 2.67\\)." },
+                    { q: "If a distribution is perfectly symmetric, which of the following statements is true?", options: ["Mean > Median > Mode", "Mean < Median < Mode", "Mean = Median = Mode", "Mean = 2 × Median"], answer: 2, explanation: "In a unimodal, perfectly symmetric distribution, the mean, median, and mode coincide at the exact center." },
+                    { q: "The mean of 10 observations is 25. If each observation is multiplied by 3, what is the new mean?", options: ["25", "50", "75", "100"], answer: 2, explanation: "Multiplying every observation by a constant \\(k\\) multiplies the mean by \\(k\\): \\(25 \\times 3 = 75\\)." },
+                    { q: "Find the median class for a distribution with a total frequency of 40 if the cumulative frequencies for the first four classes are 8, 17, 28, and 36.", options: ["1st class", "2nd class", "3rd class", "4th class"], answer: 2, explanation: "Median position \\(= \\frac{N}{2} = \\frac{40}{2} = 20\\). Since 20 exceeds 17 and lies within 28, it falls in the 3rd class." },
+                    { q: "The formula \\(L + \\left(\\frac{\\frac{N}{2} - cf}{f}\\right)w\\) is strictly used to calculate the:", options: ["Mean of grouped data", "Median of grouped data", "Mode of grouped data", "Variance of grouped data"], answer: 1, explanation: "This is the standard interpolation formula for estimating the median of a grouped frequency distribution." },
+                    { q: "In a frequency distribution table, if the mid-points are \\(x = 2, 5, 8\\) and frequencies are \\(f = 3, 4, 3\\), find the mean.", options: ["5.0", "4.8", "5.2", "6.0"], answer: 0, explanation: "\\(\\bar{x} = \\frac{\\sum fx}{\\sum f} = \\frac{(3 \\times 2) + (4 \\times 5) + (3 \\times 8)}{3 + 4 + 3} = \\frac{6 + 20 + 24}{10} = \\frac{50}{10} = 5.0\\)." },
+                    { q: "Find the mode of a grouped data distribution if the modal class has a lower boundary of 10.5, the frequency of the modal class is 15, the preceding frequency is 10, the succeeding frequency is 12, and the class width is 5.", options: ["12.5", "14.5", "11.5", "13.5"], answer: 3, explanation: "\\(\\text{Mode} = L + \\left(\\frac{f_m - f_1}{2f_m - f_1 - f_2}\\right)w = 10.5 + \\left(\\frac{15 - 10}{30 - 10 - 12}\\right)(5) = 10.5 + \\frac{5}{8}(5) = 10.5 + 3.125 \\approx 13.5\\)." },
+                    { q: "The arithmetic mean of the first \\(n\\) natural numbers is given by the formula:", options: ["\\(\\frac{n}{2}\\)", "\\(\\frac{n+1}{2}\\)", "\\(n\\)", "\\(\\frac{n(n+1)}{2}\\)"], answer: 1, explanation: "The sum of the first \\(n\\) natural numbers is \\(\\frac{n(n+1)}{2}\\). Dividing by \\(n\\) gives the mean \\(\\frac{n+1}{2}\\)." }
+                ]
+            },
+            {
+                id: "secDispersion",
+                shortTitle: "Section 3: Measures of Dispersion",
+                title: "Section 3: Measures of Dispersion (12 MCQs)",
+                subtitle: "Compute range, interquartile & semi-interquartile range, mean deviation, variance, standard deviation, and linear scaling rules.",
+                badgeClass: "bg-warning text-dark",
+                icon: "bi-distribute-horizontal",
+                notes: [
+                    {
+                        title: "Range, Quartiles & Mean Deviation",
+                        icon: "bi-arrows-expand",
+                        colorClass: "bg-warning-subtle text-warning-emphasis",
+                        points: [
+                            "<strong>Range &amp; Quartiles:</strong> \\(\\text{Range} = \\text{Max} - \\text{Min}\\). Interquartile Range \\(\\text{IQR} = Q_3 - Q_1\\), and Semi-Interquartile Range (Quartile Deviation) \\(= \\frac{Q_3 - Q_1}{2}\\).",
+                            "<strong>Mean Deviation:</strong> \\(\\text{MD} = \\frac{\\sum |x - \\bar{x}|}{n}\\). If all data values are identical, every measure of dispersion equals \\(0\\)."
+                        ]
+                    },
+                    {
+                        title: "Variance, Standard Deviation & Invariance",
+                        icon: "bi-activity",
+                        colorClass: "bg-primary-subtle text-primary",
+                        points: [
+                            "<strong>Variance &amp; Standard Deviation:</strong> \\(\\sigma^2 = \\frac{\\sum f(x - \\bar{x})^2}{\\sum f}\\) and \\(\\sigma = \\sqrt{\\text{Variance}}\\).",
+                            "<strong>Addition Invariance:</strong> Adding or subtracting a constant \\(c\\) to every data point leaves Range, Mean Deviation, IQR, Variance, and Standard Deviation completely unchanged."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "Find the range of the following distribution of data points: 23, 45, 12, 67, 34, 56.", options: ["45", "55", "67", "12"], answer: 1, explanation: "\\(\\text{Range} = \\text{Maximum} - \\text{Minimum} = 67 - 12 = 55\\)." },
+                    { q: "Calculate the variance of the following numbers: 2, 4, 6, 8, 10.", options: ["4", "8", "12", "10"], answer: 1, explanation: "Mean \\(\\bar{x} = \\frac{30}{5} = 6\\). Squared deviations: \\((2-6)^2 + (4-6)^2 + 0^2 + (8-6)^2 + (10-6)^2 = 16 + 4 + 0 + 4 + 16 = 40\\). Variance \\(= \\frac{40}{5} = 8\\)." },
+                    { q: "If the variance of a certain distribution is 16, what is its standard deviation?", options: ["4", "8", "32", "256"], answer: 0, explanation: "Standard deviation is the positive square root of variance: \\(\\sigma = \\sqrt{16} = 4\\)." },
+                    { q: "Calculate the mean deviation of the scores: 3, 5, 7, 9.", options: ["0", "1.5", "2.0", "2.5"], answer: 2, explanation: "Mean \\(\\bar{x} = \\frac{24}{4} = 6\\). Absolute deviations: \\(|3-6| + |5-6| + |7-6| + |9-6| = 3 + 1 + 1 + 3 = 8\\). Mean deviation \\(= \\frac{8}{4} = 2.0\\)." },
+                    { q: "The semi-interquartile range is also alternatively known as the:", options: ["Mean Deviation", "Quartile Deviation", "Standard Deviation", "Range"], answer: 1, explanation: "Semi-interquartile range \\(\\frac{Q_3 - Q_1}{2}\\) is formally called the Quartile Deviation." },
+                    { q: "Find the interquartile range of a distribution if the third quartile (\\(Q_3\\)) is 45.5 and the first quartile (\\(Q_1\\)) is 20.5.", options: ["25", "12.5", "66", "30"], answer: 0, explanation: "\\(\\text{IQR} = Q_3 - Q_1 = 45.5 - 20.5 = 25\\)." },
+                    { q: "If the standard deviation of a set of scores is 5, and 3 is added to every single score, the new standard deviation is:", options: ["5", "8", "2", "15"], answer: 0, explanation: "Adding a constant shifts all scores equally without changing their spread around the mean, so the standard deviation remains 5." },
+                    { q: "The formula \\(\\sqrt{\\frac{\\sum f(x - \\bar{x})^2}{\\sum f}}\\) defines the:", options: ["Mean deviation of grouped data", "Standard deviation of grouped data", "Variance of grouped data", "Range of grouped data"], answer: 1, explanation: "Taking the square root of the frequency-weighted mean squared deviation gives the standard deviation of grouped data." },
+                    { q: "Find the mean deviation of the numbers: 10, 10, 10, 10, 10.", options: ["10", "5", "0", "1"], answer: 2, explanation: "Since every score equals the mean (10), all deviations are zero and the mean deviation is 0." },
+                    { q: "A set of data has a maximum value of 92 and a range of 54. What is the minimum value in this data set?", options: ["54", "38", "46", "146"], answer: 1, explanation: "\\(\\text{Range} = \\text{Max} - \\text{Min} \\Rightarrow 54 = 92 - \\text{Min} \\Rightarrow \\text{Min} = 92 - 54 = 38\\)." },
+                    { q: "Which of the following measures of dispersion is completely unaffected by adding a fixed constant value to all observations, but changes when multiplied by a constant?", options: ["Range", "Mean Deviation", "Standard Deviation", "All of the above"], answer: 3, explanation: "Range, Mean Deviation, and Standard Deviation are all invariant under addition/subtraction of a constant, and all scale by \\(|k|\\) when multiplied by \\(k\\)." },
+                    { q: "Calculate the variance of the numbers 5, 5, 5, 5.", options: ["5", "25", "0", "1"], answer: 2, explanation: "Because there is zero spread among identical values, the variance is 0." }
+                ]
+            },
+            {
+                id: "secPermComb",
+                shortTitle: "Section 4: Permutation & Combination",
+                title: "Section 4: Permutation and Combination (10 MCQs)",
+                subtitle: "Evaluate factorials, linear and circular arrangements, word permutations with repeated letters, and committee selections.",
+                badgeClass: "bg-info text-dark",
+                icon: "bi-grid-3x3-gap-fill",
+                notes: [
+                    {
+                        title: "Permutations (Order Matters)",
+                        icon: "bi-sort-numeric-down",
+                        colorClass: "bg-info-subtle text-info-emphasis",
+                        diagram: svgDiagrams.countingProbGuide,
+                        points: [
+                            "<strong>Linear Permutations:</strong> \\({}^nP_r = \\frac{n!}{(n - r)!}\\). Arranging \\(n\\) distinct objects in a row gives \\(n!\\) ways.",
+                            "<strong>Repeated Letters &amp; Circles:</strong> Arranging \\(n\\) letters with repeats \\(p!, q!\\) gives \\(\\frac{n!}{p!q!}\\). Arranging \\(n\\) people around a circular table gives \\((n - 1)!\\) ways."
+                        ]
+                    },
+                    {
+                        title: "Combinations (Order Does Not Matter)",
+                        icon: "bi-collection-fill",
+                        colorClass: "bg-success-subtle text-success",
+                        points: [
+                            "<strong>Selection Formula:</strong> Choosing \\(r\\) items from \\(n\\) candidates without regard to order is \\({}^nC_r = \\frac{n!}{r!(n - r)!}\\).",
+                            "<strong>Key Distinction:</strong> Use <strong>Permutations</strong> for arrangements, rankings, codes, and seating; use <strong>Combinations</strong> for committees, teams, and subject selections."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "Evaluate the factorial expression: \\(\\frac{7!}{5!}\\).", options: ["42", "21", "7", "35"], answer: 0, explanation: "\\(\\frac{7!}{5!} = \\frac{7 \\times 6 \\times 5!}{5!} = 7 \\times 6 = 42\\)." },
+                    { q: "Find the number of ways of arranging 5 students in a straight line row.", options: ["5", "24", "60", "120"], answer: 3, explanation: "Number of linear arrangements \\(= 5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120\\)." },
+                    { q: "In how many distinct ways can a committee of 3 members be chosen from 7 eligible candidates?", options: ["210", "35", "42", "7"], answer: 1, explanation: "Order does not matter in a committee: \\({}^7C_3 = \\frac{7 \\times 6 \\times 5}{3 \\times 2 \\times 1} = 35\\)." },
+                    { q: "Evaluate the permutation expression: \\({}^6P_2\\).", options: ["12", "15", "30", "36"], answer: 2, explanation: "\\({}^6P_2 = \\frac{6!}{(6 - 2)!} = \\frac{6!}{4!} = 6 \\times 5 = 30\\)." },
+                    { q: "Evaluate the combination expression: \\({}^8C_3\\).", options: ["56", "336", "24", "40"], answer: 0, explanation: "\\({}^8C_3 = \\frac{8 \\times 7 \\times 6}{3 \\times 2 \\times 1} = 8 \\times 7 = 56\\)." },
+                    { q: "In how many unique ways can the letters of the word “EXAM” be rearranged?", options: ["4", "12", "24", "48"], answer: 2, explanation: "“EXAM” has 4 distinct letters, so it can be arranged in \\(4! = 4 \\times 3 \\times 2 \\times 1 = 24\\) ways." },
+                    { q: "In how many different ways can the letters of the word “NIGERIA” be arranged?", options: ["5040", "2520", "1260", "720"], answer: 1, explanation: "“NIGERIA” has 7 letters in total with the letter 'I' appearing twice: \\(\\frac{7!}{2!} = \\frac{5040}{2} = 2520\\)." },
+                    { q: "If \\({}^nP_2 = 20\\), find the positive integer value of \\(n\\).", options: ["4", "5", "6", "10"], answer: 1, explanation: "\\({}^nP_2 = n(n - 1) = 20\\). Since \\(5 \\times 4 = 20\\), \\(n = 5\\)." },
+                    { q: "In how many distinct ways can 4 people sit around a circular table layout?", options: ["24", "12", "6", "2"], answer: 2, explanation: "Circular permutations of \\(n\\) objects \\(= (n - 1)! = (4 - 1)! = 3! = 6\\)." },
+                    { q: "A student must select 2 subjects out of 5 available options. How many alternative combinations are possible?", options: ["10", "20", "5", "12"], answer: 0, explanation: "\\({}^5C_2 = \\frac{5 \\times 4}{2 \\times 1} = 10\\)." }
+                ]
+            },
+            {
+                id: "secProbability",
+                shortTitle: "Section 5: Probability",
+                title: "Section 5: Probability (11 MCQs)",
+                subtitle: "Solve single and compound event problems involving dice, coins, playing cards, mutually exclusive, independent, and dependent draws.",
+                badgeClass: "bg-danger",
+                icon: "bi-dice-5-fill",
+                notes: [
+                    {
+                        title: "Classical Probability & Complements",
+                        icon: "bi-percent",
+                        colorClass: "bg-danger-subtle text-danger",
+                        points: [
+                            "<strong>Classical Definition:</strong> \\(P(E) = \\frac{n(E)}{n(S)}\\), where \\(0 \\le P(E) \\le 1\\). Note: 1 is NOT a prime number (primes on a die are 2, 3, 5).",
+                            "<strong>Complement Rule:</strong> \\(P(A') = 1 - P(A)\\). In a standard 52-card deck, there are 4 suits of 13 cards each (so 4 Kings, 4 Aces, etc.)."
+                        ]
+                    },
+                    {
+                        title: "Addition & Multiplication Rules",
+                        icon: "bi-intersect",
+                        colorClass: "bg-primary-subtle text-primary",
+                        points: [
+                            "<strong>Mutually Exclusive Events:</strong> Cannot occur together, so \\(P(A \\cup B) = P(A) + P(B)\\).",
+                            "<strong>Independent vs. Without Replacement:</strong> For independent events, \\(P(A \\cap B) = P(A) \\times P(B)\\). Without replacement, adjust the numerator and denominator by \\(-1\\) on the second draw."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "A fair six-sided die is rolled once. What is the probability of getting a prime number?", options: ["\\(\\frac{1}{6}\\)", "\\(\\frac{1}{3}\\)", "\\(\\frac{1}{2}\\)", "\\(\\frac{2}{3}\\)"], answer: 2, explanation: "Sample space \\(= \\{1, 2, 3, 4, 5, 6\\}\\). Prime numbers are \\(\\{2, 3, 5\\}\\) (3 outcomes). Probability \\(= \\frac{3}{6} = \\frac{1}{2}\\)." },
+                    { q: "Two fair coins are tossed simultaneously. Find the probability of obtaining at least one head.", options: ["\\(\\frac{1}{4}\\)", "\\(\\frac{1}{2}\\)", "\\(\\frac{3}{4}\\)", "1"], answer: 2, explanation: "Sample space \\(= \\{\\text{HH}, \\text{HT}, \\text{TH}, \\text{TT}\\}\\). At least one head occurs in 3 outcomes (\\(\\text{HH, HT, TH}\\)), giving \\(\\frac{3}{4}\\)." },
+                    { q: "A bag contains 4 red balls and 6 blue balls. If a ball is drawn at random, find the probability that it is red.", options: ["\\(\\frac{2}{5}\\)", "\\(\\frac{3}{5}\\)", "\\(\\frac{1}{4}\\)", "\\(\\frac{2}{3}\\)"], answer: 0, explanation: "Total balls \\(= 4 + 6 = 10\\). \\(P(\\text{Red}) = \\frac{4}{10} = \\frac{2}{5}\\)." },
+                    { q: "If the probability that an event \\(A\\) occurs is \\(0.35\\), what is the probability that event \\(A\\) does NOT occur?", options: ["0.35", "0.65", "0.55", "1.35"], answer: 1, explanation: "\\(P(A') = 1 - P(A) = 1 - 0.35 = 0.65\\)." },
+                    { q: "Two events \\(A\\) and \\(B\\) are mutually exclusive. If \\(P(A) = \\frac{1}{4}\\) and \\(P(B) = \\frac{1}{3}\\), find \\(P(A \\cup B)\\).", options: ["\\(\\frac{1}{12}\\)", "\\(\\frac{7}{12}\\)", "\\(\\frac{2}{7}\\)", "\\(\\frac{5}{12}\\)"], answer: 1, explanation: "For mutually exclusive events: \\(P(A \\cup B) = P(A) + P(B) = \\frac{1}{4} + \\frac{1}{3} = \\frac{3 + 4}{12} = \\frac{7}{12}\\)." },
+                    { q: "Two independent events \\(X\\) and \\(Y\\) have probabilities \\(P(X) = 0.4\\) and \\(P(Y) = 0.5\\). Find the probability that both events occur together, \\(P(X \\cap Y)\\).", options: ["0.9", "0.1", "0.2", "0.25"], answer: 2, explanation: "For independent events: \\(P(X \\cap Y) = P(X) \\times P(Y) = 0.4 \\times 0.5 = 0.2\\)." },
+                    { q: "A card is drawn at random from a well-shuffled pack of 52 playing cards. What is the probability of picking a King?", options: ["\\(\\frac{1}{52}\\)", "\\(\\frac{1}{13}\\)", "\\(\\frac{1}{4}\\)", "\\(\\frac{4}{13}\\)"], answer: 1, explanation: "There are 4 Kings in a 52-card deck: \\(P(\\text{King}) = \\frac{4}{52} = \\frac{1}{13}\\)." },
+                    { q: "A box contains 3 black, 4 white, and 5 red marbles. If one marble is drawn at random, find the probability that it is neither black nor white.", options: ["\\(\\frac{7}{12}\\)", "\\(\\frac{5}{12}\\)", "\\(\\frac{1}{4}\\)", "\\(\\frac{1}{3}\\)"], answer: 1, explanation: "Total marbles \\(= 3 + 4 + 5 = 12\\). Neither black nor white means it must be red (5 marbles): \\(P(\\text{Red}) = \\frac{5}{12}\\)." },
+                    { q: "In a single throw of two fair dice, find the probability of obtaining a total score of exactly 7.", options: ["\\(\\frac{1}{6}\\)", "\\(\\frac{1}{12}\\)", "\\(\\frac{5}{36}\\)", "\\(\\frac{1}{4}\\)"], answer: 0, explanation: "Out of 36 outcomes, 6 pairs sum to 7: \\((1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\\). Probability \\(= \\frac{6}{36} = \\frac{1}{6}\\)." },
+                    { q: "The probability of a student passing Mathematics is \\(\\frac{2}{3}\\) and passing English is \\(\\frac{4}{5}\\). If the events are independent, find the probability of passing both.", options: ["\\(\\frac{8}{15}\\)", "\\(\\frac{6}{15}\\)", "\\(\\frac{22}{15}\\)", "\\(\\frac{1}{15}\\)"], answer: 0, explanation: "\\(P(\\text{Both}) = \\frac{2}{3} \\times \\frac{4}{5} = \\frac{8}{15}\\)." },
+                    { q: "A basket contains 5 ripe mangoes and 4 unripe mangoes. Two mangoes are drawn one after another without replacement. Find the probability that both are ripe.", options: ["\\(\\frac{25}{81}\\)", "\\(\\frac{5}{18}\\)", "\\(\\frac{5}{14}\\)", "\\(\\frac{10}{27}\\)"], answer: 1, explanation: "Total mangoes \\(= 9\\). First ripe: \\(\\frac{5}{9}\\). Second ripe (without replacement): \\(\\frac{4}{8} = \\frac{1}{2}\\). Combined: \\(\\frac{5}{9} \\times \\frac{4}{8} = \\frac{20}{72} = \\frac{5}{18}\\)." }
+                ]
+            }
+        ];
+
+        // ============================================================================
+        // APPLICATION STATE
+        // ============================================================================
+        let currentTopicIndex = 0;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let isReviewMode = false;
+        let isRandomExamMode = false;
+        let randomExamQuestions = [];
+        let examTimerInterval = null;
+        let examSecondsRemaining = 0;
+
+        // DOM Elements
+        const studyNotesSection = document.getElementById("studyNotesSection");
+        const quizMainSection = document.getElementById("quizMainSection");
+        const modeBadge = document.getElementById("modeBadge");
+        const viewNotesBtn = document.getElementById("viewNotesBtn");
+        const switchTopicBtn = document.getElementById("switchTopicBtn");
+        const openHistoryBtn = document.getElementById("openHistoryBtn");
+        const savedAttemptsBadge = document.getElementById("savedAttemptsBadge");
+        const startQuizTopBtn = document.getElementById("startQuizTopBtn");
+        const startQuizBottomBtn = document.getElementById("startQuizBottomBtn");
+        const startRandomQuizBtn = document.getElementById("startRandomQuizBtn");
+        const randomCountSelect = document.getElementById("randomCountSelect");
+
+        const topicSelectorGrid = document.getElementById("topicSelectorGrid");
+        const topicNotesContainer = document.getElementById("topicNotesContainer");
+        const topicHeading = document.getElementById("topicHeading");
+        const noteTopicTitle = document.getElementById("noteTopicTitle");
+        const noteTopicSubtitle = document.getElementById("noteTopicSubtitle");
+        const bottomCtaTitle = document.getElementById("bottomCtaTitle");
+
+        const jambCandidateLabel = document.getElementById("jambCandidateLabel");
+        const jambTimerDisplay = document.getElementById("jambTimerDisplay");
+        const jambSubjectTab = document.getElementById("jambSubjectTab");
+        const openCalcBtn = document.getElementById("openCalcBtn");
+        const clearChoiceBtn = document.getElementById("clearChoiceBtn");
+
+        const questionNumberBadge = document.getElementById("questionNumberBadge");
+        const questionSourceTopicBadge = document.getElementById("questionSourceTopicBadge");
+        const reviewStatusBadge = document.getElementById("reviewStatusBadge");
+        const questionText = document.getElementById("questionText");
+        const questionDiagramContainer = document.getElementById("questionDiagramContainer");
+        const optionsContainer = document.getElementById("optionsContainer");
+        const explanationBox = document.getElementById("explanationBox");
+        const explanationText = document.getElementById("explanationText");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const navigatorGrid = document.getElementById("navigatorGrid");
+        const answeredCounter = document.getElementById("answeredCounter");
+        const totalQuestionsBadge = document.getElementById("totalQuestionsBadge");
+        const submitQuizBtn = document.getElementById("submitQuizBtn");
+        const retakeQuizBtn = document.getElementById("retakeQuizBtn");
+        const scoreCard = document.getElementById("scoreCard");
+        const quizLegend = document.getElementById("quizLegend");
+        const reviewLegend = document.getElementById("reviewLegend");
+
+        const confirmModal = new bootstrap.Modal(document.getElementById("submitConfirmModal"));
+        const historyModal = new bootstrap.Modal(document.getElementById("progressHistoryModal"));
+        const calcModal = new bootstrap.Modal(document.getElementById("jambCalcModal"));
+        const confirmProgressMessage = document.getElementById("confirmProgressMessage");
+        const candidateNameInput = document.getElementById("candidateNameInput");
+        const saveCandidateNameBtn = document.getElementById("saveCandidateNameBtn");
+        const candidateNameError = document.getElementById("candidateNameError");
+        const confirmCandidateNameDisplay = document.getElementById("confirmCandidateNameDisplay");
+        const confirmSubjectDisplay = document.getElementById("confirmSubjectDisplay");
+        const confirmTopicDisplay = document.getElementById("confirmTopicDisplay");
+        const confirmFinalSubmitBtn = document.getElementById("confirmFinalSubmitBtn");
+
+        const optionLetters = ["A", "B", "C", "D"];
+
+        function getActiveCandidateName() {
+            const typed = candidateNameInput.value.trim();
+            if (typed) return typed;
+            const saved = getSavedProgress().studentName;
+            return saved ? saved.trim() : "";
+        }
+
+        function persistCandidateName(nameVal) {
+            const cleanName = nameVal.trim();
+            if (!cleanName) {
+                candidateNameInput.classList.add("is-invalid");
+                candidateNameError.classList.remove("d-none");
+                return false;
+            }
+            candidateNameInput.classList.remove("is-invalid");
+            candidateNameError.classList.add("d-none");
+            candidateNameInput.value = cleanName;
+            try {
+                const data = getSavedProgress();
+                data.studentName = cleanName;
+                localStorage.setItem(QUIZ_CONFIG.appId, JSON.stringify(data));
+            } catch (e) {
+                console.warn("Could not save candidate name:", e);
+            }
+            updateCandidateBannerLabels();
+            return true;
+        }
+
+        function updateCandidateBannerLabels() {
+            const nameVal = getActiveCandidateName();
+            const displayLabel = nameVal || "Practice Candidate";
+            const sectionLabel = isRandomExamMode
+                ? `Randomized Exam Set (${randomExamQuestions.length} Questions)`
+                : subjectTopics[currentTopicIndex].shortTitle;
+            jambCandidateLabel.innerHTML = `Candidate: <strong>${escapeHtml(displayLabel)}</strong> &bull; <strong>${escapeHtml(sectionLabel)}</strong>`;
+        }
+
+        // ============================================================================
+        // LOCAL STORAGE PROGRESS PERSISTENCE
+        // ============================================================================
+        function getSavedProgress() {
+            try {
+                const raw = localStorage.getItem(QUIZ_CONFIG.appId);
+                if (!raw) return { studentName: "", attempts: [] };
+                const parsed = JSON.parse(raw);
+                return {
+                    studentName: parsed.studentName || "",
+                    attempts: Array.isArray(parsed.attempts) ? parsed.attempts : []
+                };
+            } catch (e) {
+                return { studentName: "", attempts: [] };
+            }
+        }
+
+        function saveAttemptToStorage(attemptRecord) {
+            try {
+                const data = getSavedProgress();
+                data.studentName = attemptRecord.studentName;
+                data.attempts.unshift(attemptRecord);
+                if (data.attempts.length > 100) data.attempts.pop();
+                localStorage.setItem(QUIZ_CONFIG.appId, JSON.stringify(data));
+                refreshProgressUI();
+            } catch (e) {
+                console.warn("Could not save progress to localStorage:", e);
+            }
+        }
+
+        function getBestTopicPercentage(topicId, attempts) {
+            const matching = attempts.filter(a => a.topicId === topicId);
+            if (matching.length === 0) return null;
+            return Math.max(...matching.map(a => a.percentage));
+        }
+
+        function refreshProgressUI() {
+            const data = getSavedProgress();
+            const attempts = data.attempts;
+            savedAttemptsBadge.textContent = attempts.length;
+            document.getElementById("statTotalAttempts").textContent = attempts.length;
+
+            if (data.studentName && !candidateNameInput.value) {
+                candidateNameInput.value = data.studentName;
+            }
+
+            if (attempts.length > 0) {
+                const sumPct = attempts.reduce((acc, item) => acc + item.percentage, 0);
+                const avgPct = Math.round(sumPct / attempts.length);
+                const bestPct = Math.max(...attempts.map(item => item.percentage));
+                document.getElementById("statAvgScore").textContent = `${avgPct}%`;
+                document.getElementById("statBestScore").textContent = `${bestPct}%`;
+                document.getElementById("lastStudentGreeting").innerHTML =
+                    `Candidate: <strong>${escapeHtml(data.studentName || "Student")}</strong> &bull; Last score: <strong>${attempts[0].score}/${attempts[0].total} (${attempts[0].percentage}%)</strong> in ${escapeHtml(attempts[0].topicTitle)}.`;
+            } else {
+                document.getElementById("statAvgScore").textContent = "0%";
+                document.getElementById("statBestScore").textContent = "0%";
+                document.getElementById("lastStudentGreeting").innerHTML = data.studentName
+                    ? `Candidate: <strong>${escapeHtml(data.studentName)}</strong> &bull; Ready to start your first quiz.`
+                    : "Enter your name once above to personalize your exam &amp; save progress.";
+            }
+            updateCandidateBannerLabels();
+        }
+
+        function renderHistoryModalContent() {
+            const data = getSavedProgress();
+            const attempts = data.attempts;
+            const masteryContainer = document.getElementById("topicMasterySummary");
+            const historyList = document.getElementById("attemptHistoryList");
+
+            let masteryHtml = `<h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Section Mastery Overview</h6><div class="row g-2">`;
+            subjectTopics.forEach(t => {
+                const best = getBestTopicPercentage(t.id, attempts);
+                const badgeColor = best === null ? "bg-secondary-subtle text-secondary" : (best >= 70 ? "bg-success text-white" : (best >= 50 ? "bg-warning text-dark" : "bg-danger text-white"));
+                masteryHtml += `
+                    <div class="col-md-6">
+                        <div class="p-2 px-3 border rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-dark text-truncate me-2">${t.shortTitle}</span>
+                            <span class="badge ${badgeColor}">${best === null ? "Not Attempted" : "Best: " + best + "%"}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            const randBest = getBestTopicPercentage("random_exam", attempts);
+            masteryHtml += `
+                <div class="col-md-6">
+                    <div class="p-2 px-3 border border-warning rounded-3 bg-warning-subtle d-flex justify-content-between align-items-center">
+                        <span class="small fw-bold text-dark text-truncate me-2"><i class="bi bi-shuffle me-1"></i>Randomized Exam Set</span>
+                        <span class="badge ${randBest === null ? "bg-dark text-warning" : "bg-success text-white"}">${randBest === null ? "Not Attempted" : "Best: " + randBest + "%"}</span>
+                    </div>
+                </div>
+            </div>`;
+            masteryContainer.innerHTML = masteryHtml;
+
+            if (attempts.length === 0) {
+                historyList.innerHTML = `<div class="text-center text-muted py-4">No quiz attempts recorded on this device yet.</div>`;
+                return;
+            }
+
+            let tableHtml = `
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date &amp; Time</th>
+                                <th>Student</th>
+                                <th>Section / Mode</th>
+                                <th class="text-center">Score</th>
+                                <th class="text-end">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            attempts.forEach(item => {
+                const pillClass = item.percentage >= 70 ? "bg-success" : (item.percentage >= 50 ? "bg-warning text-dark" : "bg-danger");
+                tableHtml += `
+                    <tr>
+                        <td class="text-muted">${escapeHtml(item.date)}</td>
+                        <td class="fw-semibold text-dark">${escapeHtml(item.studentName)}</td>
+                        <td>${escapeHtml(item.topicTitle)}</td>
+                        <td class="text-center fw-bold">${item.score}/${item.total}</td>
+                        <td class="text-end"><span class="badge ${pillClass}">${item.percentage}%</span></td>
+                    </tr>
+                `;
+            });
+            tableHtml += `</tbody></table></div>`;
+            historyList.innerHTML = tableHtml;
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+            }[s]));
+        }
+
+        // ============================================================================
+        // JAMB CBT COUNTDOWN TIMER (PROPORTIONAL: 180 Qs = 120 MINS => 40s / Q)
+        // ============================================================================
+        function formatTime(totalSeconds) {
+            const hrs = Math.floor(totalSeconds / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+            return [hrs, mins, secs].map(v => String(v).padStart(2, "0")).join(":");
+        }
+
+        function updateTimerDisplay() {
+            jambTimerDisplay.textContent = formatTime(examSecondsRemaining);
+            if (examSecondsRemaining <= 120 && examSecondsRemaining > 0 && !isReviewMode) {
+                jambTimerDisplay.classList.add("timer-warning");
+            } else {
+                jambTimerDisplay.classList.remove("timer-warning");
+            }
+        }
+
+        function startExamTimer(durationSeconds) {
+            stopExamTimer();
+            examSecondsRemaining = durationSeconds;
+            updateTimerDisplay();
+            examTimerInterval = setInterval(() => {
+                if (isReviewMode) {
+                    stopExamTimer();
+                    return;
+                }
+                examSecondsRemaining--;
+                updateTimerDisplay();
+                if (examSecondsRemaining <= 0) {
+                    stopExamTimer();
+                    autoSubmitOnTimeout();
+                }
+            }, 1000);
+        }
+
+        function stopExamTimer() {
+            if (examTimerInterval) {
+                clearInterval(examTimerInterval);
+                examTimerInterval = null;
+            }
+        }
+
+        function autoSubmitOnTimeout() {
+            const savedData = getSavedProgress();
+            const defaultName = (candidateNameInput.value.trim() || savedData.studentName || "UTME Candidate (Time Up)");
+            candidateNameInput.value = defaultName;
+            confirmModal.hide();
+            enterReviewMode(defaultName);
+        }
+
+        // ============================================================================
+        // BUILT-IN UTME CALCULATOR LOGIC
+        // ============================================================================
+        let calcExpression = "";
+        const calcScreen = document.getElementById("calcScreen");
+
+        document.querySelectorAll(".calc-key").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const val = btn.dataset.val;
+                if (val === "C") {
+                    calcExpression = "";
+                    calcScreen.value = "0";
+                } else if (val === "DEL") {
+                    calcExpression = calcExpression.slice(0, -1);
+                    calcScreen.value = calcExpression || "0";
+                } else if (val === "SQRT") {
+                    try {
+                        const num = parseFloat(calcExpression || calcScreen.value);
+                        if (num < 0) {
+                            calcScreen.value = "Error";
+                            calcExpression = "";
+                        } else {
+                            const res = Math.sqrt(num);
+                            calcExpression = String(Number(res.toFixed(6)));
+                            calcScreen.value = calcExpression;
+                        }
+                    } catch {
+                        calcScreen.value = "Error";
+                        calcExpression = "";
+                    }
+                } else if (val === "=") {
+                    try {
+                        if (!/^[0-9+\-*/.() ]+$/.test(calcExpression)) throw new Error("Invalid");
+                        const result = Function('"use strict";return (' + calcExpression + ')')();
+                        calcExpression = String(Number(result.toFixed(6)));
+                        calcScreen.value = calcExpression;
+                    } catch {
+                        calcScreen.value = "Error";
+                        calcExpression = "";
+                    }
+                } else {
+                    calcExpression += val;
+                    calcScreen.value = calcExpression;
+                }
+            });
+        });
+
+        // ============================================================================
+        // RANDOMIZED CROSS-TOPIC EXAM GENERATOR
+        // ============================================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startRandomizedExam() {
+            const candidateName = getActiveCandidateName();
+            if (!persistCandidateName(candidateName)) {
+                candidateNameInput.focus();
+                return;
+            }
+
+            const allQuestions = [];
+            subjectTopics.forEach(topic => {
+                topic.questions.forEach(qObj => {
+                    allQuestions.push({
+                        ...qObj,
+                        sourceTopic: topic.shortTitle
+                    });
+                });
+            });
+
+            const requested = randomCountSelect.value === "ALL"
+                ? allQuestions.length
+                : Math.min(parseInt(randomCountSelect.value, 10) || QUIZ_CONFIG.defaultRandomCount, allQuestions.length);
+
+            const picked = shuffleArray(allQuestions).slice(0, requested).map(qObj => {
+                if (!QUIZ_CONFIG.shuffleOptionsInRandomMode) return qObj;
+                const indexedOpts = qObj.options.map((optText, idx) => ({
+                    optText,
+                    isCorrect: idx === qObj.answer
+                }));
+                const shuffledOpts = shuffleArray(indexedOpts);
+                return {
+                    ...qObj,
+                    options: shuffledOpts.map(o => o.optText),
+                    answer: shuffledOpts.findIndex(o => o.isCorrect)
+                };
+            });
+
+            isRandomExamMode = true;
+            randomExamQuestions = picked;
+            currentQuestionIndex = 0;
+            userAnswers = new Array(picked.length).fill(null);
+            isReviewMode = false;
+
+            const examLabel = `Randomized Exam Set (${picked.length} Questions)`;
+            topicHeading.textContent = `${examLabel} — Mixed Across All Sections`;
+            jambCandidateLabel.innerHTML = `Candidate: <strong>${escapeHtml(candidateName)}</strong> &bull; <strong>${examLabel}</strong>`;
+            totalQuestionsBadge.textContent = `1 - ${picked.length}`;
+
+            scoreCard.classList.add("d-none");
+            submitQuizBtn.classList.remove("d-none");
+            retakeQuizBtn.classList.add("d-none");
+            retakeQuizBtn.innerHTML = `<i class="bi bi-arrow-clockwise me-1"></i>New Random Set`;
+            quizLegend.classList.remove("d-none");
+            reviewLegend.classList.add("d-none");
+            clearChoiceBtn.disabled = false;
+
+            startExamTimer(getProportionalSeconds(picked.length));
+            buildNavigatorGrid();
+            updateProgressCounter();
+            renderQuestion(0);
+            openQuizView();
+        }
+
+        function getActiveQuestions() {
+            return isRandomExamMode ? randomExamQuestions : subjectTopics[currentTopicIndex].questions;
+        }
+
+        function getActiveTopicTitle() {
+            return isRandomExamMode
+                ? `Randomized Exam (${randomExamQuestions.length} Qs)`
+                : subjectTopics[currentTopicIndex].title;
+        }
+
+        function getActiveTopicId() {
+            return isRandomExamMode ? "random_exam" : subjectTopics[currentTopicIndex].id;
+        }
+
+        // ============================================================================
+        // RENDER TOPIC SELECTOR & KEY POINT STUDY NOTES
+        // ============================================================================
+        function renderTopicSelector() {
+            const savedData = getSavedProgress();
+            const totalQsInBank = subjectTopics.reduce((sum, t) => sum + t.questions.length, 0);
+            const summaryEl = document.getElementById("totalBankSummary");
+            if (summaryEl) {
+                summaryEl.innerHTML = `<i class="bi bi-check2-circle text-success me-1"></i>${subjectTopics.length} Sections &bull; ${totalQsInBank} Total Questions`;
+            }
+
+            topicSelectorGrid.innerHTML = "";
+            subjectTopics.forEach((topic, idx) => {
+                const isSelected = idx === currentTopicIndex;
+                const bestPct = getBestTopicPercentage(topic.id, savedData.attempts);
+                const col = document.createElement("div");
+                col.className = "col-sm-6 col-lg-3";
+                col.innerHTML = `
+                    <button type="button" class="btn w-100 text-start p-3 rounded-3 border-2 ${isSelected ? 'btn-primary text-white border-primary shadow-sm' : 'btn-outline-secondary bg-white text-dark'}" data-topic-idx="${idx}">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge ${isSelected ? 'bg-warning text-dark' : topic.badgeClass}">${topic.questions.length} Qs &bull; ${formatTime(getProportionalSeconds(topic.questions.length))}</span>
+                            ${bestPct !== null
+                                ? `<span class="badge ${isSelected ? 'bg-light text-success' : 'bg-success-subtle text-success'}">Best: ${bestPct}%</span>`
+                                : (isSelected ? '<i class="bi bi-check-circle-fill text-warning"></i>' : '')}
+                        </div>
+                        <div class="fw-bold small lh-sm mt-1">${topic.shortTitle}</div>
+                    </button>
+                `;
+                col.querySelector("button").addEventListener("click", () => selectTopic(idx, true));
+                topicSelectorGrid.appendChild(col);
+            });
+        }
+
+        function renderStudyNotesForTopic(topic) {
+            const propTimeStr = formatTime(getProportionalSeconds(topic.questions.length));
+            noteTopicTitle.textContent = topic.title;
+            noteTopicSubtitle.textContent = `${topic.subtitle} (UTME Pacing: ${propTimeStr})`;
+            bottomCtaTitle.textContent = `Ready for the ${topic.questions.length}-question CBT (${propTimeStr}) on ${topic.shortTitle}?`;
+            startQuizTopBtn.innerHTML = `Start ${topic.questions.length}-Question CBT (${propTimeStr}) <i class="bi bi-arrow-right-circle-fill ms-2"></i>`;
+
+            topicNotesContainer.innerHTML = "";
+            topic.notes.forEach(card => {
+                const col = document.createElement("div");
+                col.className = "col-md-6";
+                const listItems = card.points.map(pt => `<li>${pt}</li>`).join("");
+                const diagramHtml = card.diagram ? `<div class="diagram-box">${card.diagram}</div>` : "";
+                col.innerHTML = `
+                    <div class="note-section-card p-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="note-icon-box ${card.colorClass}">
+                                <i class="bi ${card.icon}"></i>
+                            </div>
+                            <h4 class="h6 fw-bold mb-0 text-dark">${card.title}</h4>
+                        </div>
+                        <ul class="note-list small text-secondary ps-3 mb-0">
+                            ${listItems}
+                        </ul>
+                        ${diagramHtml}
+                    </div>
+                `;
+                topicNotesContainer.appendChild(col);
+            });
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([topicNotesContainer]).catch(() => {});
+            }
+        }
+
+        // ============================================================================
+        // INITIALIZATION & TOPIC SWITCHING
+        // ============================================================================
+        function selectTopic(topicIdx, stayOnNotes = true) {
+            isRandomExamMode = false;
+            currentTopicIndex = topicIdx;
+            const topic = subjectTopics[currentTopicIndex];
+            const totalQs = topic.questions.length;
+
+            currentQuestionIndex = 0;
+            userAnswers = new Array(totalQs).fill(null);
+            isReviewMode = false;
+
+            topicHeading.textContent = `${topic.title} — CBT Assessment`;
+            updateCandidateBannerLabels();
+            totalQuestionsBadge.textContent = `1 - ${totalQs}`;
+
+            scoreCard.classList.add("d-none");
+            submitQuizBtn.classList.remove("d-none");
+            retakeQuizBtn.classList.add("d-none");
+            retakeQuizBtn.innerHTML = `<i class="bi bi-arrow-clockwise me-1"></i>Retake Current Section`;
+            quizLegend.classList.remove("d-none");
+            reviewLegend.classList.add("d-none");
+            clearChoiceBtn.disabled = false;
+
+            stopExamTimer();
+            examSecondsRemaining = getProportionalSeconds(totalQs);
+            updateTimerDisplay();
+
+            renderTopicSelector();
+            renderStudyNotesForTopic(topic);
+            buildNavigatorGrid();
+            updateProgressCounter();
+            renderQuestion(0);
+
+            if (stayOnNotes) {
+                openStudyNotesView();
+            } else {
+                startExamTimer(getProportionalSeconds(totalQs));
+                openQuizView();
+            }
+        }
+
+        function initQuiz() {
+            document.getElementById("subjectHeading").textContent = `SUBJECT: ${QUIZ_CONFIG.subjectTitle}`;
+            document.getElementById("selectorHeading").textContent = QUIZ_CONFIG.sectionSelectorHeading;
+            jambSubjectTab.innerHTML = `<i class="bi bi-journal-check"></i> ${QUIZ_CONFIG.subjectShort.toUpperCase()}`;
+
+            refreshProgressUI();
+            selectTopic(0, true);
+        }
+
+        function openStudyNotesView() {
+            stopExamTimer();
+            studyNotesSection.classList.remove("d-none");
+            quizMainSection.classList.add("d-none");
+            viewNotesBtn.classList.add("d-none");
+            switchTopicBtn.classList.add("d-none");
+            modeBadge.textContent = "Section Selection & Study Guide";
+            renderTopicSelector();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function openQuizView() {
+            studyNotesSection.classList.add("d-none");
+            quizMainSection.classList.remove("d-none");
+            viewNotesBtn.classList.remove("d-none");
+            switchTopicBtn.classList.remove("d-none");
+            modeBadge.textContent = "JAMB UTME CBT Simulator (40s/Question)";
+            if (!isReviewMode && !examTimerInterval) {
+                startExamTimer(examSecondsRemaining || getProportionalSeconds(getActiveQuestions().length));
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================================
+        // BUILD NAVIGATOR GRID & RENDER QUESTION
+        // ============================================================================
+        function buildNavigatorGrid() {
+            const activeQuestions = getActiveQuestions();
+            navigatorGrid.innerHTML = "";
+            activeQuestions.forEach((_, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "jamb-grid-btn";
+                btn.textContent = idx + 1;
+                btn.dataset.index = idx;
+                btn.setAttribute("aria-label", `Jump to Question ${idx + 1}`);
+                btn.addEventListener("click", () => renderQuestion(idx));
+                navigatorGrid.appendChild(btn);
+            });
+        }
+
+        function renderQuestion(index) {
+            const activeQuestions = getActiveQuestions();
+            const totalQs = activeQuestions.length;
+            currentQuestionIndex = index;
+            const qData = activeQuestions[index];
+            const selectedOption = userAnswers[index];
+
+            questionNumberBadge.textContent = `Question ${index + 1} of ${totalQs}`;
+            questionText.innerHTML = qData.q;
+
+            if (isRandomExamMode && qData.sourceTopic) {
+                questionSourceTopicBadge.textContent = qData.sourceTopic;
+                questionSourceTopicBadge.classList.remove("d-none");
+            } else {
+                questionSourceTopicBadge.classList.add("d-none");
+            }
+
+            if (qData.diagram) {
+                questionDiagramContainer.innerHTML = qData.diagram;
+                questionDiagramContainer.classList.remove("d-none");
+            } else {
+                questionDiagramContainer.innerHTML = "";
+                questionDiagramContainer.classList.add("d-none");
+            }
+
+            optionsContainer.innerHTML = "";
+            qData.options.forEach((optText, optIdx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "jamb-option-btn";
+
+                if (!isReviewMode) {
+                    if (selectedOption === optIdx) btn.classList.add("selected");
+                    btn.addEventListener("click", () => handleOptionSelect(optIdx));
+                } else {
+                    btn.disabled = true;
+                    if (optIdx === qData.answer) {
+                        btn.classList.add("review-correct");
+                    } else if (selectedOption === optIdx && selectedOption !== qData.answer) {
+                        btn.classList.add("review-wrong");
+                    }
+                }
+
+                const radioCircle = document.createElement("span");
+                radioCircle.className = "jamb-radio-circle";
+
+                const letterSpan = document.createElement("span");
+                letterSpan.className = "jamb-option-letter";
+                letterSpan.textContent = `${optionLetters[optIdx]}.`;
+
+                const textSpan = document.createElement("span");
+                textSpan.className = "flex-grow-1";
+                textSpan.innerHTML = optText;
+
+                btn.appendChild(radioCircle);
+                btn.appendChild(letterSpan);
+                btn.appendChild(textSpan);
+
+                if (isReviewMode) {
+                    const icon = document.createElement("i");
+                    if (optIdx === qData.answer) {
+                        icon.className = "bi bi-check-circle-fill text-success fs-5 ms-2";
+                        btn.appendChild(icon);
+                    } else if (selectedOption === optIdx && selectedOption !== qData.answer) {
+                        icon.className = "bi bi-x-circle-fill text-danger fs-5 ms-2";
+                        btn.appendChild(icon);
+                    }
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            if (isReviewMode) {
+                reviewStatusBadge.classList.remove("d-none");
+                if (selectedOption === qData.answer) {
+                    reviewStatusBadge.className = "badge bg-success text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-check-circle me-1"></i>Correct';
+                } else if (selectedOption === null) {
+                    reviewStatusBadge.className = "badge bg-secondary text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-dash-circle me-1"></i>Unanswered';
+                } else {
+                    reviewStatusBadge.className = "badge bg-danger text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-x-circle me-1"></i>Incorrect';
+                }
+
+                explanationBox.classList.remove("d-none");
+                const correctLetter = optionLetters[qData.answer];
+                const userChoiceText = selectedOption !== null
+                    ? `You selected <strong>Option ${optionLetters[selectedOption]}</strong>.`
+                    : `You <strong>did not answer</strong> this question.`;
+                explanationText.innerHTML = `${userChoiceText} The correct answer is <strong>Option ${correctLetter}</strong>. <br><span class="text-dark mt-1 d-inline-block">${qData.explanation}</span>`;
+            } else {
+                reviewStatusBadge.classList.add("d-none");
+                explanationBox.classList.add("d-none");
+            }
+
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === totalQs - 1;
+            clearChoiceBtn.disabled = isReviewMode || selectedOption === null;
+
+            updateGridHighlights();
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([questionText, optionsContainer, explanationBox]).catch(() => {});
+            }
+        }
+
+        function handleOptionSelect(optIdx) {
+            if (isReviewMode) return;
+            userAnswers[currentQuestionIndex] = optIdx;
+            updateProgressCounter();
+            renderQuestion(currentQuestionIndex);
+        }
+
+        function updateProgressCounter() {
+            const totalQs = getActiveQuestions().length;
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            answeredCounter.textContent = `${answeredCount} / ${totalQs} Answered`;
+        }
+
+        function updateGridHighlights() {
+            const activeQuestions = getActiveQuestions();
+            const gridButtons = navigatorGrid.querySelectorAll(".jamb-grid-btn");
+            gridButtons.forEach((btn, idx) => {
+                btn.classList.remove("active-q", "answered", "review-pass", "review-fail");
+                if (idx === currentQuestionIndex) btn.classList.add("active-q");
+
+                if (!isReviewMode) {
+                    if (userAnswers[idx] !== null) btn.classList.add("answered");
+                } else {
+                    if (userAnswers[idx] === activeQuestions[idx].answer) {
+                        btn.classList.add("review-pass");
+                    } else {
+                        btn.classList.add("review-fail");
+                    }
+                }
+            });
+        }
+
+        // ============================================================================
+        // SUBMISSION & REVIEW MODE
+        // ============================================================================
+        function enterReviewMode(studentName) {
+            stopExamTimer();
+            isReviewMode = true;
+            const activeQuestions = getActiveQuestions();
+            const totalQs = activeQuestions.length;
+            const topicTitle = getActiveTopicTitle();
+
+            let correctCount = 0;
+            activeQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answer) correctCount++;
+            });
+
+            const percentage = Math.round((correctCount / totalQs) * 100);
+
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) +
+                " " + now.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+
+            saveAttemptToStorage({
+                studentName,
+                topicId: getActiveTopicId(),
+                topicTitle,
+                score: correctCount,
+                total: totalQs,
+                percentage,
+                date: formattedDate
+            });
+
+            submitQuizBtn.classList.add("d-none");
+            retakeQuizBtn.classList.remove("d-none");
+            clearChoiceBtn.disabled = true;
+            quizLegend.classList.add("d-none");
+            reviewLegend.classList.remove("d-none");
+            jambCandidateLabel.innerHTML = `Candidate: <strong>${escapeHtml(studentName)}</strong> &bull; REVIEW MODE`;
+
+            scoreCard.classList.remove("d-none");
+            document.getElementById("studentNameDisplay").textContent = studentName;
+            document.getElementById("scoreSubjectTopic").textContent = `${QUIZ_CONFIG.subjectShort} — ${topicTitle}`;
+            document.getElementById("actualScoreText").textContent = `${correctCount}/${totalQs}`;
+            document.getElementById("percentageText").textContent = `${percentage}%`;
+
+            const progressBar = document.getElementById("scoreProgressBar");
+            const gradeRemark = document.getElementById("gradeRemarkText");
+            progressBar.style.width = `${percentage}%`;
+            progressBar.setAttribute("aria-valuenow", percentage);
+
+            progressBar.classList.remove("bg-success", "bg-warning", "bg-danger");
+            gradeRemark.classList.remove("text-success", "text-warning", "text-danger");
+
+            if (percentage >= 70) {
+                progressBar.classList.add("bg-success");
+                gradeRemark.classList.add("text-success");
+                gradeRemark.textContent = "Excellent Distinction!";
+            } else if (percentage >= 50) {
+                progressBar.classList.add("bg-warning");
+                gradeRemark.classList.add("text-warning");
+                gradeRemark.textContent = "Credit / Good Effort";
+            } else {
+                progressBar.classList.add("bg-danger");
+                gradeRemark.classList.add("text-danger");
+                gradeRemark.textContent = "Needs Revision";
+            }
+
+            renderQuestion(0);
+        }
+
+        // ============================================================================
+        // EVENT LISTENERS & JAMB KEYBOARD SHORTCUTS
+        // ============================================================================
+        prevBtn.addEventListener("click", () => {
+            if (currentQuestionIndex > 0) renderQuestion(currentQuestionIndex - 1);
+        });
+
+        nextBtn.addEventListener("click", () => {
+            if (currentQuestionIndex < getActiveQuestions().length - 1) renderQuestion(currentQuestionIndex + 1);
+        });
+
+        clearChoiceBtn.addEventListener("click", () => {
+            if (isReviewMode) return;
+            userAnswers[currentQuestionIndex] = null;
+            updateProgressCounter();
+            renderQuestion(currentQuestionIndex);
+        });
+
+        openCalcBtn.addEventListener("click", () => calcModal.show());
+
+        saveCandidateNameBtn.addEventListener("click", () => {
+            if (persistCandidateName(candidateNameInput.value)) {
+                refreshProgressUI();
+            } else {
+                candidateNameInput.focus();
+            }
+        });
+
+        candidateNameInput.addEventListener("change", () => {
+            if (candidateNameInput.value.trim()) {
+                persistCandidateName(candidateNameInput.value);
+                refreshProgressUI();
+            }
+        });
+
+        function handleStartSectionQuiz() {
+            const candidateName = getActiveCandidateName();
+            if (!persistCandidateName(candidateName)) {
+                candidateNameInput.focus();
+                candidateNameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+                return;
+            }
+            openQuizView();
+        }
+
+        startQuizTopBtn.addEventListener("click", handleStartSectionQuiz);
+        startQuizBottomBtn.addEventListener("click", handleStartSectionQuiz);
+        startRandomQuizBtn.addEventListener("click", () => startRandomizedExam());
+        viewNotesBtn.addEventListener("click", () => openStudyNotesView());
+        switchTopicBtn.addEventListener("click", () => openStudyNotesView());
+
+        openHistoryBtn.addEventListener("click", () => {
+            renderHistoryModalContent();
+            historyModal.show();
+        });
+
+        document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+            try {
+                localStorage.removeItem(QUIZ_CONFIG.appId);
+                refreshProgressUI();
+                renderHistoryModalContent();
+            } catch (e) {
+                console.warn(e);
+            }
+        });
+
+        submitQuizBtn.addEventListener("click", () => {
+            const totalQs = getActiveQuestions().length;
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            const candidateName = getActiveCandidateName() || "Candidate";
+            confirmProgressMessage.textContent = `Are you sure? You have answered ${answeredCount}/${totalQs} questions.`;
+            confirmCandidateNameDisplay.textContent = candidateName;
+            confirmSubjectDisplay.textContent = QUIZ_CONFIG.subjectShort;
+            confirmTopicDisplay.textContent = getActiveTopicTitle();
+            confirmModal.show();
+        });
+
+        confirmFinalSubmitBtn.addEventListener("click", () => {
+            const nameVal = getActiveCandidateName() || "Candidate";
+            confirmModal.hide();
+            enterReviewMode(nameVal);
+        });
+
+        retakeQuizBtn.addEventListener("click", () => {
+            if (isRandomExamMode) {
+                startRandomizedExam();
+            } else {
+                selectTopic(currentTopicIndex, false);
+            }
+        });
+
+        // Authentic JAMB UTME Keyboard Bindings (A/B/C/D, P/Left, N/Right, S)
+        document.addEventListener("keydown", (e) => {
+            if (quizMainSection.classList.contains("d-none")) return;
+            if (document.querySelector(".modal.show")) return;
+
+            const key = e.key.toUpperCase();
+            if (!isReviewMode && ["A", "B", "C", "D"].includes(key)) {
+                e.preventDefault();
+                handleOptionSelect(["A", "B", "C", "D"].indexOf(key));
+            } else if (key === "P" || e.key === "ArrowLeft") {
+                if (currentQuestionIndex > 0) renderQuestion(currentQuestionIndex - 1);
+            } else if (key === "N" || e.key === "ArrowRight") {
+                if (currentQuestionIndex < getActiveQuestions().length - 1) renderQuestion(currentQuestionIndex + 1);
+            } else if (key === "S" && !isReviewMode) {
+                e.preventDefault();
+                submitQuizBtn.click();
+            }
+        });
+
+        // Start application on page load
+        window.addEventListener("DOMContentLoaded", initQuiz);
+    </script>
+</body>
+</html>
