@@ -1,0 +1,3010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b2545" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SST CBT" />
+  <meta name="description" content="THE SCIENCE SQUARE TUTORIALS (SST) — Fostering Learning, Fueling Ambitions. Mobile-first CBT & Quiz Practice Portal." />
+  <title>THE SCIENCE SQUARE TUTORIALS (SST) — CBT &amp; Quiz Portal</title>
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" href="" />
+
+  <style>
+    /* ==========================================================================
+       1. CSS CUSTOM PROPERTIES & STRICT MOBILE-FIRST RESET
+       ========================================================================== */
+    :root {
+      --bg-primary: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eaf0f8;
+
+      --navy-950: #061529;
+      --navy-900: #0b2545;
+      --navy-800: #133c6e;
+      --navy-700: #1d569b;
+
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-100: #ccfbf1;
+
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+
+      --amber-700: #b45309;
+      --amber-600: #d97706;
+      --amber-100: #fef3c7;
+
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+
+      --whatsapp: #16a34a;
+      --whatsapp-dark: #15803d;
+
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: #dbe4ef;
+
+      --shadow-sm: 0 1px 3px rgba(11, 37, 69, 0.06);
+      --shadow-md: 0 6px 18px rgba(11, 37, 69, 0.08);
+      --shadow-lg: 0 14px 32px rgba(11, 37, 69, 0.16);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif;
+
+      /* Fluid clamp() typography */
+      --fs-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+      --fs-sm: clamp(0.84rem, 0.8rem + 0.2vw, 0.9375rem);
+      --fs-base: clamp(0.95rem, 0.91rem + 0.22vw, 1.05rem);
+      --fs-lg: clamp(1.08rem, 1rem + 0.4vw, 1.25rem);
+      --fs-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.65rem);
+      --fs-2xl: clamp(1.45rem, 1.2rem + 1.25vw, 2.15rem);
+
+      /* Safe-area insets */
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+
+      --touch-min: 44px;
+      --container-max: 1080px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-main);
+      background-color: var(--bg-primary);
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      min-height: 100dvh;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(1.5rem + var(--safe-bottom));
+      padding-left: var(--safe-left);
+      padding-right: var(--safe-right);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.72;
+    }
+
+    /* ==========================================================================
+       2. TOP STICKY HEADER & NAVIGATION
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: #ffffff;
+      padding-top: calc(0.6rem + var(--safe-top));
+      padding-bottom: 0.6rem;
+      padding-left: max(0.85rem, var(--safe-left));
+      padding-right: max(0.85rem, var(--safe-right));
+      box-shadow: 0 2px 12px rgba(6, 21, 41, 0.25);
+    }
+
+    .header-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-600), var(--navy-700));
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-titles h1 {
+      font-size: clamp(0.85rem, 0.78rem + 0.45vw, 1.1rem);
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-titles span {
+      display: block;
+      font-size: var(--fs-xs);
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .btn-header {
+      min-height: var(--touch-min);
+      min-width: var(--touch-min);
+      padding: 0 0.85rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-header:active {
+      transform: scale(0.97);
+    }
+
+    .btn-install {
+      background-color: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .btn-install:hover {
+      background-color: var(--teal-700);
+    }
+
+    .btn-progress {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-progress:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .badge-count {
+      background: var(--teal-600);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       3. MAIN CONTAINER, iOS BANNER & HERO SECTION
+       ========================================================================== */
+    .main-container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 1rem;
+      flex: 1;
+    }
+
+    .ios-banner {
+      display: none;
+      background: var(--navy-900);
+      color: #ffffff;
+      border: 1px solid var(--navy-700);
+      border-radius: var(--radius-md);
+      padding: 0.75rem 0.95rem;
+      margin-bottom: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ios-banner.visible {
+      display: flex;
+    }
+
+    .ios-banner-text {
+      font-size: var(--fs-xs);
+      line-height: 1.45;
+    }
+
+    .ios-banner-text strong {
+      color: #5eead4;
+    }
+
+    .btn-dismiss-ios {
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: var(--fs-sm);
+      flex-shrink: 0;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 62%, #155e75 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: clamp(1.2rem, 3vw, 2rem);
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.14);
+      color: #99f6e4;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.75rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-card h2 {
+      font-size: var(--fs-2xl);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-size: var(--fs-lg);
+      font-weight: 600;
+      color: #99f6e4;
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-desc {
+      font-size: var(--fs-sm);
+      color: #e2e8f0;
+      max-width: 66ch;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn-whatsapp {
+      min-height: var(--touch-min);
+      padding: 0.65rem 1.2rem;
+      border-radius: var(--radius-md);
+      background-color: var(--whatsapp);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: var(--fs-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-dark);
+    }
+
+    .btn-whatsapp:active {
+      transform: scale(0.98);
+    }
+
+    .contact-pill {
+      min-height: var(--touch-min);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .student-greeting-bar {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: var(--fs-xs);
+      color: #cbd5e1;
+    }
+
+    .student-greeting-bar strong {
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       3B. UTME 90+ DUAL MASTER ENGINE SHOWCASE & BOOK COVERS
+       ========================================================================== */
+    .master-engine-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: clamp(1.15rem, 3vw, 1.85rem);
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .engine-banner-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, #0f2e5a 60%, #115e59 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: clamp(1.1rem, 2.5vw, 1.65rem);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .engine-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #facc15;
+      color: #061529;
+      font-size: var(--fs-xs);
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      margin-bottom: 0.65rem;
+    }
+
+    .engine-banner-header h2 {
+      font-size: var(--fs-xl);
+      font-weight: 800;
+      line-height: 1.24;
+      margin-bottom: 0.6rem;
+    }
+
+    .engine-attention-callout {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 4px solid #facc15;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: var(--fs-sm);
+      color: #f1f5f9;
+      line-height: 1.5;
+    }
+
+    /* Book Covers Showcase Grid */
+    .books-showcase-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+
+    @media (min-width: 720px) {
+      .books-showcase-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .book-mockup-hero {
+      background: linear-gradient(135deg, #061529 0%, #0b2545 55%, #0f2e5a 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: clamp(0.85rem, 2.5vw, 1.35rem);
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .book-mockup-img-wrap {
+      width: 100%;
+      max-width: 680px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #061529;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .book-mockup-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .book-mockup-caption {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: #fde047;
+      letter-spacing: 0.02em;
+    }
+
+    .book-feature-card {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .book-card-details {
+      text-align: left;
+      width: 100%;
+    }
+
+    .book-card-details h3 {
+      font-size: var(--fs-base);
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.45rem;
+    }
+
+    .engine-bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: var(--fs-xs);
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+
+    .engine-bullet-list li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+
+    .engine-bullet-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--teal-700);
+      font-weight: 800;
+    }
+
+    .engine-bullet-list strong {
+      color: var(--navy-900);
+    }
+
+    /* Harsh Reality & 3-Pillar Grid */
+    .engine-sub-block {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .engine-sub-block h3 {
+      font-size: var(--fs-lg);
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.45rem;
+    }
+
+    .engine-sub-intro {
+      font-size: var(--fs-sm);
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+    }
+
+    .reality-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .reality-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .reality-item {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-top: 3px solid var(--rose-600);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+    }
+
+    .reality-item h4 {
+      font-size: var(--fs-sm);
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.35rem;
+    }
+
+    .reality-item p {
+      font-size: var(--fs-xs);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Pillar 3 & Dual Audience Cards */
+    .dual-audience-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 640px) {
+      .dual-audience-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .audience-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+    }
+
+    .audience-card h4 {
+      font-size: var(--fs-base);
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.4rem;
+    }
+
+    .audience-card p {
+      font-size: var(--fs-xs);
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Complete Bundle & Instant Access CTA Box */
+    .bundle-cta-card {
+      background: linear-gradient(135deg, #061529 0%, #0b2545 55%, #134e4a 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: clamp(1.1rem, 2.5vw, 1.65rem);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .bundle-cta-card h3 {
+      font-size: var(--fs-lg);
+      font-weight: 800;
+      color: #facc15;
+    }
+
+    .bundle-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: var(--fs-sm);
+      color: #f1f5f9;
+    }
+
+    .bundle-items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .bundle-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #facc15;
+      color: #061529;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    .bundle-delivery-bar {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .bundle-delivery-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: var(--fs-xs);
+      color: #99f6e4;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       4. SUBJECT FILTER TABS & SEARCH CONTROLS
+       ========================================================================== */
+    .controls-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 0.85rem;
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subject-tabs {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+      min-height: var(--touch-min);
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      white-space: nowrap;
+      background: var(--bg-subtle);
+      color: var(--navy-900);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: #dce6f3;
+    }
+
+    .tab-btn.active {
+      background: var(--navy-900);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(11, 37, 69, 0.25);
+    }
+
+    .filter-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.7rem;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .search-box {
+      flex: 1 1 220px;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: var(--touch-min);
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      font-size: var(--fs-sm);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--navy-700);
+      background: #ffffff;
+    }
+
+    .status-legend {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: var(--fs-xs);
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 0.3rem;
+    }
+
+    .dot-live {
+      background: var(--emerald-600);
+    }
+
+    .dot-soon {
+      background: var(--amber-600);
+    }
+
+    /* ==========================================================================
+       5. RESPONSIVE QUIZ CARD GRID
+       - < 480px: 1-column stacked layout
+       - 480px - 899px: 2-column grid
+       - >= 900px: centered multi-column layout (max-width: 1080px)
+       ========================================================================== */
+    .subject-group {
+      margin-bottom: 1.75rem;
+    }
+
+    .subject-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .subject-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .subject-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      background: var(--navy-900);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .subject-header h3 {
+      font-size: var(--fs-lg);
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .subject-pill {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--navy-800);
+      white-space: nowrap;
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    @media (min-width: 480px) {
+      .quiz-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 900px) {
+      .quiz-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .quiz-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .quiz-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #b8c9df;
+    }
+
+    .quiz-card.is-coming-soon {
+      background: #fafbfd;
+      border-style: dashed;
+    }
+
+    .quiz-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .part-label {
+      font-size: var(--fs-xs);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy-700);
+    }
+
+    .status-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    .badge-live {
+      background: var(--emerald-100);
+      color: var(--emerald-600);
+    }
+
+    .badge-soon {
+      background: var(--amber-100);
+      color: var(--amber-700);
+    }
+
+    .quiz-title {
+      font-size: var(--fs-base);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.38;
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+    }
+
+    .btn-launch {
+      width: 100%;
+      min-height: var(--touch-min);
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-launch-live {
+      background: var(--navy-900);
+      color: #ffffff;
+    }
+
+    .btn-launch-live:hover {
+      background: var(--navy-700);
+    }
+
+    .btn-launch-soon {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    /* ==========================================================================
+       6. FULL-SCREEN IN-APP IFRAME VIEWER
+       ========================================================================== */
+    .iframe-viewer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100dvh;
+      z-index: 100;
+      background: #ffffff;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .iframe-viewer.open {
+      display: flex;
+    }
+
+    .viewer-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--navy-950);
+      color: #ffffff;
+      padding-top: calc(0.45rem + var(--safe-top));
+      padding-bottom: 0.45rem;
+      padding-left: max(0.7rem, var(--safe-left));
+      padding-right: max(0.7rem, var(--safe-right));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+
+    .btn-viewer {
+      min-height: var(--touch-min);
+      min-width: var(--touch-min);
+      padding: 0 0.85rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .btn-viewer:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .viewer-title-box {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+    }
+
+    .viewer-title {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .viewer-timer {
+      font-size: 0.72rem;
+      color: #5eead4;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .viewer-frame-wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      background: #f8fafc;
+      padding-bottom: var(--safe-bottom);
+    }
+
+    .viewer-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .viewer-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: #f8fafc;
+      color: var(--navy-900);
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .viewer-loading.hidden {
+      opacity: 0;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border-color);
+      border-top-color: var(--navy-900);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* ==========================================================================
+       7. MODALS ("MY PROGRESS", QUICK SELF-LOG, & CLEAR HISTORY CONFIRMATION)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(6, 21, 41, 0.72);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding-top: var(--safe-top);
+      padding-bottom: var(--safe-bottom);
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 1rem;
+      }
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 780px;
+      max-height: 92dvh;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        border-radius: var(--radius-lg);
+      }
+    }
+
+    .modal-header {
+      background: var(--navy-900);
+      color: #ffffff;
+      padding: 0.85rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .modal-header h3 {
+      font-size: var(--fs-lg);
+      font-weight: 800;
+    }
+
+    .btn-close-modal {
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .modal-body {
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-box h4 {
+      font-size: var(--fs-base);
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.7rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .form-grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .form-field label {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-control {
+      width: 100%;
+      min-height: var(--touch-min);
+      padding: 0.55rem 0.8rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: #ffffff;
+      font-size: var(--fs-sm);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy-700);
+    }
+
+    .btn-primary {
+      min-height: var(--touch-min);
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: var(--navy-900);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: var(--fs-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--navy-700);
+    }
+
+    .btn-secondary {
+      min-height: var(--touch-min);
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      color: var(--navy-900);
+      font-weight: 700;
+      font-size: var(--fs-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-danger {
+      min-height: var(--touch-min);
+      padding: 0.6rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--rose-100);
+      color: var(--rose-600);
+      font-weight: 700;
+      font-size: var(--fs-xs);
+    }
+
+    .btn-danger-solid {
+      min-height: var(--touch-min);
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      background: var(--rose-600);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: var(--fs-sm);
+    }
+
+    /* Stats Summary Cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .stat-tile {
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.8rem 0.5rem;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: var(--fs-xl);
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    /* Subject Completion Progress Bars */
+    .subject-progress-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .prog-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-800), var(--teal-600));
+      border-radius: var(--radius-pill);
+      transition: width 0.3s ease;
+    }
+
+    /* Attempt History List */
+    .attempt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .attempt-item {
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .attempt-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .attempt-title {
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .attempt-score-badge {
+      font-size: var(--fs-xs);
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-pill);
+      background: var(--teal-100);
+      color: var(--teal-700);
+      white-space: nowrap;
+    }
+
+    .attempt-score-badge.unscored {
+      background: #e2e8f0;
+      color: var(--text-secondary);
+    }
+
+    .attempt-meta {
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .inline-confirm-box {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.85rem;
+      border-radius: var(--radius-sm);
+      background: var(--rose-100);
+      border: 1px solid #fecdd3;
+      color: #881337;
+      font-size: var(--fs-xs);
+    }
+
+    .inline-confirm-box.open {
+      display: block;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(1.25rem + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(140%);
+      background: var(--navy-950);
+      color: #ffffff;
+      padding: 0.7rem 1.15rem;
+      border-radius: var(--radius-pill);
+      font-size: var(--fs-xs);
+      font-weight: 700;
+      box-shadow: var(--shadow-lg);
+      z-index: 200;
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .app-footer {
+      max-width: var(--container-max);
+      width: 100%;
+      margin: 1rem auto 0;
+      padding: 1rem;
+      text-align: center;
+      font-size: var(--fs-xs);
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       STICKY APP HEADER
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="brand-emblem" aria-hidden="true">SST</div>
+        <div class="brand-titles">
+          <h1>THE SCIENCE SQUARE TUTORIALS</h1>
+          <span>Fostering Learning, Fueling Ambitions</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="install-app-btn" class="btn-header btn-install" hidden>
+          Install App
+        </button>
+        <button type="button" id="open-progress-btn" class="btn-header btn-progress" aria-label="Open My Progress">
+          <span>My Progress</span>
+          <span id="header-attempt-badge" class="badge-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA
+       ======================================================================== -->
+  <main class="main-container">
+
+    <!-- iPhone/iPad Safari Add to Home Screen Notice (shown only outside standalone mode) -->
+    <aside id="ios-install-banner" class="ios-banner" role="region" aria-label="Install on iOS">
+      <div class="ios-banner-text">
+        <strong>Install SST CBT on iPhone/iPad:</strong> Tap the Safari <strong>Share</strong> icon and choose <strong>"Add to Home Screen"</strong> for full-screen standalone access.
+      </div>
+      <button type="button" id="dismiss-ios-banner" class="btn-dismiss-ios" aria-label="Dismiss iOS install notice">✕</button>
+    </aside>
+
+    <!-- Hero Section -->
+    <section class="hero-card" aria-labelledby="hero-heading">
+      <div class="hero-tag">SST CBT &amp; Exam Practice Portal</div>
+      <h2 id="hero-heading">THE SCIENCE SQUARE TUTORIALS (SST)</h2>
+      <p class="hero-subtitle">Fostering Learning, Fueling Ambitions</p>
+      <p class="hero-desc">
+        Prepare smarter for UTME, Post-UTME, and O-Level science examinations with structured topic-by-topic CBT drills. Launch any live quiz below and save your scores directly on your phone.
+      </p>
+
+      <div class="hero-cta-row">
+        <button type="button" id="whatsapp-inquiry-btn" class="btn-whatsapp">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.59-.36.79-.36.2 0 .39.01.56.01.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.65-.15.27.1 1.69.8 1.98.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+          </svg>
+          <span>WhatsApp Tutorial Inquiry</span>
+        </button>
+
+        <div class="contact-pill">
+          <span>Phone Contact:</span>
+          <strong>08137450840</strong>
+        </div>
+      </div>
+
+      <div class="student-greeting-bar">
+        <span id="welcome-candidate-text">Welcome, <strong>Candidate</strong>! Set your name in <strong>My Progress</strong>.</span>
+        <span id="quick-stats-line">0 Quizzes Launched &bull; Best Score: —</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         UTME PHYSICS & CHEMISTRY 90+ DUAL MASTER ENGINE SHOWCASE
+         ====================================================================== -->
+    <section class="master-engine-section" aria-labelledby="master-engine-heading">
+      <div class="engine-banner-header">
+        <div class="engine-eyebrow">UTME 90+ Dual Master Engine + CBT Portal</div>
+        <h2 id="master-engine-heading">
+          Engineering a 90+ in UTME Physics &amp; Chemistry: The Ultimate Dual Master Engine + Interactive CBT Practice Portal
+        </h2>
+        <div class="engine-attention-callout">
+          <strong>Attention Students &amp; Parents:</strong> Stop wasting months on bulky classroom textbooks that don't match the speed and tricks of the JAMB Computer-Based Test (CBT)!
+        </div>
+      </div>
+
+      <!-- The Harsh Reality of UTME Physics & Chemistry -->
+      <div class="engine-sub-block">
+        <h3>The Harsh Reality of UTME Physics &amp; Chemistry</h3>
+        <p class="engine-sub-intro">
+          Every year, over <strong>1.5 million candidates</strong> sit for the UTME. Thousands of hardworking students who studied day and night end up scoring below their target in Physics and Chemistry. Why does this happen?
+        </p>
+
+        <div class="reality-grid">
+          <article class="reality-item">
+            <h4>1. Built for Classrooms, Not CBT Speed</h4>
+            <p>
+              Standard textbooks teach broad theory, but UTME tests speed, <strong>30-second calculation shortcuts</strong>, and niche syllabus details under strict time pressure.
+            </p>
+          </article>
+
+          <article class="reality-item">
+            <h4>2. Missing High-Yield Niche Topics</h4>
+            <p>
+              JAMB routinely sets distinction-level questions on topics skipped by standard summaries—such as <strong>Stokes' Law</strong>, <strong>Van der Waals real gas equation</strong>, <strong>Glass Prism Minimum Deviation</strong>, <strong>Potentiometer internal resistance</strong>, <strong>Photoelectric work function</strong>, and <strong>Radioactivity half-life calculations</strong>.
+            </p>
+          </article>
+
+          <article class="reality-item">
+            <h4>3. Exam Trap &amp; Unit Missteps</h4>
+            <p>
+              Candidates fall into engineered distractor options because they haven't been trained on examiner traps and unit conversion pitfalls.
+            </p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Introducing the 90+ Score Engine Dual System + Book Covers -->
+      <div>
+        <h3 style="font-size: var(--fs-lg); font-weight: 800; color: var(--navy-900); margin-bottom: 0.4rem;">
+          Introducing the 90+ Score Engine Dual System
+        </h3>
+        <p style="font-size: var(--fs-sm); color: var(--text-secondary); margin-bottom: 1rem;">
+          To guarantee first-choice university admission into high-demand courses—<strong>Medicine &amp; Surgery, Pharmacy, Engineering, Nursing, Computer Science, and Physical Sciences</strong>—you don't just need to pass; you need <strong>90+ in both Physics and Chemistry</strong>. We have engineered the ultimate zero-gap preparation system:
+        </p>
+
+        <!-- Dual Book Mockup Image Showcase -->
+        <div class="book-mockup-hero">
+          <div class="book-mockup-img-wrap">
+            <img
+              src="https://iili.io/oTP7RNn.png"
+              data-page-url="https://freeimage.host/i/oTP7RNn"
+              alt="UTME Physics 90+ and UTME Chemistry 90+ The JAMB UTME Mastery Guide Dual Book Mockup"
+              loading="lazy"
+              onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1';this.src='https://iili.io/oTP7RNn.jpg';}else{this.parentElement.parentElement.style.display='none';}"
+            />
+          </div>
+          <div class="book-mockup-caption">
+            UTME Physics 90+ &amp; UTME Chemistry 90+ — The Complete JAMB UTME Mastery Guide Bundle
+          </div>
+        </div>
+
+        <div class="books-showcase-grid">
+          <!-- Book 1: UTME Physics 90+ -->
+          <article class="book-feature-card">
+            <div class="book-card-details">
+              <h3>1. UTME Physics: The Master 90+ Score Engine</h3>
+              <ul class="engine-bullet-list">
+                <li><strong>100% Syllabus Coverage:</strong> Complete, 5-part breakdown from Mechanics to Modern Physics.</li>
+                <li><strong>30-Second Calculation Shortcuts:</strong> Instant formulas for S.H.M velocity, pendulum periods, lens formulas, RLC resonance, and nuclear binding energy.</li>
+                <li><strong>Exam Trap Alerts:</strong> Step-by-step guides that highlight examiner traps before you fall for them in the exam hall.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Book 2: UTME Chemistry 90+ -->
+          <article class="book-feature-card">
+            <div class="book-card-details">
+              <h3>2. UTME Chemistry: The Master 90+ Score Engine</h3>
+              <ul class="engine-bullet-list">
+                <li><strong>Zero-Gap Architecture:</strong> Comprehensive coverage across all 6 core divisions—from Stoichiometry, Gas Laws, and Electrochemistry to Organic Chemistry and Astronomical Chemistry.</li>
+                <li><strong>Qualitative Reaction Matrices:</strong> Flame test tables, cation/anion identification routines, and IUPAC nomenclature shortcuts.</li>
+                <li><strong>360+ Intensive Practice Questions:</strong> Complete exam-focused revision mapped directly to CBT drills.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Pillar 3: Interactive CBT Practice Quiz Portal & Why Parents/Students Choose -->
+      <div class="engine-sub-block">
+        <h3>3. The Interactive CBT Practice Quiz Portal</h3>
+        <ul class="engine-bullet-list" style="margin-bottom: 1rem;">
+          <li><strong>Real CBT Experience:</strong> Every single question from both books is loaded into an interactive, time-tracked CBT engine right below on this portal.</li>
+          <li><strong>Instant Feedback &amp; Detailed Explanations:</strong> Know instantly why an answer is correct or incorrect, review step-by-step mathematical workings, and track your weak areas before exam day.</li>
+        </ul>
+
+        <h3 style="margin-top: 0.5rem;">Why Parents &amp; Students Choose This Master Engine System</h3>
+        <div class="dual-audience-grid">
+          <div class="audience-card">
+            <h4>For Candidates</h4>
+            <p>
+              Practice under timed exam conditions, eliminate exam anxiety, master high-yield calculation shortcuts, and hit a <strong>90+ score</strong> with total confidence.
+            </p>
+          </div>
+          <div class="audience-card">
+            <h4>For Parents</h4>
+            <p>
+              Protect your child's academic future. Avoid the pain and cost of re-sitting JAMB next year by giving them the exact system designed for <strong>first-sitting distinction</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete Bundle & Instant WhatsApp Access -->
+      <div class="bundle-cta-card">
+        <h3>What You Get in the Complete Bundle</h3>
+        <ul class="bundle-items">
+          <li>
+            <span class="bundle-num">1</span>
+            <span><strong>Soft Copy (PDF/E-Book):</strong> UTME Physics: The Master 90+ Score Engine</span>
+          </li>
+          <li>
+            <span class="bundle-num">2</span>
+            <span><strong>Soft Copy (PDF/E-Book):</strong> UTME Chemistry: The Master 90+ Score Engine</span>
+          </li>
+          <li>
+            <span class="bundle-num">3</span>
+            <span><strong>Full Access Pass:</strong> Interactive Online CBT Practice Portal with instant scoring, progress tracking, and detailed answer explanations.</span>
+          </li>
+        </ul>
+
+        <div class="bundle-delivery-bar">
+          <div style="font-size: var(--fs-sm); font-weight: 700; color: #ffffff;">
+            How to Get Instant Access: Connect directly with the author on WhatsApp to receive your PDFs and CBT access within minutes!
+          </div>
+
+          <div class="bundle-delivery-meta">
+            <span>Direct WhatsApp / Call: 08137450840</span>
+            <span>&bull;</span>
+            <span>Instant Delivery straight to your WhatsApp</span>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;">
+            <button type="button" id="bundle-whatsapp-btn" class="btn-whatsapp">
+              <span>Get Your Soft Copy &amp; CBT Access on WhatsApp</span>
+            </button>
+            <a href="#subjects-container" class="contact-pill" style="text-decoration: none;">
+              <span>Try Live CBT Quizzes Below &darr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subject Filter Tabs & Search Bar -->
+    <section class="controls-section" aria-label="Filter Subjects and Quizzes">
+      <div id="subject-tabs" class="subject-tabs" role="tablist"></div>
+
+      <div class="filter-meta-row">
+        <div class="search-box">
+          <input
+            type="search"
+            id="quiz-search-input"
+            class="search-input"
+            placeholder="Search quiz part, topic, or subject..."
+            aria-label="Search quizzes"
+          />
+        </div>
+
+        <div class="status-legend">
+          <span><i class="legend-dot dot-live"></i>Live CBT</span>
+          <span><i class="legend-dot dot-soon"></i>Coming Soon</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Subject & Quiz Grid Container -->
+    <div id="subjects-container" aria-live="polite"></div>
+
+  </main>
+
+  <footer class="app-footer">
+    <strong>THE SCIENCE SQUARE TUTORIALS (SST)</strong> &bull; Fostering Learning, Fueling Ambitions &bull; Phone: 08137450840
+  </footer>
+
+  <!-- ========================================================================
+       FULL-SCREEN IN-APP IFRAME VIEWER (QUIZZES & WHATSAPP)
+       ======================================================================== -->
+  <section id="iframe-viewer" class="iframe-viewer" aria-label="In-App Quiz and Link Viewer" aria-hidden="true">
+    <div class="viewer-topbar">
+      <button type="button" id="viewer-back-btn" class="btn-viewer" aria-label="Go back and close viewer">
+        <span>&#8592; Back</span>
+      </button>
+
+      <div class="viewer-title-box">
+        <div id="viewer-title" class="viewer-title">Loading...</div>
+        <div id="viewer-timer" class="viewer-timer">Session Time: 00:00</div>
+      </div>
+
+      <button type="button" id="viewer-reload-btn" class="btn-viewer" aria-label="Reload current frame">
+        <span>&#8635; Reload</span>
+      </button>
+    </div>
+
+    <div class="viewer-frame-wrap">
+      <div id="viewer-loading" class="viewer-loading">
+        <div class="spinner"></div>
+        <span>Loading inside SST Portal...</span>
+      </div>
+      <iframe
+        id="viewer-iframe"
+        class="viewer-iframe"
+        title="SST In-App Portal Viewer"
+        allow="fullscreen; clipboard-write"
+      ></iframe>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       QUICK SELF-LOG SCORE MODAL (TRIGGERED WHEN CLOSING A QUIZ)
+       ======================================================================== -->
+  <div id="quick-log-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="quick-log-heading">
+    <div class="modal-panel" style="max-width: 500px;">
+      <div class="modal-header">
+        <h3 id="quick-log-heading">Record Your Quiz Score</h3>
+        <button type="button" id="close-quick-log-btn" class="btn-close-modal" aria-label="Close score logger">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: var(--fs-sm); color: var(--text-secondary);">
+          Completed <strong id="quick-log-quiz-name" style="color: var(--navy-900);"></strong>? Log your score below so it stays saved on your device.
+        </p>
+
+        <form id="quick-log-form" class="form-grid">
+          <input type="hidden" id="quick-log-attempt-id" />
+          <div class="form-grid form-grid-2">
+            <div class="form-field">
+              <label for="quick-raw-score">Raw Score</label>
+              <input type="number" id="quick-raw-score" class="form-control" min="0" step="0.5" placeholder="e.g. 42" required />
+            </div>
+            <div class="form-field">
+              <label for="quick-total-questions">Total Questions</label>
+              <input type="number" id="quick-total-questions" class="form-control" min="1" step="1" placeholder="e.g. 50" required />
+            </div>
+          </div>
+
+          <div id="quick-score-preview" style="font-size: var(--fs-sm); font-weight: 700; color: var(--teal-700);">
+            Percentage: —
+          </div>
+
+          <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+            <button type="submit" class="btn-primary" style="flex: 1;">Save Score</button>
+            <button type="button" id="skip-quick-log-btn" class="btn-secondary">Skip</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       "MY PROGRESS" & CANDIDATE PROFILE MODAL
+       ======================================================================== -->
+  <div id="progress-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="progress-modal-heading">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3 id="progress-modal-heading">My Progress &amp; Candidate Profile</h3>
+        <button type="button" id="close-progress-btn" class="btn-close-modal" aria-label="Close My Progress">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- 1. Candidate Profile Card -->
+        <section class="card-box" aria-labelledby="profile-card-heading">
+          <h4 id="profile-card-heading">Candidate Profile</h4>
+          <form id="candidate-profile-form" class="form-grid">
+            <div class="form-grid form-grid-2">
+              <div class="form-field">
+                <label for="candidate-name-input">Full Name</label>
+                <input
+                  type="text"
+                  id="candidate-name-input"
+                  class="form-control"
+                  placeholder="e.g. Adebayo Chinedu Musa"
+                  maxlength="80"
+                />
+              </div>
+              <div class="form-field">
+                <label for="candidate-target-input">Target Exam / Department (Optional)</label>
+                <input
+                  type="text"
+                  id="candidate-target-input"
+                  class="form-control"
+                  placeholder="e.g. UTME / Medicine & Surgery"
+                  maxlength="80"
+                />
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="btn-primary">Save Profile</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 2. Summary Stat Cards -->
+        <section class="card-box" aria-labelledby="stats-card-heading">
+          <h4 id="stats-card-heading">Performance Summary</h4>
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <div id="stat-attempts" class="stat-value">0</div>
+              <div class="stat-label">Attempts</div>
+            </div>
+            <div class="stat-tile">
+              <div id="stat-avg-score" class="stat-value">—</div>
+              <div class="stat-label">Avg Score</div>
+            </div>
+            <div class="stat-tile">
+              <div id="stat-best-score" class="stat-value">—</div>
+              <div class="stat-label">Best Score</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Per-Subject Completion Progress -->
+        <section class="card-box" aria-labelledby="subject-prog-heading">
+          <h4 id="subject-prog-heading">Subject Completion Progress</h4>
+          <div id="subject-progress-list" class="subject-progress-list"></div>
+        </section>
+
+        <!-- 4. Self-Log Form inside My Progress -->
+        <section class="card-box" aria-labelledby="manual-log-heading">
+          <h4 id="manual-log-heading">Record Quiz Score Manually</h4>
+          <form id="manual-log-form" class="form-grid">
+            <div class="form-grid form-grid-2">
+              <div class="form-field">
+                <label for="manual-subject-select">Subject</label>
+                <select id="manual-subject-select" class="form-control" required></select>
+              </div>
+              <div class="form-field">
+                <label for="manual-quiz-select">Quiz Title</label>
+                <select id="manual-quiz-select" class="form-control" required></select>
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-3">
+              <div class="form-field">
+                <label for="manual-raw-score">Raw Score</label>
+                <input type="number" id="manual-raw-score" class="form-control" min="0" step="0.5" placeholder="e.g. 64" required />
+              </div>
+              <div class="form-field">
+                <label for="manual-total-questions">Total Questions</label>
+                <input type="number" id="manual-total-questions" class="form-control" min="1" step="1" placeholder="e.g. 80" required />
+              </div>
+              <div class="form-field" style="justify-content: flex-end;">
+                <button type="submit" class="btn-primary" style="width: 100%;">Save Score</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- 5. Filterable Recent Attempt Log -->
+        <section class="card-box" aria-labelledby="attempt-log-heading">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem;">
+            <h4 id="attempt-log-heading" style="margin-bottom: 0;">Recent Attempt Log</h4>
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;">
+              <select id="history-subject-filter" class="form-control" style="min-height: 44px; padding: 0.35rem 0.65rem;" aria-label="Filter attempt history by subject">
+                <option value="ALL">All Subjects</option>
+              </select>
+              <button type="button" id="clear-history-btn" class="btn-danger">Clear Saved History</button>
+            </div>
+          </div>
+
+          <!-- Non-blocking Confirmation Box for Clear Saved History -->
+          <div id="clear-confirm-box" class="inline-confirm-box" role="alert">
+            <p style="font-weight: 700; margin-bottom: 0.55rem;">
+              Are you sure you want to permanently delete all saved quiz attempts, launch counts, and recorded scores on this device?
+            </p>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <button type="button" id="confirm-clear-yes" class="btn-danger-solid">Yes, Clear History</button>
+              <button type="button" id="confirm-clear-no" class="btn-secondary">Cancel</button>
+            </div>
+          </div>
+
+          <div id="attempt-history-list" class="attempt-list"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       APPLICATION JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    /* ==========================================================================
+       1. EDITABLE APP SETTINGS & SUBJECT ARRAYS (EDIT DIRECTLY ON GITHUB)
+       ========================================================================== */
+    const APP_CONFIG = {
+      academyName: "THE SCIENCE SQUARE TUTORIALS",
+      shortName: "SST CBT",
+      subtitle: "Fostering Learning, Fueling Ambitions",
+      phoneNumber: "08137450840",
+      whatsappBaseUrl: "https://wa.me",
+      whatsappInquiryMessage:
+        "Hello THE SCIENCE SQUARE TUTORIALS (SST), I would like to make an enquiry about your tutorials and CBT examination preparation.",
+      themeColor: "#0b2545",
+      storageKey: "sst_cbt_student_progress_v1"
+    };
+
+    const SUBJECTS_DATA = [
+      {
+        id: "english",
+        name: "Use of English",
+        code: "ENG",
+        quizzes: [
+          {
+            id: "eng-1",
+            part: "Part 1",
+            title: "Use of English Part One: Comprehension & Summary",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "eng-2",
+            part: "Part 2",
+            title: "Use of English Part Two: Lexis, Antonyms & Synonyms",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "eng-3",
+            part: "Part 3",
+            title: "Use of English Part Three: Sentence Structure & Concord",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "eng-4",
+            part: "Part 4",
+            title: "Use of English Part Four: Idioms & Contextual Usage",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "eng-5",
+            part: "Part 5",
+            title: "Use of English Part Five: Oral English & Stress Patterns",
+            url: "",
+            comingSoon: true
+          }
+        ]
+      },
+      {
+        id: "physics",
+        name: "Physics",
+        code: "PHY",
+        quizzes: [
+          {
+            id: "phy-1",
+            part: "Part 1",
+            title: "Physics Part One: Mechanics & Properties of Matter",
+            url: "https://tss-phy-part-1.oneapp.dev/",
+            comingSoon: false
+          },
+          {
+            id: "phy-2",
+            part: "Part 2",
+            title: "Physics Part Two: Heat & Thermal Physics",
+            url: "https://tss-phy-part-2.oneapp.dev/",
+            comingSoon: false
+          },
+          {
+            id: "phy-3",
+            part: "Part 3",
+            title: "Physics Part Three: Waves, Sound & Optics",
+            url: "https://tss-phy-part-3.oneapp.dev/",
+            comingSoon: false
+          },
+          {
+            id: "phy-4",
+            part: "Part 4",
+            title: "Physics Part Four: Electricity & Magnetism (Sections S – AB + Extra)",
+            url: "https://tss-phy-part-4.oneapp.dev/",
+            comingSoon: false
+          },
+          {
+            id: "phy-5",
+            part: "Part 5",
+            title: "Physics Part Five: Modern Physics & Electronics (50 Practice Questions)",
+            url: "https://tss-phy-part-5.oneapp.dev/",
+            comingSoon: false
+          }
+        ]
+      },
+      {
+        id: "chemistry",
+        name: "Chemistry",
+        code: "CHM",
+        quizzes: [
+          {
+            id: "chm-1",
+            part: "Part 1",
+            title: "Chemistry Part One: Basic Concepts & Principles (80 Practice Questions)",
+            url: "https://tss-chem-part-1.oneapp.dev/",
+            comingSoon: false
+          },
+          {
+            id: "chm-2",
+            part: "Part 2",
+            title: "Chemistry Part Two: Physical & General Chemistry (100 Practice Questions)",
+            url: "https://tss-chem-part-2new.oneapp.dev/",
+            comingSoon: false
+          },
+          {
+            id: "chm-3",
+            part: "Part 3",
+            title: "Chemistry Part Three: Electrochemistry & Chemical Reactions (90 Practice Questions)",
+            url: "https://tss-chem-part-3.oneapp.dev/",
+            comingSoon: false
+          },
+          {
+            id: "chm-4",
+            part: "Part 4",
+            title: "Chemistry Part Four: Metals & Non-metals (70 Practice Questions)",
+            url: "https://tss-chem-part-4.oneapp.dev/",
+            comingSoon: false
+          },
+          {
+            id: "chm-5-6",
+            part: "Parts 5 & 6",
+            title: "Chemistry Parts 5 & 6: Organic, Industry & Astronomical Chemistry (68 Questions)",
+            url: "https://tss-chem-part-5-6.oneapp.dev/",
+            comingSoon: false
+          }
+        ]
+      },
+      {
+        id: "mathematics",
+        name: "Mathematics",
+        code: "MTH",
+        quizzes: [
+          {
+            id: "mth-1",
+            part: "Part 1",
+            title: "Mathematics Part One: Number Bases, Indices & Logarithms",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "mth-2",
+            part: "Part 2",
+            title: "Mathematics Part Two: Algebra, Polynomials & Progressions",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "mth-3",
+            part: "Part 3",
+            title: "Mathematics Part Three: Geometry, Mensuration & Trigonometry",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "mth-4",
+            part: "Part 4",
+            title: "Mathematics Part Four: Differential & Integral Calculus",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "mth-5",
+            part: "Part 5",
+            title: "Mathematics Part Five: Probability, Statistics & Matrices",
+            url: "",
+            comingSoon: true
+          }
+        ]
+      },
+      {
+        id: "biology",
+        name: "Biology",
+        code: "BIO",
+        quizzes: [
+          {
+            id: "bio-1",
+            part: "Part 1",
+            title: "Biology Part One: Cell Structure, Organization & Classification",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "bio-2",
+            part: "Part 2",
+            title: "Biology Part Two: Nutrition, Transport & Respiration",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "bio-3",
+            part: "Part 3",
+            title: "Biology Part Three: Excretion, Coordination & Reproduction",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "bio-4",
+            part: "Part 4",
+            title: "Biology Part Four: Ecology, Conservation & Population",
+            url: "",
+            comingSoon: true
+          },
+          {
+            id: "bio-5",
+            part: "Part 5",
+            title: "Biology Part Five: Genetics, Heredity & Evolution",
+            url: "",
+            comingSoon: true
+          }
+        ]
+      }
+    ];
+
+    /* ==========================================================================
+       2. INLINE PWA MANIFEST (BLOB) & INLINE SERVICE WORKER REGISTRATION
+       ========================================================================== */
+    function initInlinePWA() {
+      try {
+        const createSvgIconDataUrl = (size) => {
+          const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0b2545"/>
+                <stop offset="100%" stop-color="#0d9488"/>
+              </linearGradient>
+            </defs>
+            <rect width="${size}" height="${size}" rx="${Math.round(size * 0.2)}" fill="url(#g)"/>
+            <circle cx="${size * 0.5}" cy="${size * 0.42}" r="${size * 0.22}" fill="none" stroke="#99f6e4" stroke-width="${Math.max(4, Math.round(size * 0.025))}"/>
+            <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="${Math.round(size * 0.2)}" fill="#ffffff">SST</text>
+            <text x="50%" y="76%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="${Math.round(size * 0.085)}" fill="#ccfbf1">CBT PORTAL</text>
+          </svg>`;
+          return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        };
+
+        const icon192 = createSvgIconDataUrl(192);
+        const icon512 = createSvgIconDataUrl(512);
+
+        const appleIconLink = document.getElementById("apple-touch-icon-link");
+        if (appleIconLink) appleIconLink.href = icon192;
+
+        const manifestObj = {
+          name: "THE SCIENCE SQUARE TUTORIALS (SST)",
+          short_name: "SST CBT",
+          description: APP_CONFIG.subtitle,
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          orientation: "any",
+          background_color: "#f4f7fb",
+          theme_color: APP_CONFIG.themeColor,
+          icons: [
+            { src: icon192, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+            { src: icon512, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById("pwa-manifest-link");
+        if (manifestLink) manifestLink.href = manifestUrl;
+
+        // Register inline Service Worker caching the app shell (./)
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+          const swCode = `
+            const CACHE_NAME = "sst-cbt-shell-v1";
+            const APP_SHELL = ["./"];
+
+            self.addEventListener("install", (event) => {
+              event.waitUntil(
+                caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).catch(() => {})
+              );
+              self.skipWaiting();
+            });
+
+            self.addEventListener("activate", (event) => {
+              event.waitUntil(
+                caches.keys().then((keys) =>
+                  Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+                )
+              );
+              self.clients.claim();
+            });
+
+            self.addEventListener("fetch", (event) => {
+              if (event.request.method !== "GET") return;
+              const url = new URL(event.request.url);
+              if (url.origin !== self.location.origin) return;
+
+              event.respondWith(
+                caches.match(event.request).then((cached) => {
+                  const networkFetch = fetch(event.request)
+                    .then((response) => {
+                      if (response && response.status === 200) {
+                        const copy = response.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                      }
+                      return response;
+                    })
+                    .catch(() => cached);
+                  return cached || networkFetch;
+                })
+              );
+            });
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          const swUrl = URL.createObjectURL(swBlob);
+          navigator.serviceWorker.register(swUrl, { scope: "./" }).catch(() => {
+            // Silently ignore if hosted in restricted sandbox where Blob SW scope is blocked
+          });
+        }
+      } catch (err) {
+        console.warn("PWA initialization skipped:", err);
+      }
+    }
+
+    /* ==========================================================================
+       3. LOCALSTORAGE STATE MANAGEMENT
+       ========================================================================== */
+    const DEFAULT_STATE = {
+      profile: {
+        fullName: "",
+        targetExam: ""
+      },
+      launchCounts: {}, // { [quizId]: number }
+      attempts: []      // Array of attempt objects
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(APP_CONFIG.storageKey);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          profile: {
+            fullName: parsed?.profile?.fullName || "",
+            targetExam: parsed?.profile?.targetExam || ""
+          },
+          launchCounts: parsed?.launchCounts && typeof parsed.launchCounts === "object" ? parsed.launchCounts : {},
+          attempts: Array.isArray(parsed?.attempts) ? parsed.attempts : []
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(APP_CONFIG.storageKey, JSON.stringify(appState));
+      } catch (e) {
+        showToast("Storage full: unable to save progress.");
+      }
+    }
+
+    /* ==========================================================================
+       4. UI HELPERS & FORMATTERS
+       ========================================================================== */
+    let activeSubjectFilter = "ALL";
+    let searchQuery = "";
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toastEl = document.getElementById("toast");
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2800);
+    }
+
+    function formatDuration(seconds) {
+      const s = Math.max(0, Math.floor(seconds || 0));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function formatDateTime(isoString) {
+      try {
+        const d = new Date(isoString);
+        return d.toLocaleString(undefined, {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (e) {
+        return isoString;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /* ==========================================================================
+       5. RENDER LANDING PAGE (TABS, SUBJECTS, QUIZ CARDS, HEADER STATS)
+       ========================================================================== */
+    function renderHeaderAndGreeting() {
+      const badge = document.getElementById("header-attempt-badge");
+      const welcomeText = document.getElementById("welcome-candidate-text");
+      const quickStatsLine = document.getElementById("quick-stats-line");
+
+      const totalAttempts = appState.attempts.length;
+      badge.textContent = totalAttempts;
+
+      const name = appState.profile.fullName.trim();
+      const target = appState.profile.targetExam.trim();
+
+      if (name) {
+        welcomeText.innerHTML = `Welcome back, <strong>${escapeHtml(name)}</strong>${target ? ` (${escapeHtml(target)})` : ""}!`;
+      } else {
+        welcomeText.innerHTML = `Welcome, <strong>Candidate</strong>! Set your name in <strong>My Progress</strong>.`;
+      }
+
+      const scoredAttempts = appState.attempts.filter((a) => typeof a.percentage === "number");
+      const bestScore = scoredAttempts.length
+        ? Math.max(...scoredAttempts.map((a) => a.percentage)).toFixed(1) + "%"
+        : "—";
+
+      quickStatsLine.textContent = `${totalAttempts} Quiz Session${totalAttempts === 1 ? "" : "s"} • Best Score: ${bestScore}`;
+    }
+
+    function renderSubjectTabs() {
+      const tabsContainer = document.getElementById("subject-tabs");
+      const allSubjects = [{ id: "ALL", name: "All Subjects" }, ...SUBJECTS_DATA];
+
+      tabsContainer.innerHTML = allSubjects
+        .map((sub) => {
+          const isActive = activeSubjectFilter === sub.id;
+          return `<button type="button" class="tab-btn ${isActive ? "active" : ""}" role="tab" aria-selected="${isActive}" data-subject-tab="${escapeHtml(sub.id)}">${escapeHtml(sub.name)}</button>`;
+        })
+        .join("");
+
+      tabsContainer.querySelectorAll("[data-subject-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeSubjectFilter = btn.getAttribute("data-subject-tab");
+          renderSubjectTabs();
+          renderSubjectsGrid();
+        });
+      });
+    }
+
+    function renderSubjectsGrid() {
+      const container = document.getElementById("subjects-container");
+      const query = searchQuery.trim().toLowerCase();
+
+      const filteredSubjects = SUBJECTS_DATA.filter((sub) => {
+        if (activeSubjectFilter !== "ALL" && sub.id !== activeSubjectFilter) return false;
+        return true;
+      });
+
+      let html = "";
+      let totalMatchedQuizzes = 0;
+
+      filteredSubjects.forEach((subject) => {
+        const matchedQuizzes = subject.quizzes.filter((q) => {
+          if (!query) return true;
+          return (
+            q.title.toLowerCase().includes(query) ||
+            q.part.toLowerCase().includes(query) ||
+            subject.name.toLowerCase().includes(query)
+          );
+        });
+
+        if (matchedQuizzes.length === 0) return;
+        totalMatchedQuizzes += matchedQuizzes.length;
+
+        const liveCount = subject.quizzes.filter((q) => !q.comingSoon && q.url).length;
+
+        html += `
+          <section class="subject-group" aria-labelledby="heading-${escapeHtml(subject.id)}">
+            <div class="subject-header">
+              <div class="subject-title-wrap">
+                <div class="subject-icon" aria-hidden="true">${escapeHtml(subject.code)}</div>
+                <h3 id="heading-${escapeHtml(subject.id)}">${escapeHtml(subject.name)}</h3>
+              </div>
+              <span class="subject-pill">${liveCount} / ${subject.quizzes.length} Live</span>
+            </div>
+
+            <div class="quiz-grid">
+              ${matchedQuizzes
+                .map((quiz) => {
+                  const isComingSoon = Boolean(quiz.comingSoon) || !quiz.url;
+                  const launches = appState.launchCounts[quiz.id] || 0;
+                  const bestAttempt = appState.attempts
+                    .filter((a) => a.quizId === quiz.id && typeof a.percentage === "number")
+                    .sort((a, b) => b.percentage - a.percentage)[0];
+
+                  return `
+                    <article class="quiz-card ${isComingSoon ? "is-coming-soon" : ""}">
+                      <div>
+                        <div class="quiz-card-top">
+                          <span class="part-label">${escapeHtml(quiz.part)}</span>
+                          <span class="status-badge ${isComingSoon ? "badge-soon" : "badge-live"}">
+                            ${isComingSoon ? "Coming Soon" : "Live CBT"}
+                          </span>
+                        </div>
+                        <h4 class="quiz-title" style="margin-top: 0.45rem;">${escapeHtml(quiz.title)}</h4>
+                      </div>
+
+                      <div>
+                        <div class="quiz-meta" style="margin-bottom: 0.65rem;">
+                          <span>Opened: <strong>${launches}x</strong></span>
+                          <span>Best: <strong>${bestAttempt ? bestAttempt.percentage.toFixed(1) + "%" : "—"}</strong></span>
+                        </div>
+
+                        ${
+                          isComingSoon
+                            ? `<button type="button" class="btn-launch btn-launch-soon" disabled aria-disabled="true">Coming Soon</button>`
+                            : `<button type="button" class="btn-launch btn-launch-live" data-launch-quiz="${escapeHtml(quiz.id)}" data-subject-id="${escapeHtml(subject.id)}">Start Quiz &rarr;</button>`
+                        }
+                      </div>
+                    </article>
+                  `;
+                })
+                .join("")}
+            </div>
+          </section>
+        `;
+      });
+
+      if (totalMatchedQuizzes === 0) {
+        html = `
+          <div class="card-box" style="text-align: center; padding: 2rem 1rem;">
+            <p style="font-weight: 700; color: var(--navy-900); margin-bottom: 0.35rem;">No matching quizzes found</p>
+            <p style="font-size: var(--fs-sm); color: var(--text-secondary);">Try clearing your search filter or selecting "All Subjects".</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+
+      container.querySelectorAll("[data-launch-quiz]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const quizId = btn.getAttribute("data-launch-quiz");
+          const subjectId = btn.getAttribute("data-subject-id");
+          openQuizInViewer(subjectId, quizId);
+        });
+      });
+    }
+
+    /* ==========================================================================
+       6. FULL-SCREEN IN-APP IFRAME VIEWER + HISTORY API BACK BUTTON HANDLING
+       ========================================================================== */
+    const viewerEl = document.getElementById("iframe-viewer");
+    const viewerIframe = document.getElementById("viewer-iframe");
+    const viewerTitleEl = document.getElementById("viewer-title");
+    const viewerTimerEl = document.getElementById("viewer-timer");
+    const viewerLoadingEl = document.getElementById("viewer-loading");
+
+    let activeViewerSession = null; // { type: 'quiz' | 'whatsapp', attemptId, subjectName, quizTitle, url, startTime, intervalId }
+
+    function openInAppViewer({ url, title, type, attemptId = null, subjectName = "" }) {
+      if (!url) return;
+
+      viewerTitleEl.textContent = title;
+      viewerLoadingEl.classList.remove("hidden");
+      viewerIframe.src = url;
+      viewerEl.classList.add("open");
+      viewerEl.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+
+      const startTime = Date.now();
+      viewerTimerEl.textContent = type === "quiz" ? "Session Time: 00:00" : "In-App WhatsApp Portal";
+
+      const intervalId = setInterval(() => {
+        if (!activeViewerSession) return;
+        const elapsedSec = Math.floor((Date.now() - activeViewerSession.startTime) / 1000);
+        if (type === "quiz") {
+          viewerTimerEl.textContent = `Session Time: ${formatDuration(elapsedSec)}`;
+        }
+      }, 1000);
+
+      activeViewerSession = {
+        type,
+        attemptId,
+        subjectName,
+        quizTitle: title,
+        url,
+        startTime,
+        intervalId
+      };
+
+      // Wire Android hardware / browser back button via History API
+      try {
+        history.pushState({ sstViewerOpen: true }, "", "#viewer");
+      } catch (e) {
+        // Ignore if history pushState is restricted
+      }
+    }
+
+    function closeInAppViewer(fromPopState = false) {
+      if (!activeViewerSession) return;
+
+      const session = activeViewerSession;
+      activeViewerSession = null;
+      clearInterval(session.intervalId);
+
+      const elapsedSec = Math.max(1, Math.round((Date.now() - session.startTime) / 1000));
+
+      // Update saved duration on the attempt record if this was a quiz
+      if (session.type === "quiz" && session.attemptId) {
+        const attempt = appState.attempts.find((a) => a.id === session.attemptId);
+        if (attempt) {
+          attempt.durationSeconds = elapsedSec;
+          saveState();
+          renderHeaderAndGreeting();
+          renderSubjectsGrid();
+        }
+      }
+
+      viewerEl.classList.remove("open");
+      viewerEl.setAttribute("aria-hidden", "true");
+      viewerIframe.src = "about:blank";
+      document.body.style.overflow = "";
+
+      if (!fromPopState && window.location.hash === "#viewer") {
+        try {
+          history.back();
+        } catch (e) {
+          // Fallback if history.back fails
+        }
+      }
+
+      // Prompt quick self-log score form when closing a quiz
+      if (session.type === "quiz" && session.attemptId) {
+        openQuickLogModal(session.attemptId, session.quizTitle);
+      }
+    }
+
+    viewerIframe.addEventListener("load", () => {
+      viewerLoadingEl.classList.add("hidden");
+    });
+
+    document.getElementById("viewer-back-btn").addEventListener("click", () => {
+      closeInAppViewer(false);
+    });
+
+    document.getElementById("viewer-reload-btn").addEventListener("click", () => {
+      if (!activeViewerSession) return;
+      viewerLoadingEl.classList.remove("hidden");
+      viewerIframe.src = activeViewerSession.url;
+      showToast("Reloading current view...");
+    });
+
+    window.addEventListener("popstate", () => {
+      if (activeViewerSession) {
+        closeInAppViewer(true);
+      }
+    });
+
+    function openQuizInViewer(subjectId, quizId) {
+      const subject = SUBJECTS_DATA.find((s) => s.id === subjectId);
+      if (!subject) return;
+      const quiz = subject.quizzes.find((q) => q.id === quizId);
+      if (!quiz || quiz.comingSoon || !quiz.url) return;
+
+      // Increment launch count and record automatic attempt log
+      const nextCount = (appState.launchCounts[quiz.id] || 0) + 1;
+      appState.launchCounts[quiz.id] = nextCount;
+
+      const attemptId = "att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      appState.attempts.unshift({
+        id: attemptId,
+        timestamp: new Date().toISOString(),
+        subjectId: subject.id,
+        subjectName: subject.name,
+        quizId: quiz.id,
+        quizTitle: quiz.title,
+        launchCount: nextCount,
+        durationSeconds: 0,
+        rawScore: null,
+        totalQuestions: null,
+        percentage: null
+      });
+
+      saveState();
+      renderHeaderAndGreeting();
+      renderSubjectsGrid();
+
+      openInAppViewer({
+        url: quiz.url,
+        title: quiz.title,
+        type: "quiz",
+        attemptId,
+        subjectName: subject.name
+      });
+    }
+
+    // WhatsApp button opens inside the full-screen in-app iframe viewer
+    function openWhatsappInquiryInViewer() {
+      const encodedMsg = encodeURIComponent(APP_CONFIG.whatsappInquiryMessage);
+      const waUrl = `${APP_CONFIG.whatsappBaseUrl}?text=${encodedMsg}`;
+      openInAppViewer({
+        url: waUrl,
+        title: "WhatsApp Tutorial & 90+ Master Engine Order — SST (08137450840)",
+        type: "whatsapp"
+      });
+    }
+
+    document.getElementById("whatsapp-inquiry-btn").addEventListener("click", openWhatsappInquiryInViewer);
+    document.getElementById("bundle-whatsapp-btn").addEventListener("click", openWhatsappInquiryInViewer);
+
+    /* ==========================================================================
+       7. QUICK SELF-LOG SCORE MODAL (AFTER CLOSING QUIZ)
+       ========================================================================== */
+    const quickLogModal = document.getElementById("quick-log-modal");
+    const quickRawInput = document.getElementById("quick-raw-score");
+    const quickTotalInput = document.getElementById("quick-total-questions");
+    const quickPreviewEl = document.getElementById("quick-score-preview");
+
+    function updateQuickPreview() {
+      const raw = parseFloat(quickRawInput.value);
+      const total = parseFloat(quickTotalInput.value);
+      if (!isNaN(raw) && !isNaN(total) && total > 0 && raw >= 0) {
+        const pct = Math.min(100, (raw / total) * 100);
+        quickPreviewEl.textContent = `Percentage: ${pct.toFixed(1)}% (${raw}/${total})`;
+      } else {
+        quickPreviewEl.textContent = "Percentage: —";
+      }
+    }
+
+    quickRawInput.addEventListener("input", updateQuickPreview);
+    quickTotalInput.addEventListener("input", updateQuickPreview);
+
+    function openQuickLogModal(attemptId, quizTitle) {
+      document.getElementById("quick-log-attempt-id").value = attemptId;
+      document.getElementById("quick-log-quiz-name").textContent = quizTitle;
+      quickRawInput.value = "";
+      quickTotalInput.value = "";
+      quickPreviewEl.textContent = "Percentage: —";
+      quickLogModal.classList.add("open");
+    }
+
+    function closeQuickLogModal() {
+      quickLogModal.classList.remove("open");
+    }
+
+    document.getElementById("close-quick-log-btn").addEventListener("click", closeQuickLogModal);
+    document.getElementById("skip-quick-log-btn").addEventListener("click", closeQuickLogModal);
+
+    document.getElementById("quick-log-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const attemptId = document.getElementById("quick-log-attempt-id").value;
+      const raw = parseFloat(quickRawInput.value);
+      const total = parseFloat(quickTotalInput.value);
+
+      if (isNaN(raw) || isNaN(total) || total <= 0 || raw < 0 || raw > total) {
+        showToast("Please enter a valid score not exceeding total questions.");
+        return;
+      }
+
+      const pct = Number(((raw / total) * 100).toFixed(1));
+      const attempt = appState.attempts.find((a) => a.id === attemptId);
+      if (attempt) {
+        attempt.rawScore = raw;
+        attempt.totalQuestions = total;
+        attempt.percentage = pct;
+        saveState();
+        renderHeaderAndGreeting();
+        renderSubjectsGrid();
+        showToast(`Saved score: ${raw}/${total} (${pct}%)`);
+      }
+      closeQuickLogModal();
+    });
+
+    /* ==========================================================================
+       8. "MY PROGRESS" & CANDIDATE PROFILE MODAL
+       ========================================================================== */
+    const progressModal = document.getElementById("progress-modal");
+    const manualSubjectSelect = document.getElementById("manual-subject-select");
+    const manualQuizSelect = document.getElementById("manual-quiz-select");
+    const historyFilterSelect = document.getElementById("history-subject-filter");
+
+    function populateProgressSelects() {
+      manualSubjectSelect.innerHTML = SUBJECTS_DATA.map(
+        (s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`
+      ).join("");
+
+      historyFilterSelect.innerHTML =
+        `<option value="ALL">All Subjects</option>` +
+        SUBJECTS_DATA.map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
+
+      updateManualQuizOptions();
+    }
+
+    function updateManualQuizOptions() {
+      const selectedSubId = manualSubjectSelect.value;
+      const subject = SUBJECTS_DATA.find((s) => s.id === selectedSubId) || SUBJECTS_DATA[0];
+      manualQuizSelect.innerHTML = subject.quizzes
+        .map((q) => `<option value="${escapeHtml(q.id)}">${escapeHtml(q.title)}</option>`)
+        .join("");
+    }
+
+    manualSubjectSelect.addEventListener("change", updateManualQuizOptions);
+
+    function renderProgressDashboard() {
+      // 1. Profile inputs
+      document.getElementById("candidate-name-input").value = appState.profile.fullName;
+      document.getElementById("candidate-target-input").value = appState.profile.targetExam;
+
+      // 2. Summary stats
+      const attemptsCount = appState.attempts.length;
+      const scored = appState.attempts.filter((a) => typeof a.percentage === "number");
+      const avgScore = scored.length
+        ? (scored.reduce((sum, a) => sum + a.percentage, 0) / scored.length).toFixed(1) + "%"
+        : "—";
+      const bestScore = scored.length
+        ? Math.max(...scored.map((a) => a.percentage)).toFixed(1) + "%"
+        : "—";
+
+      document.getElementById("stat-attempts").textContent = attemptsCount;
+      document.getElementById("stat-avg-score").textContent = avgScore;
+      document.getElementById("stat-best-score").textContent = bestScore;
+
+      // 3. Per-subject completion progress
+      const progContainer = document.getElementById("subject-progress-list");
+      progContainer.innerHTML = SUBJECTS_DATA.map((sub) => {
+        const practicedQuizIds = new Set(
+          appState.attempts.filter((a) => a.subjectId === sub.id).map((a) => a.quizId)
+        );
+        const completed = practicedQuizIds.size;
+        const total = sub.quizzes.length;
+        const pct = Math.round((completed / total) * 100);
+
+        return `
+          <div>
+            <div class="prog-row-head">
+              <span>${escapeHtml(sub.name)}</span>
+              <span>${completed} / ${total} Quizzes Practiced (${pct}%)</span>
+            </div>
+            <div class="prog-track">
+              <div class="prog-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 4. Filterable Recent Attempt Log
+      renderAttemptHistoryList();
+    }
+
+    function renderAttemptHistoryList() {
+      const listEl = document.getElementById("attempt-history-list");
+      const filterSubId = historyFilterSelect.value;
+
+      const filtered = appState.attempts.filter((a) => {
+        if (filterSubId !== "ALL" && a.subjectId !== filterSubId) return false;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <p style="font-size: var(--fs-sm); color: var(--text-muted); text-align: center; padding: 1rem 0;">
+            No quiz attempts recorded for this filter yet. Launch any live quiz to start tracking!
+          </p>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((att) => {
+          const hasScore = typeof att.percentage === "number";
+          const scoreLabel = hasScore
+            ? `${att.rawScore}/${att.totalQuestions} (${att.percentage.toFixed(1)}%)`
+            : "Score not logged";
+
+          return `
+            <div class="attempt-item">
+              <div class="attempt-item-head">
+                <div class="attempt-title">${escapeHtml(att.quizTitle)}</div>
+                <span class="attempt-score-badge ${hasScore ? "" : "unscored"}">${escapeHtml(scoreLabel)}</span>
+              </div>
+              <div class="attempt-meta">
+                <span>Subject: <strong>${escapeHtml(att.subjectName)}</strong></span>
+                <span>Date: ${escapeHtml(formatDateTime(att.timestamp))}</span>
+                <span>Launch #${att.launchCount || 1}</span>
+                <span>Viewer Time: ${formatDuration(att.durationSeconds)}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    historyFilterSelect.addEventListener("change", renderAttemptHistoryList);
+
+    document.getElementById("open-progress-btn").addEventListener("click", () => {
+      document.getElementById("clear-confirm-box").classList.remove("open");
+      renderProgressDashboard();
+      progressModal.classList.add("open");
+    });
+
+    document.getElementById("close-progress-btn").addEventListener("click", () => {
+      progressModal.classList.remove("open");
+    });
+
+    // Candidate Profile Form Save
+    document.getElementById("candidate-profile-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      appState.profile.fullName = document.getElementById("candidate-name-input").value.trim();
+      appState.profile.targetExam = document.getElementById("candidate-target-input").value.trim();
+      saveState();
+      renderHeaderAndGreeting();
+      showToast("Candidate profile saved on this device.");
+    });
+
+    // Manual Self-Log Form inside My Progress
+    document.getElementById("manual-log-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const subId = manualSubjectSelect.value;
+      const quizId = manualQuizSelect.value;
+      const raw = parseFloat(document.getElementById("manual-raw-score").value);
+      const total = parseFloat(document.getElementById("manual-total-questions").value);
+
+      if (isNaN(raw) || isNaN(total) || total <= 0 || raw < 0 || raw > total) {
+        showToast("Enter a valid raw score not exceeding total questions.");
+        return;
+      }
+
+      const subject = SUBJECTS_DATA.find((s) => s.id === subId);
+      const quiz = subject?.quizzes.find((q) => q.id === quizId);
+      if (!subject || !quiz) return;
+
+      const pct = Number(((raw / total) * 100).toFixed(1));
+      const launchCount = appState.launchCounts[quiz.id] || 1;
+
+      appState.attempts.unshift({
+        id: "att_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        timestamp: new Date().toISOString(),
+        subjectId: subject.id,
+        subjectName: subject.name,
+        quizId: quiz.id,
+        quizTitle: quiz.title,
+        launchCount,
+        durationSeconds: 0,
+        rawScore: raw,
+        totalQuestions: total,
+        percentage: pct
+      });
+
+      saveState();
+      document.getElementById("manual-raw-score").value = "";
+      document.getElementById("manual-total-questions").value = "";
+      renderHeaderAndGreeting();
+      renderSubjectsGrid();
+      renderProgressDashboard();
+      showToast(`Score logged: ${raw}/${total} (${pct}%)`);
+    });
+
+    // Clear Saved History with Confirmation
+    const clearConfirmBox = document.getElementById("clear-confirm-box");
+    document.getElementById("clear-history-btn").addEventListener("click", () => {
+      clearConfirmBox.classList.add("open");
+    });
+
+    document.getElementById("confirm-clear-no").addEventListener("click", () => {
+      clearConfirmBox.classList.remove("open");
+    });
+
+    document.getElementById("confirm-clear-yes").addEventListener("click", () => {
+      appState.attempts = [];
+      appState.launchCounts = {};
+      saveState();
+      clearConfirmBox.classList.remove("open");
+      renderHeaderAndGreeting();
+      renderSubjectsGrid();
+      renderProgressDashboard();
+      showToast("Saved quiz history cleared.");
+    });
+
+    /* ==========================================================================
+       9. ANDROID CHROME INSTALL PROMPT & iOS SAFARI ADD TO HOME SCREEN NOTICE
+       ========================================================================== */
+    let deferredInstallPrompt = null;
+    const installAppBtn = document.getElementById("install-app-btn");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installAppBtn.hidden = false;
+    });
+
+    installAppBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      const { outcome } = await deferredInstallPrompt.userChoice;
+      if (outcome === "accepted") {
+        installAppBtn.hidden = true;
+        showToast("Installing SST CBT App...");
+      }
+      deferredInstallPrompt = null;
+    });
+
+    window.addEventListener("appinstalled", () => {
+      installAppBtn.hidden = true;
+      deferredInstallPrompt = null;
+      showToast("SST CBT installed successfully!");
+    });
+
+    function checkIosSafariNotice() {
+      const ua = window.navigator.userAgent || "";
+      const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+      if (isIos && !isStandalone) {
+        const banner = document.getElementById("ios-install-banner");
+        banner.classList.add("visible");
+        document.getElementById("dismiss-ios-banner").addEventListener("click", () => {
+          banner.classList.remove("visible");
+        });
+      }
+    }
+
+    /* ==========================================================================
+       10. SEARCH LISTENER & APP INITIALIZATION
+       ========================================================================== */
+    document.getElementById("quiz-search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderSubjectsGrid();
+    });
+
+    // Close modals when tapping backdrop outside panel
+    [quickLogModal, progressModal].forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) {
+          backdrop.classList.remove("open");
+        }
+      });
+    });
+
+    // Boot Application
+    initInlinePWA();
+    checkIosSafariNotice();
+    populateProgressSelects();
+    renderHeaderAndGreeting();
+    renderSubjectTabs();
+    renderSubjectsGrid();
+  </script>
+</body>
+</html>
