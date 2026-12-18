@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SCIENCE SQUARE TUTORIALS - Use of English Section C (Oral Forms: Q281–Q350)</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-primary: #0f294a;
+            --brand-secondary: #1d4ed8;
+            --brand-accent: #f59e0b;
+            --bg-surface: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-surface);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Branded Header */
+        .brand-header {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, #1e3a8a 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--brand-accent);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .phone-badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .subject-banner {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        .quiz-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            background: #ffffff;
+        }
+
+        /* Study Note Cards */
+        .note-section-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            background-color: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+        }
+
+        .note-section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 41, 74, 0.06);
+        }
+
+        .note-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .note-list li {
+            margin-bottom: 0.5rem;
+            line-height: 1.55;
+        }
+
+        /* Underlined target words */
+        u {
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+            font-weight: 700;
+            color: #0f294a;
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            background-color: #f8fafc;
+            border-left: 5px solid var(--brand-secondary);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+
+        /* =========================================================
+           JAMB UTME CBT EXAM DISPLAY STYLING
+           ========================================================= */
+        .jamb-cbt-shell {
+            background-color: #eef2f6;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .jamb-topbar {
+            background: linear-gradient(90deg, #065f46 0%, #047857 100%);
+            color: #ffffff;
+            padding: 0.65rem 1.25rem;
+            border-bottom: 3px solid #fbbf24;
+        }
+
+        .jamb-subject-tab {
+            background-color: #ffffff;
+            color: #065f46;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 0.4rem 1rem;
+            border-radius: 6px 6px 0 0;
+            border-bottom: 3px solid #fbbf24;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            letter-spacing: 0.3px;
+            margin-top: 0.5rem;
+        }
+
+        .jamb-timer-box {
+            background-color: #022c22;
+            border: 1px solid #34d399;
+            color: #fef08a;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 800;
+            font-size: 1.15rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+
+        .jamb-timer-box.timer-warning {
+            background-color: #7f1d1d;
+            border-color: #f87171;
+            color: #ffffff;
+            animation: pulseTimer 1s infinite;
+        }
+
+        @keyframes pulseTimer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .jamb-question-pane {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        .jamb-q-header {
+            background-color: #f1f5f9;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 0.65rem 1.1rem;
+            border-radius: 8px 8px 0 0;
+        }
+
+        /* JAMB Radio-Style Option Rows */
+        .jamb-option-btn {
+            display: flex;
+            align-items: flex-start;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            margin-bottom: 0.6rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #0f172a;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.45;
+            word-break: break-word;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .jamb-option-btn:hover:not(:disabled) {
+            background-color: #ecfdf5;
+            border-color: #059669;
+        }
+
+        .jamb-radio-circle {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            border-radius: 50%;
+            border: 2px solid #64748b;
+            margin-right: 0.65rem;
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .jamb-option-letter {
+            font-weight: 800;
+            margin-right: 0.5rem;
+            color: #0f172a;
+        }
+
+        .jamb-option-btn.selected {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.selected .jamb-radio-circle {
+            border-color: #16a34a;
+            background-color: #16a34a;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        .jamb-option-btn.review-correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.review-correct .jamb-radio-circle {
+            border-color: #16a34a;
+            background-color: #16a34a;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        .jamb-option-btn.review-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.review-wrong .jamb-radio-circle {
+            border-color: #dc2626;
+            background-color: #dc2626;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        /* JAMB Question Number Palette Grid */
+        .jamb-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 6px;
+            max-height: 290px;
+            overflow-y: auto;
+            padding: 6px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        @media (min-width: 576px) and (max-width: 991.98px) {
+            .jamb-nav-grid {
+                grid-template-columns: repeat(10, minmax(0, 1fr));
+                gap: 6px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .brand-header h1 { font-size: 1.05rem; }
+            .phone-badge { font-size: 0.82rem; padding: 0.3rem 0.75rem; }
+            #subjectHeading { font-size: 0.95rem; line-height: 1.35; }
+            .jamb-topbar { padding: 0.6rem 0.85rem; }
+            .jamb-timer-box { font-size: 0.98rem; padding: 0.25rem 0.6rem; }
+            .jamb-subject-tab { font-size: 0.75rem; padding: 0.35rem 0.7rem; }
+            .jamb-nav-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 5px;
+                max-height: 220px;
+            }
+            .jamb-grid-btn { height: 34px; font-size: 0.8rem; }
+        }
+
+        .jamb-grid-btn {
+            width: 100%;
+            height: 36px;
+            border: 1.5px solid #94a3b8;
+            border-radius: 5px;
+            background-color: #ffffff;
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .jamb-grid-btn:hover {
+            border-color: #059669;
+            background-color: #f0fdf4;
+        }
+
+        .jamb-grid-btn.answered {
+            background-color: #16a34a;
+            border-color: #15803d;
+            color: #ffffff;
+        }
+
+        .jamb-grid-btn.review-pass {
+            background-color: #16a34a !important;
+            border-color: #14532d !important;
+            color: #ffffff !important;
+        }
+
+        .jamb-grid-btn.review-fail {
+            background-color: #dc2626 !important;
+            border-color: #991b1b !important;
+            color: #ffffff !important;
+        }
+
+        .jamb-grid-btn.active-q {
+            outline: 2.5px solid #f59e0b;
+            outline-offset: 1px;
+            box-shadow: 0 0 0 2px #0f172a;
+            z-index: 2;
+        }
+
+        .kbd-hint {
+            font-size: 0.72rem;
+            background-color: #e2e8f0;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-family: monospace;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BRANDED HEADER -->
+    <header class="brand-header py-3">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
+                <div>
+                    <h1 class="h4 fw-bold mb-0">
+                        <i class="bi bi-mortarboard-fill text-warning me-2"></i>THE SCIENCE SQUARE TUTORIALS
+                    </h1>
+                    <small class="text-white-50">JAMB UTME Computer-Based Test (CBT) Portal</small>
+                </div>
+                <div class="phone-badge">
+                    <i class="bi bi-telephone-fill text-warning"></i> 08137450840
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SUBJECT BANNER & CONTROLS -->
+    <div class="subject-banner py-3 mb-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                <div>
+                    <span class="badge bg-primary text-uppercase mb-1" id="modeBadge">Topic Selection &amp; Study Guide</span>
+                    <h2 class="h5 fw-bold text-dark mb-1" id="subjectHeading">SUBJECT: USE OF ENGLISH — SECTION C: ORAL FORMS</h2>
+                    <p class="text-muted small mb-0" id="topicHeading">Master all 44 English sounds, rhymes, word stress, and emphatic stress, then take the CBT assessment</p>
+                </div>
+                <div class="d-flex align-items-center justify-content-between justify-content-md-end gap-2 flex-wrap w-100 w-md-auto pt-2 pt-md-0 border-top border-md-0">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <button type="button" id="switchTopicBtn" class="btn btn-outline-dark btn-sm fw-semibold rounded-pill px-3 d-none">
+                            <i class="bi bi-collection me-1"></i> Change Topic
+                        </button>
+                        <button type="button" id="viewNotesBtn" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3 d-none">
+                            <i class="bi bi-book-half me-1"></i> Study Notes
+                        </button>
+                        <button type="button" id="openHistoryBtn" class="btn btn-outline-success btn-sm fw-semibold rounded-pill px-3">
+                            <i class="bi bi-clock-history me-1"></i> Progress (<span id="savedAttemptsBadge">0</span>)
+                        </button>
+                    </div>
+                    <div class="text-start text-md-end ms-md-2">
+                        <span class="d-block small text-muted fw-semibold" style="font-size: 0.72rem;">Quiz Status</span>
+                        <span class="fw-bold text-primary fs-6" id="answeredCounter">0 / 70 Answered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOPIC SELECTOR & STUDY NOTES -->
+    <section id="studyNotesSection" class="container flex-grow-1 pb-5">
+        <!-- Candidate Profile & Timing Card -->
+        <div class="quiz-card p-3 p-md-4 mb-4 border-start border-4 border-success">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <div class="note-icon-box bg-success-subtle text-success flex-shrink-0">
+                            <i class="bi bi-person-check-fill"></i>
+                        </div>
+                        <div>
+                            <h4 class="h6 fw-bold text-dark mb-0">Candidate Profile &amp; Device Progress</h4>
+                            <small class="text-muted" id="lastStudentGreeting">Enter your name once below to personalize your exam &amp; save progress.</small>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <div class="input-group input-group-sm flex-grow-1">
+                            <span class="input-group-text bg-light fw-bold text-dark">
+                                <i class="bi bi-person-fill text-success me-1"></i>Name
+                            </span>
+                            <input type="text" id="candidateNameInput" class="form-control fw-semibold" placeholder="Enter full name (e.g., Adewale Samuel)">
+                        </div>
+                        <button type="button" id="saveCandidateNameBtn" class="btn btn-success btn-sm fw-bold px-3 py-2 py-sm-1 flex-shrink-0">
+                            Save Name
+                        </button>
+                    </div>
+                    <div class="small text-danger fw-semibold d-none mt-1" id="candidateNameError">
+                        Please enter your full name before starting the quiz.
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-2 text-center">
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Attempts</small>
+                                <span class="fw-bold text-dark fs-6" id="statTotalAttempts">0</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Avg Score</small>
+                                <span class="fw-bold text-primary fs-6" id="statAvgScore">0%</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Best Score</small>
+                                <span class="fw-bold text-success fs-6" id="statBestScore">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timing Preference Controls -->
+            <div class="mt-3 pt-3 border-top d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-stopwatch-fill text-primary fs-5"></i>
+                    <div>
+                        <div class="small fw-bold text-dark lh-sm">CBT Timing Mode</div>
+                        <div class="text-muted" style="font-size: 0.74rem;" id="timingPreviewLabel">JAMB Standard: 40 secs per question</div>
+                    </div>
+                </div>
+                <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2">
+                    <select id="timingModeSelect" class="form-select form-select-sm fw-semibold text-dark" style="min-width: 225px;">
+                        <option value="standard" selected>JAMB Standard (40s / question)</option>
+                        <option value="custom">Custom (secs / question)</option>
+                        <option value="untimed">No Timer (Practice Mode)</option>
+                    </select>
+                    <div id="customSecondsWrapper" class="input-group input-group-sm d-none" style="max-width: 170px;">
+                        <input type="number" id="customSecondsInput" class="form-control fw-bold text-center" min="5" max="600" step="5" value="60" aria-label="Seconds per question">
+                        <span class="input-group-text bg-light fw-semibold">sec/Q</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Topic Selector Bar + Randomized Exam Generator -->
+        <div class="quiz-card p-4 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                <div>
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-bold px-3 py-1 rounded-pill mb-1">
+                        <i class="bi bi-ui-checks-grid me-1"></i> STEP 1: CHOOSE A TOPIC OR RANDOMIZED EXAM
+                    </span>
+                    <h3 class="h5 fw-bold text-dark mb-0" id="selectorHeading">Section C: Oral Forms (70 Questions)</h3>
+                </div>
+                <span class="text-muted small fw-semibold" id="totalBankSummary"></span>
+            </div>
+
+            <div id="topicSelectorGrid" class="row g-2 mb-3"></div>
+
+            <!-- Randomized Multi-Topic Exam Generator Card -->
+            <div class="p-3 p-md-4 rounded-4 border border-2 border-warning-subtle" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);">
+                <div class="row align-items-center g-3">
+                    <div class="col-lg-6">
+                        <span class="badge bg-dark text-warning fw-bold px-2 py-1 rounded-pill mb-1">
+                            <i class="bi bi-shuffle me-1"></i> EXAM SIMULATOR MODE
+                        </span>
+                        <h4 class="h6 fw-bold text-dark mb-1">Randomized Question &amp; Option Generator</h4>
+                        <p class="text-secondary small mb-0">
+                            Randomly shuffles questions and answer options across <strong>all 5 Oral Forms topics</strong> (Vowels, Consonants, Rhymes, Word Stress, and Emphatic Stress).
+                        </p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-lg-end gap-2">
+                            <div class="input-group w-100">
+                                <label class="input-group-text bg-white fw-semibold small" for="randomCountSelect">Questions:</label>
+                                <select id="randomCountSelect" class="form-select fw-bold text-dark">
+                                    <option value="10">10 Questions</option>
+                                    <option value="15">15 Questions</option>
+                                    <option value="20" selected>20 Questions</option>
+                                    <option value="30">30 Questions</option>
+                                    <option value="50">50 Questions</option>
+                                    <option value="ALL">All Available (70)</option>
+                                </select>
+                            </div>
+                            <button type="button" id="startRandomQuizBtn" class="btn btn-dark fw-bold px-4 py-2 rounded-3 shadow-sm flex-shrink-0">
+                                <i class="bi bi-shuffle text-warning me-1"></i> Start Random Set
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Study Notes for Active Topic -->
+        <div class="quiz-card p-3 p-sm-4 p-md-5 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 pb-4 mb-4 border-bottom">
+                <div>
+                    <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill mb-2">
+                        <i class="bi bi-journal-bookmark-fill me-1"></i> STEP 2: KEY POINT REVISION NOTES
+                    </span>
+                    <h3 class="h5 fw-bold text-dark mb-1" id="noteTopicTitle">Topic (a): Vowels — Monophthongs &amp; Diphthongs (Q281 – Q294)</h3>
+                    <p class="text-muted small mb-0" id="noteTopicSubtitle"></p>
+                </div>
+                <div class="flex-shrink-0">
+                    <button type="button" id="startQuizTopBtn" class="btn btn-primary w-100 w-md-auto px-4 py-3 fw-bold rounded-3 shadow-sm">
+                        Proceed to CBT Quiz <i class="bi bi-arrow-right-circle-fill ms-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="topicNotesContainer" class="row g-3 g-md-4"></div>
+
+            <div class="mt-4 pt-4 border-top d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-3 bg-light p-3 p-md-4 rounded-4">
+                <div>
+                    <h5 class="h6 fw-bold text-dark mb-1" id="bottomCtaTitle">Ready for the quiz on this topic?</h5>
+                    <p class="text-muted small mb-0">You can switch topics or return to these study notes at any time.</p>
+                </div>
+                <button type="button" id="startQuizBottomBtn" class="btn btn-success px-4 py-3 fw-bold rounded-3 shadow-sm flex-shrink-0">
+                    Start Quiz Now <i class="bi bi-play-fill ms-1"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN JAMB UTME CBT EXAM CONTAINER -->
+    <main id="quizMainSection" class="container flex-grow-1 pb-5 d-none">
+        <div class="jamb-cbt-shell">
+            <div class="jamb-topbar">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+                    <div class="d-flex align-items-center gap-2 gap-sm-3">
+                        <div class="bg-white text-success rounded-circle d-flex align-items-center justify-content-center fw-bold flex-shrink-0" style="width: 34px; height: 34px;">
+                            <i class="bi bi-person-badge-fill fs-6"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold small text-uppercase text-warning" style="letter-spacing: 0.4px; font-size: 0.72rem;">UTME COMPUTER-BASED TEST (CBT)</div>
+                            <div class="fw-semibold small text-white" id="jambCandidateLabel">Candidate: Practice Mode</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between justify-content-md-end gap-2 w-100 w-md-auto pt-1 pt-md-0 border-top border-success-subtle border-md-0">
+                        <button type="button" id="openCalcBtn" class="btn btn-light btn-sm fw-bold text-dark px-2 px-sm-3" title="Open UTME Calculator">
+                            <i class="bi bi-calculator-fill text-success me-1"></i> Calculator
+                        </button>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="small fw-semibold text-white-50">Time:</span>
+                            <div id="jambTimerDisplay" class="jamb-timer-box">00:46:40</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-end">
+                    <div class="jamb-subject-tab" id="jambSubjectTab">
+                        <i class="bi bi-journal-check"></i> USE OF ENGLISH (SECTION C)
+                    </div>
+                    <small class="text-white-50 d-none d-md-inline">
+                        Shortcuts: <span class="badge bg-dark text-warning">A</span> <span class="badge bg-dark text-warning">B</span> <span class="badge bg-dark text-warning">C</span> <span class="badge bg-dark text-warning">D</span> &bull; <span class="badge bg-dark text-warning">P</span> Prev &bull; <span class="badge bg-dark text-warning">N</span> Next
+                    </small>
+                </div>
+            </div>
+
+            <div class="p-2 p-sm-3 p-md-4">
+                <div class="row g-3">
+                    <!-- LEFT: QUESTION PANE -->
+                    <div class="col-lg-8">
+                        <div class="jamb-question-pane h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="jamb-q-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="fw-bold text-dark fs-6" id="questionNumberBadge">Question 1 of 70</span>
+                                        <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle px-2 py-1 d-none" id="questionSourceTopicBadge">Topic</span>
+                                    </div>
+                                    <span id="reviewStatusBadge" class="badge d-none px-3 py-1"></span>
+                                </div>
+
+                                <div class="p-3 p-md-4">
+                                    <h3 class="h5 fw-bold text-dark lh-base mb-3" id="questionText">Loading question...</h3>
+                                    <div id="optionsContainer" class="mt-3"></div>
+                                    <div id="explanationBox" class="explanation-box d-none">
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <i class="bi bi-lightbulb-fill text-warning fs-5"></i>
+                                            <h6 class="fw-bold mb-0 text-dark">Answer &amp; Explanation</h6>
+                                        </div>
+                                        <p class="mb-0 text-secondary small lh-base" id="explanationText"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-light border-top p-2 p-sm-3 d-flex flex-wrap justify-content-between align-items-center gap-2 rounded-bottom">
+                                <div class="d-flex gap-2 flex-grow-1 flex-sm-grow-0">
+                                    <button type="button" id="prevBtn" class="btn btn-secondary fw-bold px-3 px-md-4 flex-fill flex-sm-grow-0">
+                                        <i class="bi bi-caret-left-fill me-1"></i> Prev <span class="kbd-hint ms-1 d-none d-sm-inline">P</span>
+                                    </button>
+                                    <button type="button" id="nextBtn" class="btn btn-success fw-bold px-3 px-md-4 flex-fill flex-sm-grow-0">
+                                        Next <i class="bi bi-caret-right-fill ms-1"></i> <span class="kbd-hint ms-1 d-none d-sm-inline">N</span>
+                                    </button>
+                                </div>
+                                <button type="button" id="clearChoiceBtn" class="btn btn-outline-secondary btn-sm fw-semibold w-100 w-sm-auto">
+                                    <i class="bi bi-eraser me-1"></i> Clear Choice
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: QUESTION PALETTE & SUBMIT -->
+                    <div class="col-lg-4">
+                        <div class="jamb-question-pane p-3 sticky-lg-top" style="top: 16px; z-index: 10;">
+                            <div id="scoreCard" class="score-card mb-3 d-none">
+                                <div class="text-center border-bottom pb-2 mb-2">
+                                    <span class="badge bg-success text-white px-3 py-1 rounded-pill mb-1">
+                                        <i class="bi bi-check-circle-fill me-1"></i> UTME RESULT SLIP
+                                    </span>
+                                    <h5 class="fw-bold text-dark mb-0 mt-1" id="studentNameDisplay">Student Name</h5>
+                                    <small class="text-muted d-block" id="scoreSubjectTopic">Use of English</small>
+                                </div>
+                                <div class="row text-center g-2 mb-2">
+                                    <div class="col-6">
+                                        <div class="p-2 bg-white rounded-3 border">
+                                            <small class="text-muted d-block fw-semibold">Raw Score</small>
+                                            <span class="fs-4 fw-bold text-success" id="actualScoreText">0/70</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-2 bg-white rounded-3 border">
+                                            <small class="text-muted d-block fw-semibold">Percentage</small>
+                                            <span class="fs-4 fw-bold text-dark" id="percentageText">0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-1">
+                                    <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                        <span>Performance</span>
+                                        <span id="gradeRemarkText" class="text-success">Pending</span>
+                                    </div>
+                                    <div class="progress" style="height: 12px; border-radius: 50px;">
+                                        <div id="scoreProgressBar" class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                                <h6 class="fw-bold mb-0 text-dark text-uppercase">
+                                    <i class="bi bi-grid-3x3-gap-fill text-success me-1"></i> Question Palette
+                                </h6>
+                                <span class="badge bg-dark text-white" id="totalQuestionsBadge">1 - 70</span>
+                            </div>
+
+                            <div id="quizLegend" class="d-flex flex-wrap gap-2 small text-muted mb-2 pb-2 border-bottom" style="font-size: 0.78rem;">
+                                <span><i class="bi bi-square-fill text-success me-1"></i>Attempted</span>
+                                <span><i class="bi bi-square border border-secondary me-1"></i>Unattempted</span>
+                                <span><i class="bi bi-square-fill text-warning me-1"></i>Current</span>
+                            </div>
+
+                            <div id="reviewLegend" class="d-none d-flex flex-wrap gap-2 small text-muted mb-2 pb-2 border-bottom" style="font-size: 0.78rem;">
+                                <span><i class="bi bi-square-fill text-success me-1"></i>Correct</span>
+                                <span><i class="bi bi-square-fill text-danger me-1"></i>Wrong</span>
+                                <span><i class="bi bi-square-fill text-warning me-1"></i>Viewing</span>
+                            </div>
+
+                            <div id="navigatorGrid" class="jamb-nav-grid mb-3"></div>
+
+                            <button type="button" id="submitQuizBtn" class="btn btn-danger btn-lg w-100 py-2 fw-bold shadow-sm">
+                                <i class="bi bi-check2-square me-1"></i> SUBMIT EXAM <span class="kbd-hint ms-1">S</span>
+                            </button>
+
+                            <button type="button" id="retakeQuizBtn" class="btn btn-outline-success w-100 py-2 fw-bold mt-2 d-none">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Retake Current Topic
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- BUILT-IN JAMB UTME CALCULATOR MODAL -->
+    <div class="modal fade" id="jambCalcModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-3">
+                <div class="modal-header bg-success text-white py-2">
+                    <h6 class="modal-title fw-bold"><i class="bi bi-calculator me-1"></i> UTME Calculator</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-light p-3">
+                    <input type="text" id="calcScreen" class="form-control form-control-lg text-end fw-bold font-monospace mb-2 bg-white" value="0" readonly>
+                    <div class="row g-1">
+                        <div class="col-3"><button type="button" class="btn btn-danger w-100 fw-bold calc-key" data-val="C">C</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-secondary w-100 fw-bold calc-key" data-val="DEL">⌫</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-secondary w-100 fw-bold calc-key" data-val="SQRT">√</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="/">÷</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="7">7</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="8">8</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="9">9</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="*">×</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="4">4</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="5">5</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="6">6</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="-">−</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="1">1</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="2">2</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="3">3</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="+">+</button></div>
+                        <div class="col-6"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="0">0</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val=".">.</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-success w-100 fw-bold calc-key" data-val="=">=</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-top py-3 mt-auto">
+        <div class="container text-center text-muted small">
+            &copy; 2026 <strong>THE SCIENCE SQUARE TUTORIALS</strong> (08137450840). All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- SUBMISSION CONFIRMATION MODAL -->
+    <div class="modal fade" id="submitConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-danger text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Quiz Submission
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-warning border-warning d-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-info-circle-fill fs-5"></i>
+                        <div id="confirmProgressMessage" class="fw-semibold">Are you sure?</div>
+                    </div>
+                    <div class="p-3 bg-light rounded-3 border">
+                        <div class="small text-muted fw-semibold">Candidate Name</div>
+                        <div class="fw-bold text-dark fs-6" id="confirmCandidateNameDisplay">Candidate</div>
+                        <hr class="my-2">
+                        <div class="row g-2 small">
+                            <div class="col-sm-5">
+                                <span class="text-muted d-block">Subject</span>
+                                <span class="fw-semibold text-dark" id="confirmSubjectDisplay">Use of English</span>
+                            </div>
+                            <div class="col-sm-7">
+                                <span class="text-muted d-block">Selected Section</span>
+                                <span class="fw-semibold text-dark" id="confirmTopicDisplay">Topic (d)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light rounded-bottom-4">
+                    <button type="button" class="btn btn-secondary px-4 fw-semibold" data-bs-dismiss="modal">Return to Quiz</button>
+                    <button type="button" id="confirmFinalSubmitBtn" class="btn btn-danger px-4 fw-bold">Yes, Submit &amp; View Result</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROGRESS HISTORY MODAL -->
+    <div class="modal fade" id="progressHistoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-trophy-fill text-warning me-2"></i>Saved Quiz Attempts &amp; Topic Mastery
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="topicMasterySummary" class="mb-4"></div>
+                    <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Recent Attempt Log (Stored on This Device)</h6>
+                    <div id="attemptHistoryList"></div>
+                </div>
+                <div class="modal-footer bg-light rounded-bottom-4 d-flex justify-content-between">
+                    <button type="button" id="clearHistoryBtn" class="btn btn-outline-danger btn-sm fw-semibold">
+                        <i class="bi bi-trash3 me-1"></i>Clear Saved History
+                    </button>
+                    <button type="button" class="btn btn-secondary px-4 fw-semibold" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const QUIZ_CONFIG = {
+            appId: "science_square_use_of_english_secC_q281_350_v1",
+            institutionName: "THE SCIENCE SQUARE TUTORIALS",
+            contactPhone: "08137450840",
+            subjectTitle: "USE OF ENGLISH — SECTION C: ORAL FORMS",
+            subjectShort: "Use of English (Sec C)",
+            sectionSelectorHeading: "Section C: Oral Forms (70 Questions)",
+            defaultRandomCount: 20,
+            shuffleOptionsInRandomMode: true,
+            jambTotalQuestions: 180,
+            jambTotalMinutes: 120
+        };
+
+        const subjectTopics = [
+            {
+                id: "topicAVowels",
+                shortTitle: "Topic (a): Vowels (Q281–Q294)",
+                title: "Topic (a): Vowels — Monophthongs & Diphthongs (Q281 – Q294)",
+                subtitle: "Choose the option that has the same vowel sound as the one represented by the letter(s) underlined in the given word.",
+                badgeClass: "bg-primary",
+                icon: "bi-soundwave",
+                notes: [
+                    {
+                        title: "All 12 Monophthongs (Pure Vowel Sounds)",
+                        icon: "bi-123",
+                        colorClass: "bg-primary-subtle text-primary",
+                        points: [
+                            "<strong>/iː/ (long ee):</strong> s<u>ea</u>t, k<u>ey</u>, p<u>eo</u>ple, mach<u>i</u>ne, bel<u>ie</u>ve",
+                            "<strong>/ɪ/ (short i):</strong> s<u>i</u>t, b<u>u</u>sy, w<u>o</u>men, vill<u>a</u>ge, pr<u>e</u>tty",
+                            "<strong>/e/ (short e):</strong> h<u>ea</u>d, l<u>eo</u>pard, br<u>ea</u>d, s<u>ai</u>d, fr<u>ie</u>nd",
+                            "<strong>/æ/ (short a):</strong> c<u>a</u>t, pl<u>ai</u>t, m<u>a</u>p, b<u>a</u>g, h<u>a</u>nd",
+                            "<strong>/ɑː/ (long ah):</strong> c<u>a</u>r, cl<u>er</u>k, h<u>ea</u>rt, p<u>a</u>lm, l<u>au</u>gh",
+                            "<strong>/ɒ/ (short o):</strong> p<u>o</u>t, c<u>o</u>t, w<u>a</u>sh, wh<u>a</u>t, c<u>ou</u>gh",
+                            "<strong>/ɔː/ (long aw):</strong> p<u>or</u>t, c<u>au</u>ght, d<u>oo</u>r, fl<u>oo</u>r, w<u>ar</u>",
+                            "<strong>/ʊ/ (short oo):</strong> b<u>oo</u>k, c<u>ou</u>ld, p<u>u</u>t, p<u>u</u>ll, b<u>u</u>ll",
+                            "<strong>/uː/ (long oo):</strong> p<u>oo</u>l, f<u>oo</u>d, bl<u>ue</u>, t<u>o</u>mb, sh<u>oe</u>",
+                            "<strong>/ʌ/ (short uh):</strong> c<u>u</u>p, bl<u>oo</u>d, t<u>ou</u>gh, c<u>o</u>me, m<u>o</u>ther",
+                            "<strong>/ɜː/ (long er):</strong> b<u>ir</u>d, f<u>ir</u>st, w<u>or</u>k, h<u>ear</u>d, j<u>our</u>ney",
+                            "<strong>/ə/ (schwa — unstressed):</strong> <u>a</u>bout, doct<u>or</u>, moth<u>er</u>, teach<u>er</u>, sof<u>a</u>"
+                        ]
+                    },
+                    {
+                        title: "All 8 Diphthongs (Gliding Vowel Sounds)",
+                        icon: "bi-waveform",
+                        colorClass: "bg-warning-subtle text-warning-emphasis",
+                        points: [
+                            "<strong>/eɪ/:</strong> g<u>a</u>te, w<u>ei</u>ght, gr<u>ea</u>t, d<u>ay</u>, r<u>ei</u>gn",
+                            "<strong>/aɪ/:</strong> b<u>uy</u>, h<u>ei</u>ght, <u>ai</u>sle, <u>i</u>sle, fl<u>y</u>",
+                            "<strong>/ɔɪ/:</strong> b<u>oy</u>, b<u>uoy</u>, c<u>oi</u>n, j<u>oy</u>, v<u>oi</u>ce",
+                            "<strong>/aʊ/:</strong> h<u>ou</u>se, pl<u>ou</u>gh, c<u>ow</u>, n<u>ow</u>, b<u>ou</u>gh",
+                            "<strong>/əʊ/:</strong> g<u>o</u>, s<u>ew</u>, s<u>ou</u>l, d<u>ou</u>gh, c<u>o</u>mb",
+                            "<strong>/ɪə/:</strong> h<u>ere</u>, w<u>eir</u>, b<u>ear</u>d, f<u>ear</u>, d<u>eer</u>",
+                            "<strong>/eə/:</strong> th<u>ere</u>, w<u>ear</u>, h<u>air</u>, c<u>are</u>, <u>air</u>",
+                            "<strong>/ʊə/:</strong> p<u>oor</u>, t<u>our</u>, s<u>ure</u>, c<u>ure</u>, m<u>oor</u>"
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "281. Choose the option with the same vowel sound as the underlined letter(s) in: s<u>ea</u>t", options: ["sit", "key", "bread", "great"], answer: 1, explanation: "The underlined 'ea' in 'seat' has the long vowel sound /iː/, which matches 'ey' in 'key' (/kiː/)." },
+                    { q: "282. Choose the option with the same vowel sound as the underlined letter(s) in: b<u>oo</u>k", options: ["pool", "food", "could", "blood"], answer: 2, explanation: "The 'oo' in 'book' is the short vowel /ʊ/, which matches 'ou' in 'could' (/kʊd/)." },
+                    { q: "283. Choose the option with the same vowel sound as the underlined letter(s) in: b<u>ir</u>d", options: ["heart", "first", "beard", "board"], answer: 1, explanation: "'bird' has the central long vowel /ɜː/, which is the same sound in 'first' (/fɜːst/)." },
+                    { q: "284. Choose the option with the same vowel sound as the underlined letter(s) in: c<u>a</u>t", options: ["cart", "plait", "late", "ward"], answer: 1, explanation: "'cat' has the short vowel /æ/. 'Plait' is pronounced /plæt/, sharing the same /æ/ sound." },
+                    { q: "285. Choose the option with the same vowel sound as the underlined letter(s) in: c<u>u</u>p", options: ["put", "blood", "bull", "pull"], answer: 1, explanation: "'cup' has the short central vowel /ʌ/, which matches 'oo' in 'blood' (/blʌd/)." },
+                    { q: "286. Choose the option with the same vowel sound as the underlined letter(s) in: p<u>or</u>t", options: ["pot", "caught", "cot", "work"], answer: 1, explanation: "'port' has the long back vowel /ɔː/, which matches 'au' in 'caught' (/kɔːt/)." },
+                    { q: "287. Choose the option with the same vowel sound as the underlined letter(s) in: h<u>ea</u>d", options: ["bead", "leopard", "heat", "fear"], answer: 1, explanation: "'head' has the short vowel /e/, which matches 'eo' in 'leopard' (/ˈlepəd/)." },
+                    { q: "288. Choose the option with the same vowel sound as the underlined letter(s) in: c<u>a</u>r", options: ["cat", "clerk", "care", "carry"], answer: 1, explanation: "'car' has the long open back vowel /ɑː/. In British/Nigerian English, 'clerk' is /klɑːk/, sharing /ɑː/." },
+                    { q: "289. Choose the option with the same vowel sound as the underlined letter(s) in: g<u>a</u>te", options: ["get", "weight", "height", "mat"], answer: 1, explanation: "'gate' has the diphthong /eɪ/, which matches 'ei' in 'weight' (/weɪt/)." },
+                    { q: "290. Choose the option with the same vowel sound as the underlined letter(s) in: h<u>ou</u>se", options: ["soul", "plough", "cough", "tough"], answer: 1, explanation: "'house' has the diphthong /aʊ/, which matches 'ou' in 'plough' (/plaʊ/)." },
+                    { q: "291. Choose the option with the same vowel sound as the underlined letter(s) in: b<u>oy</u>", options: ["buy", "buoy", "bay", "bow"], answer: 1, explanation: "'boy' has the diphthong /ɔɪ/, which is identical to 'buoy' (/bɔɪ/)." },
+                    { q: "292. Choose the option with the same vowel sound as the underlined letter(s) in: g<u>o</u>", options: ["do", "sew", "to", "on"], answer: 1, explanation: "'go' has the diphthong /əʊ/, which matches 'ew' in 'sew' (/səʊ/)." },
+                    { q: "293. Choose the option with the same vowel sound as the underlined letter(s) in: h<u>ere</u>", options: ["there", "weir", "wear", "hair"], answer: 1, explanation: "'here' has the centering diphthong /ɪə/, which matches 'eir' in 'weir' (/wɪə/)." },
+                    { q: "294. Choose the option with the same vowel sound as the underlined letter(s) in: p<u>oor</u>", options: ["door", "tour", "floor", "pour"], answer: 1, explanation: "'poor' has the centering diphthong /ʊə/, which matches 'our' in 'tour' (/tʊə/)." }
+                ]
+            },
+            {
+                id: "topicBConsonants",
+                shortTitle: "Topic (b): Consonants (Q295–Q308)",
+                title: "Topic (b): Consonants — Including Clusters & Silent Letters (Q295 – Q308)",
+                subtitle: "Choose the option that has the same consonant sound as the one represented by the letter(s) underlined in the given word.",
+                badgeClass: "bg-success",
+                icon: "bi-mic-fill",
+                notes: [
+                    {
+                        title: "All 24 Consonant Sounds (Plosives, Affricates, Fricatives)",
+                        icon: "bi-volume-up-fill",
+                        colorClass: "bg-success-subtle text-success",
+                        points: [
+                            "<strong>Plosives (6):</strong> /p/ <u>p</u>en, cu<u>p</u> | /b/ <u>b</u>ag, ca<u>b</u> | /t/ <u>t</u>op, ca<u>t</u> | /d/ <u>d</u>og, be<u>d</u> | /k/ <u>k</u>ey, <u>c</u>at, <u>ch</u>oir | /g/ <u>g</u>ate, <u>gh</u>ost, <u>gh</u>astly",
+                            "<strong>Affricates (2):</strong> /tʃ/ <u>ch</u>urch, na<u>tu</u>re, wa<u>tch</u> | /dʒ/ <u>j</u>udge, sol<u>d</u>ier, <u>g</u>in, <u>g</u>em",
+                            "<strong>Fricatives (9):</strong> /f/ <u>ph</u>one, cou<u>gh</u>, <u>f</u>an | /v/ <u>v</u>an, Ste<u>ph</u>en | /θ/ <u>th</u>in, au<u>th</u>or, <u>th</u>ank | /ð/ <u>th</u>en, wor<u>th</u>y, mo<u>th</u>er | /s/ <u>s</u>ee, <u>ps</u>alm, <u>ps</u>ychology | /z/ <u>z</u>oo, bu<u>zz</u> | /ʃ/ <u>sh</u>ip, o<u>c</u>ean, <u>ch</u>ef, <u>s</u>ugar | /ʒ/ mea<u>s</u>ure, bei<u>g</u>e, vi<u>s</u>ion | /h/ <u>h</u>ouse, <u>h</u>orse, be<u>h</u>ind"
+                        ]
+                    },
+                    {
+                        title: "Nasals, Approximants & Silent Letters",
+                        icon: "bi-eye-slash-fill",
+                        colorClass: "bg-info-subtle text-info-emphasis",
+                        points: [
+                            "<strong>Nasals (3):</strong> /m/ <u>m</u>an, co<u>mb</u> | /n/ <u>n</u>o, <u>kn</u>ow, <u>gn</u>aw | /ŋ/ si<u>ng</u>, to<u>ng</u>ue, fi<u>ng</u>er",
+                            "<strong>Lateral &amp; Approximants (4):</strong> /l/ <u>l</u>ove, ba<u>ll</u> | /r/ <u>r</u>un, <u>wr</u>ite, <u>rh</u>etoric | /w/ <u>w</u>ait, d<u>w</u>ell, t<u>w</u>in | /j/ <u>y</u>es, <u>eu</u>rope",
+                            "<strong>Common Silent Letters:</strong> <u>k</u>now, <u>g</u>naw, <u>p</u>salm, <u>p</u>sychology, <u>w</u>rite, <u>h</u>our, <u>h</u>eir, cas<u>t</u>le, lis<u>t</u>en, pis<u>t</u>ol, g<u>h</u>ost, de<u>b</u>t, dou<u>b</u>t, ai<u>s</u>le"
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "295. Choose the option with the same consonant sound as the underlined letter(s) in: <u>th</u>in", options: ["there", "breathe", "author", "mother"], answer: 2, explanation: "'thin' starts with the voiceless dental fricative /θ/, which matches 'th' in 'author' (/ˈɔːθə/)." },
+                    { q: "296. Choose the option with the same consonant sound as the underlined letter(s) in: <u>th</u>en", options: ["thank", "bath", "worthy", "cloth"], answer: 2, explanation: "'then' starts with the voiced dental fricative /ð/, which matches 'th' in 'worthy' (/ˈwɜːði/)." },
+                    { q: "297. Choose the option with the same consonant sound as the underlined letter(s) in: <u>ch</u>urch", options: ["chef", "choir", "nature", "machine"], answer: 2, explanation: "'church' begins with the voiceless affricate /tʃ/, which matches 'tu' in 'nature' (/ˈneɪtʃə/)." },
+                    { q: "298. Choose the option with the same consonant sound as the underlined letter(s) in: <u>sh</u>ip", options: ["vision", "ocean", "pleasure", "measure"], answer: 1, explanation: "'ship' starts with the voiceless fricative /ʃ/, which matches 'c' in 'ocean' (/ˈəʊʃən/)." },
+                    { q: "299. Choose the option with the same consonant sound as the underlined letter(s) in: mea<u>s</u>ure", options: ["mission", "beige", "pressure", "sugar"], answer: 1, explanation: "'measure' has the voiced fricative /ʒ/, which matches 'g' in 'beige' (/beɪʒ/)." },
+                    { q: "300. Choose the option with the same consonant sound as the underlined letter(s) in: <u>j</u>udge", options: ["gate", "soldier", "get", "gear"], answer: 1, explanation: "'judge' begins with the voiced affricate /dʒ/, which matches 'd' in 'soldier' (/ˈsəʊldʒə/)." },
+                    { q: "301. Choose the option with the same consonant sound as the underlined letter(s) in: <u>ph</u>one", options: ["shepherd", "cough", "Stephen", "uphill"], answer: 1, explanation: "'phone' starts with /f/, which matches 'gh' in 'cough' (/kɒf/). Note: 'Stephen' has /v/." },
+                    { q: "302. Choose the option with the same consonant sound as the underlined letter(s) in: <u>kn</u>ow", options: ["king", "gnaw", "keep", "kick"], answer: 1, explanation: "In 'know', 'k' is silent so it starts with /n/. Similarly, 'g' is silent in 'gnaw', which also starts with /n/." },
+                    { q: "303. Choose the option with the same consonant sound as the underlined letter(s) in: <u>ps</u>alm", options: ["lapse", "psychology", "capsize", "upset"], answer: 1, explanation: "In both 'psalm' and 'psychology', 'p' is silent, so both begin with the consonant sound /s/." },
+                    { q: "304. Choose the option with the same consonant sound as the underlined letter(s) in: si<u>ng</u>", options: ["finger", "tongue", "danger", "engine"], answer: 1, explanation: "'sing' ends with the velar nasal /ŋ/ without a following /g/. 'tongue' (/tʌŋ/) also ends with /ŋ/ only (unlike 'finger' /ˈfɪŋɡə/)." },
+                    { q: "305. Choose the option with the same consonant sound as the underlined letter(s) in: <u>wr</u>ite", options: ["wait", "rhetoric", "dwell", "twin"], answer: 1, explanation: "In 'write', 'w' is silent so it starts with /r/. In 'rhetoric', 'h' is silent so it also starts with /r/." },
+                    { q: "306. Choose the option with the same consonant sound as the underlined letter(s) in: <u>h</u>our", options: ["house", "heir", "horse", "behind"], answer: 1, explanation: "Both 'hour' (/aʊə/) and 'heir' (/eə/) have a silent initial 'h'." },
+                    { q: "307. Choose the option with the same consonant sound as the underlined letter(s) in: cas<u>t</u>le", options: ["pistol", "listen", "hostel", "crystal"], answer: 1, explanation: "The 't' is silent in both 'castle' (/ˈkɑːsəl/) and 'listen' (/ˈlɪsən/)." },
+                    { q: "308. Choose the option with the same consonant sound as the underlined letter(s) in: <u>gh</u>ost", options: ["gin", "ghastly", "gem", "giant"], answer: 1, explanation: "'ghost' starts with the hard /g/ sound (silent 'h'), matching 'gh' in 'ghastly' (/ˈɡɑːstli/)." }
+                ]
+            },
+            {
+                id: "topicCRhymes",
+                shortTitle: "Topic (c): Rhymes & Homophones (Q309–Q322)",
+                title: "Topic (c): Rhymes & Homophones (Q309 – Q322)",
+                subtitle: "Choose the option that rhymes with the given word.",
+                badgeClass: "bg-info text-dark",
+                icon: "bi-music-note-beamed",
+                notes: [
+                    {
+                        title: "What Makes Two Words Rhyme?",
+                        icon: "bi-check2-circle",
+                        colorClass: "bg-info-subtle text-info-emphasis",
+                        points: [
+                            "<strong>Sound, NOT spelling:</strong> Two words rhyme if their <strong>final stressed vowel sound and all following consonant sounds</strong> are identical.",
+                            "<strong>Tricky Rhymes:</strong> <em>great</em> &harr; <strong>freight</strong> (/eɪt/); <em>rough</em> &harr; <strong>cuff</strong> (/ʌf/); <em>womb</em> &harr; <strong>tomb</strong> (/uːm/); <em>colonel</em> &harr; <strong>kernel</strong> (/ˈkɜːnəl/)."
+                        ]
+                    },
+                    {
+                        title: "High-Frequency UTME Homophones",
+                        icon: "bi-ear-fill",
+                        colorClass: "bg-primary-subtle text-primary",
+                        points: [
+                            "<strong>Exact same pronunciation:</strong> <em>sweet</em> = <strong>suite</strong>; <em>quay</em> = <strong>key</strong>; <em>aisle</em> = <strong>isle</strong>; <em>blue</em> = <strong>ewe</strong> (/uː/ ending); <em>flour</em> = <strong>flower</strong>; <em>queue</em> = <strong>cue</strong>; <em>heir</em> = <strong>air</strong>; <em>sow</em> (plant) = <strong>sew</strong>."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "309. Choose the option that rhymes with: great", options: ["seat", "freight", "heat", "threat"], answer: 1, explanation: "'great' (/ɡreɪt/) rhymes with 'freight' (/freɪt/)." },
+                    { q: "310. Choose the option that rhymes with: rough", options: ["bough", "cuff", "through", "dough"], answer: 1, explanation: "'rough' (/rʌf/) rhymes with 'cuff' (/kʌf/)." },
+                    { q: "311. Choose the option that rhymes with: womb", options: ["comb", "tomb", "bomb", "home"], answer: 1, explanation: "'womb' (/wuːm/) rhymes with 'tomb' (/tuːm/)." },
+                    { q: "312. Choose the option that rhymes with: sweet", options: ["sweat", "suite", "threat", "set"], answer: 1, explanation: "'sweet' (/swiːt/) is a homophone of 'suite' (/swiːt/)." },
+                    { q: "313. Choose the option that rhymes with: colonel", options: ["colonial", "kernel", "conical", "corneal"], answer: 1, explanation: "'colonel' is pronounced /ˈkɜːnəl/, identical to 'kernel'." },
+                    { q: "314. Choose the option that rhymes with: reign", options: ["foreign", "vein", "sign", "resign"], answer: 1, explanation: "'reign' (/reɪn/) rhymes with 'vein' (/veɪn/)." },
+                    { q: "315. Choose the option that rhymes with: quay", options: ["bay", "key", "day", "say"], answer: 1, explanation: "'quay' is pronounced /kiː/, identical to 'key'." },
+                    { q: "316. Choose the option that rhymes with: debt", options: ["doubt", "bet", "bite", "beat"], answer: 1, explanation: "In 'debt' (/det/), the 'b' is silent, so it rhymes with 'bet' (/bet/)." },
+                    { q: "317. Choose the option that rhymes with: aisle", options: ["bail", "isle", "pale", "sail"], answer: 1, explanation: "'aisle' (/aɪl/) is a homophone of 'isle' (/aɪl/)." },
+                    { q: "318. Choose the option that rhymes with: blue", options: ["sew", "ewe", "hoe", "toe"], answer: 1, explanation: "'blue' (/bluː/) rhymes with 'ewe' (/juː/)." },
+                    { q: "319. Choose the option that rhymes with: flour", options: ["floor", "flower", "four", "pour"], answer: 1, explanation: "'flour' (/ˈflaʊə/) and 'flower' (/ˈflaʊə/) are homophones." },
+                    { q: "320. Choose the option that rhymes with: queue", options: ["cue", "quay", "queen", "quick"], answer: 0, explanation: "'queue' (/kjuː/) and 'cue' (/kjuː/) are homophones." },
+                    { q: "321. Choose the option that rhymes with: heir", options: ["hear", "air", "here", "ear"], answer: 1, explanation: "'heir' (/eə/) is a homophone of 'air' (/eə/)." },
+                    { q: "322. Choose the option that rhymes with: sow (verb: to plant seeds)", options: ["cow", "sew", "now", "bow (to bend)"], answer: 1, explanation: "'sow' (to plant seeds) is pronounced /səʊ/, identical to 'sew' (/səʊ/)." }
+                ]
+            },
+            {
+                id: "topicDWordStress",
+                shortTitle: "Topic (d): Word Stress (Q323–Q336)",
+                title: "Topic (d): Word Stress (Q323 – Q336)",
+                subtitle: "Choose the option with the correct primary stress (CAPITAL LETTERS) or the word with a different stress pattern.",
+                badgeClass: "bg-warning text-dark",
+                icon: "bi-bar-chart-steps",
+                notes: [
+                    {
+                        title: "Suffix Stress Rules (JAMB Favourites)",
+                        icon: "bi-rulers",
+                        colorClass: "bg-warning-subtle text-warning-emphasis",
+                        points: [
+                            "<strong>-tion / -sion / -ic / -ical:</strong> Stress falls on the syllable <strong>immediately before</strong> the suffix: ed-u-<strong>CA</strong>-tion, pho-to-<strong>GRAPH</strong>-ic, de-mo-<strong>CRAT</strong>-ic.",
+                            "<strong>-ity / -phy / -cy / -gy:</strong> Stress falls on the <strong>3rd syllable from the end</strong>: pho-<strong>TOG</strong>-ra-phy, de-<strong>MOC</strong>-ra-cy, e-lec-<strong>TRIC</strong>-i-ty.",
+                            "<strong>-ee / -eer / -ese:</strong> Stress falls <strong>on the suffix itself</strong>: ref-er-<strong>EE</strong>."
+                        ]
+                    },
+                    {
+                        title: "Noun/Verb Shift & 2-Syllable Words",
+                        icon: "bi-arrow-repeat",
+                        colorClass: "bg-danger-subtle text-danger",
+                        points: [
+                            "<strong>Two-syllable nouns/adjectives:</strong> Usually stressed on the <strong>1st syllable</strong> (<em>IM-port</em>, <em>EX-port</em>, <em>RE-cord</em>, <em>TEA-cher</em>, <em>DOC-tor</em>).",
+                            "<strong>Two-syllable verbs:</strong> Usually stressed on the <strong>2nd syllable</strong> (<em>re-PORT</em>, <em>po-LICE</em>)."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "323. Choose the correctly stressed option for: education", options: ["ED-u-ca-tion", "ed-U-ca-tion", "ed-u-CA-tion", "ed-u-ca-TION"], answer: 2, explanation: "Words ending in '-tion' take primary stress on the penultimate syllable: ed-u-CA-tion." },
+                    { q: "324. Choose the correctly stressed option for: photograph", options: ["PHO-to-graph", "pho-TO-graph", "pho-to-GRAPH", "PHO-TO-graph"], answer: 0, explanation: "The noun 'photograph' is stressed on the first syllable: PHO-to-graph." },
+                    { q: "325. Choose the correctly stressed option for: photographic", options: ["PHO-to-graph-ic", "pho-TO-graph-ic", "pho-to-GRAPH-ic", "pho-to-graph-IC"], answer: 2, explanation: "Words ending in '-ic' take stress on the syllable just before '-ic': pho-to-GRAPH-ic." },
+                    { q: "326. Choose the correctly stressed option for: photography", options: ["PHO-tog-ra-phy", "pho-TOG-ra-phy", "pho-tog-RA-phy", "pho-tog-ra-PHY"], answer: 1, explanation: "Words ending in '-phy' take stress on the 3rd syllable from the end: pho-TOG-ra-phy." },
+                    { q: "327. Choose the correctly stressed option for: democracy", options: ["DE-moc-ra-cy", "de-MOC-ra-cy", "de-moc-RA-cy", "de-moc-ra-CY"], answer: 1, explanation: "Words ending in '-cy' take stress on the 3rd syllable from the end: de-MOC-ra-cy." },
+                    { q: "328. Choose the correctly stressed option for: democratic", options: ["DE-mo-crat-ic", "de-MO-crat-ic", "de-mo-CRAT-ic", "de-mo-crat-IC"], answer: 2, explanation: "Words ending in '-ic' take stress on the syllable before '-ic': de-mo-CRAT-ic." },
+                    { q: "329. Choose the correctly stressed option for: electricity", options: ["E-lec-tric-i-ty", "e-LEC-tric-i-ty", "e-lec-TRIC-i-ty", "e-lec-tric-I-ty"], answer: 2, explanation: "Words ending in '-ity' take stress on the 3rd syllable from the end: e-lec-TRIC-i-ty." },
+                    { q: "330. Choose the correctly stressed option for: contribute", options: ["CON-trib-ute", "con-TRIB-ute", "con-trib-UTE", "CON-TRIB-ute"], answer: 1, explanation: "The verb 'contribute' is stressed on the second syllable: con-TRIB-ute." },
+                    { q: "331. Choose the correctly stressed option for: referee", options: ["REF-er-ee", "ref-ER-ee", "ref-er-EE", "REF-ER-ee"], answer: 2, explanation: "Words ending in '-ee' take primary stress on the final '-ee' syllable: ref-er-EE." },
+                    { q: "332. Choose the word with a different stress pattern:", options: ["teacher", "doctor", "driver", "police"], answer: 3, explanation: "TEA-cher, DOC-tor, and DRI-ver are stressed on the 1st syllable, whereas po-LICE is stressed on the 2nd syllable." },
+                    { q: "333. Choose the word with a different stress pattern:", options: ["import (noun)", "export (noun)", "record (noun)", "report (verb)"], answer: 3, explanation: "The nouns IM-port, EX-port, and RE-cord are stressed on the 1st syllable, while the verb re-PORT is stressed on the 2nd syllable." },
+                    { q: "334. Choose the word with a different stress pattern:", options: ["ability", "community", "university", "facility"], answer: 2, explanation: "a-BIL-i-ty, com-MU-ni-ty, and fa-CIL-i-ty have stress on the 2nd syllable, while u-ni-VER-si-ty has stress on the 3rd syllable." },
+                    { q: "335. Choose the word with a different stress pattern:", options: ["impossible", "independent", "international", "unscientific"], answer: 0, explanation: "im-POS-si-ble is stressed on the 2nd syllable; the others have primary stress on the later stem syllable (in-de-PEN-dent, in-ter-NA-tion-al, un-sci-en-TIF-ic)." },
+                    { q: "336. Choose the word with a different stress pattern:", options: ["calendar", "manager", "passenger", "semester"], answer: 3, explanation: "CAL-en-dar, MAN-a-ger, and PAS-sen-ger are stressed on the 1st syllable, whereas se-MES-ter is stressed on the 2nd syllable." }
+                ]
+            },
+            {
+                id: "topicEEmphaticStress",
+                shortTitle: "Topic (e): Emphatic Stress (Q337–Q350)",
+                title: "Topic (e): Emphatic Stress (Q337 – Q350)",
+                subtitle: "The word in CAPITAL LETTERS receives the emphatic stress. Choose the option to which the given sentence is the most appropriate answer.",
+                badgeClass: "bg-danger",
+                icon: "bi-megaphone-fill",
+                notes: [
+                    {
+                        title: "The Golden Rule of Emphatic Stress",
+                        icon: "bi-lightning-charge-fill",
+                        colorClass: "bg-danger-subtle text-danger",
+                        points: [
+                            "<strong>One-Step Trick:</strong> Look at the word in <strong>CAPITAL LETTERS</strong> in the statement. The correct question <strong>replaces that exact word</strong> with a different/opposite word and keeps every other word in the sentence unchanged!",
+                            "<strong>Example:</strong> <em>“The biology teacher praised <strong>NGOZI</strong> for winning the science quiz.”</em> &rarr; Question: <em>“Did the biology teacher praise <strong>Chidi</strong> for winning the science quiz?”</em>"
+                        ]
+                    },
+                    {
+                        title: "Avoid Distractors",
+                        icon: "bi-shield-exclamation",
+                        colorClass: "bg-secondary-subtle text-secondary",
+                        points: [
+                            "Always eliminate options that change an <strong>unstressed</strong> word in the sentence (e.g., changing <em>biology</em> to <em>chemistry</em> when <em>NGOZI</em> is capitalized)."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "337. The biology teacher praised NGOZI for winning the science quiz.", options: ["Did the chemistry teacher praise Ngozi for winning the science quiz?", "Did the biology teacher punish Ngozi for winning the science quiz?", "Did the biology teacher praise Chidi for winning the science quiz?", "Did the biology teacher praise Ngozi for losing the science quiz?"], answer: 2, explanation: "NGOZI is stressed, so the question must substitute another name ('Chidi') while keeping the rest of the sentence unchanged." },
+                    { q: "338. Our school bus leaves for the excursion TOMORROW morning.", options: ["Does their school bus leave for the excursion tomorrow morning?", "Does our school bus arrive from the excursion tomorrow morning?", "Does our school bus leave for the excursion today morning?", "Does our school bus leave for the stadium tomorrow morning?"], answer: 2, explanation: "TOMORROW is stressed, so the question contrasts it with 'today'." },
+                    { q: "339. Musa bought a RED saloon car last week.", options: ["Did Musa sell a red saloon car last week?", "Did Musa buy a blue saloon car last week?", "Did Musa buy a red sports car last week?", "Did Musa buy a red saloon car last month?"], answer: 1, explanation: "RED is stressed, so the question contrasts it with another colour ('blue')." },
+                    { q: "340. The principal REJECTED the students' proposal for an extended break.", options: ["Did the vice-principal reject the students' proposal for an extended break?", "Did the principal approve the students' proposal for an extended break?", "Did the principal reject the teachers' proposal for an extended break?", "Did the principal reject the students' demand for an extended break?"], answer: 1, explanation: "REJECTED is stressed, so the question contrasts it with 'approve'." },
+                    { q: "341. Amina travels to Abuja by TRAIN every month.", options: ["Does Bola travel to Abuja by train every month?", "Does Amina travel to Lagos by train every month?", "Does Amina travel to Abuja by air every month?", "Does Amina travel to Abuja by train every week?"], answer: 2, explanation: "TRAIN is stressed, so the question contrasts it with another mode of transport ('air')." },
+                    { q: "342. The laboratory attendant broke THREE conical flasks yesterday.", options: ["Did the biology teacher break three conical flasks yesterday?", "Did the laboratory attendant wash three conical flasks yesterday?", "Did the laboratory attendant break five conical flasks yesterday?", "Did the laboratory attendant break three round-bottomed flasks yesterday?"], answer: 2, explanation: "THREE is stressed, so the question contrasts it with another number ('five')." },
+                    { q: "343. Dr. Adeyemi performed the delicate surgery SUCCESSFULLY.", options: ["Did Dr. Obi perform the delicate surgery successfully?", "Did Dr. Adeyemi cancel the delicate surgery successfully?", "Did Dr. Adeyemi perform the routine surgery successfully?", "Did Dr. Adeyemi perform the delicate surgery unsuccessfully?"], answer: 3, explanation: "SUCCESSFULLY is stressed, so the question contrasts it with 'unsuccessfully'." },
+                    { q: "344. The governor commissioned the NEW general hospital on Monday.", options: ["Did the commissioner commission the new general hospital on Monday?", "Did the governor renovate the new general hospital on Monday?", "Did the governor commission the old general hospital on Monday?", "Did the governor commission the new specialist hospital on Monday?"], answer: 2, explanation: "NEW is stressed, so the question contrasts it with 'old'." },
+                    { q: "345. We must submit our research projects BEFORE Friday.", options: ["Must they submit their research projects before Friday?", "Must we defend our research projects before Friday?", "Must we submit our laboratory reports before Friday?", "Must we submit our research projects after Friday?"], answer: 3, explanation: "BEFORE is stressed, so the question contrasts it with 'after'." },
+                    { q: "346. The heavy rainfall destroyed the farmer's MAIZE plantation.", options: ["Did the drought destroy the farmer's maize plantation?", "Did the heavy rainfall water the farmer's maize plantation?", "Did the heavy rainfall destroy the trader's maize plantation?", "Did the heavy rainfall destroy the farmer's cassava plantation?"], answer: 3, explanation: "MAIZE is stressed, so the question contrasts it with another crop ('cassava')." },
+                    { q: "347. The referee awarded a penalty kick to the VISITING team.", options: ["Did the linesman award a penalty kick to the visiting team?", "Did the referee deny a penalty kick to the visiting team?", "Did the referee award a free kick to the visiting team?", "Did the referee award a penalty kick to the home team?"], answer: 3, explanation: "VISITING is stressed, so the question contrasts it with 'home'." },
+                    { q: "348. Emeka borrowed my DICTIONARY without asking permission.", options: ["Did Tunde borrow your dictionary without asking permission?", "Did Emeka steal your dictionary without asking permission?", "Did Emeka borrow your textbook without asking permission?", "Did Emeka borrow his dictionary without asking permission?"], answer: 2, explanation: "DICTIONARY is stressed, so the question contrasts it with 'textbook'." },
+                    { q: "349. The choir sang the national anthem MELODIOUSLY.", options: ["Did the band play the national anthem melodiously?", "Did the choir sing the school anthem melodiously?", "Did the choir sing the national anthem poorly?", "Did the choir rehearse the national anthem melodiously?"], answer: 2, explanation: "MELODIOUSLY is stressed, so the question contrasts it with 'poorly'." },
+                    { q: "350. Nigeria gained political independence in 1960.", options: ["Did Ghana gain political independence in 1960?", "Did Nigeria gain economic independence in 1960?", "Did Nigeria lose political independence in 1960?", "Did Nigeria gain political independence in 1963?"], answer: 3, explanation: "1960 is the stressed element here, so the question contrasts it with another year ('1963')." }
+                ]
+            }
+        ];
+
+        // Application State
+        let currentTopicIndex = 0;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let isReviewMode = false;
+        let isRandomExamMode = false;
+        let randomExamQuestions = [];
+        let examTimerInterval = null;
+        let examSecondsRemaining = 0;
+        let timingMode = "standard";
+        let customSecondsPerQuestion = 60;
+
+        // DOM Elements
+        const studyNotesSection = document.getElementById("studyNotesSection");
+        const quizMainSection = document.getElementById("quizMainSection");
+        const modeBadge = document.getElementById("modeBadge");
+        const viewNotesBtn = document.getElementById("viewNotesBtn");
+        const switchTopicBtn = document.getElementById("switchTopicBtn");
+        const openHistoryBtn = document.getElementById("openHistoryBtn");
+        const savedAttemptsBadge = document.getElementById("savedAttemptsBadge");
+        const startQuizTopBtn = document.getElementById("startQuizTopBtn");
+        const startQuizBottomBtn = document.getElementById("startQuizBottomBtn");
+        const startRandomQuizBtn = document.getElementById("startRandomQuizBtn");
+        const randomCountSelect = document.getElementById("randomCountSelect");
+        const timingModeSelect = document.getElementById("timingModeSelect");
+        const customSecondsWrapper = document.getElementById("customSecondsWrapper");
+        const customSecondsInput = document.getElementById("customSecondsInput");
+        const timingPreviewLabel = document.getElementById("timingPreviewLabel");
+        const topicSelectorGrid = document.getElementById("topicSelectorGrid");
+        const topicNotesContainer = document.getElementById("topicNotesContainer");
+        const noteTopicTitle = document.getElementById("noteTopicTitle");
+        const noteTopicSubtitle = document.getElementById("noteTopicSubtitle");
+        const topicHeading = document.getElementById("topicHeading");
+        const bottomCtaTitle = document.getElementById("bottomCtaTitle");
+
+        const jambCandidateLabel = document.getElementById("jambCandidateLabel");
+        const jambTimerDisplay = document.getElementById("jambTimerDisplay");
+        const jambSubjectTab = document.getElementById("jambSubjectTab");
+        const openCalcBtn = document.getElementById("openCalcBtn");
+        const clearChoiceBtn = document.getElementById("clearChoiceBtn");
+
+        const questionNumberBadge = document.getElementById("questionNumberBadge");
+        const questionSourceTopicBadge = document.getElementById("questionSourceTopicBadge");
+        const reviewStatusBadge = document.getElementById("reviewStatusBadge");
+        const questionText = document.getElementById("questionText");
+        const optionsContainer = document.getElementById("optionsContainer");
+        const explanationBox = document.getElementById("explanationBox");
+        const explanationText = document.getElementById("explanationText");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const navigatorGrid = document.getElementById("navigatorGrid");
+        const answeredCounter = document.getElementById("answeredCounter");
+        const totalQuestionsBadge = document.getElementById("totalQuestionsBadge");
+        const submitQuizBtn = document.getElementById("submitQuizBtn");
+        const retakeQuizBtn = document.getElementById("retakeQuizBtn");
+        const scoreCard = document.getElementById("scoreCard");
+        const quizLegend = document.getElementById("quizLegend");
+        const reviewLegend = document.getElementById("reviewLegend");
+
+        const confirmModal = new bootstrap.Modal(document.getElementById("submitConfirmModal"));
+        const historyModal = new bootstrap.Modal(document.getElementById("progressHistoryModal"));
+        const calcModal = new bootstrap.Modal(document.getElementById("jambCalcModal"));
+        const confirmProgressMessage = document.getElementById("confirmProgressMessage");
+        const candidateNameInput = document.getElementById("candidateNameInput");
+        const saveCandidateNameBtn = document.getElementById("saveCandidateNameBtn");
+        const candidateNameError = document.getElementById("candidateNameError");
+        const confirmCandidateNameDisplay = document.getElementById("confirmCandidateNameDisplay");
+        const confirmSubjectDisplay = document.getElementById("confirmSubjectDisplay");
+        const confirmTopicDisplay = document.getElementById("confirmTopicDisplay");
+        const confirmFinalSubmitBtn = document.getElementById("confirmFinalSubmitBtn");
+
+        const optionLetters = ["A", "B", "C", "D"];
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+            }[s]));
+        }
+
+        function getSavedProgress() {
+            try {
+                const raw = localStorage.getItem(QUIZ_CONFIG.appId);
+                if (!raw) return { studentName: "", attempts: [] };
+                const parsed = JSON.parse(raw);
+                return {
+                    studentName: parsed.studentName || "",
+                    attempts: Array.isArray(parsed.attempts) ? parsed.attempts : []
+                };
+            } catch (e) {
+                return { studentName: "", attempts: [] };
+            }
+        }
+
+        function getActiveCandidateName() {
+            const typed = candidateNameInput.value.trim();
+            if (typed) return typed;
+            return (getSavedProgress().studentName || "").trim();
+        }
+
+        function persistCandidateName(nameVal) {
+            const cleanName = nameVal.trim();
+            if (!cleanName) {
+                candidateNameInput.classList.add("is-invalid");
+                candidateNameError.classList.remove("d-none");
+                return false;
+            }
+            candidateNameInput.classList.remove("is-invalid");
+            candidateNameError.classList.add("d-none");
+            candidateNameInput.value = cleanName;
+            try {
+                const data = getSavedProgress();
+                data.studentName = cleanName;
+                localStorage.setItem(QUIZ_CONFIG.appId, JSON.stringify(data));
+            } catch (e) {}
+            updateCandidateBannerLabels();
+            return true;
+        }
+
+        function updateCandidateBannerLabels() {
+            const nameVal = getActiveCandidateName();
+            const sectionText = isRandomExamMode
+                ? `Randomized Exam (${randomExamQuestions.length} Qs)`
+                : subjectTopics[currentTopicIndex].shortTitle;
+            jambCandidateLabel.innerHTML = nameVal
+                ? `Candidate: <strong>${escapeHtml(nameVal)}</strong> &bull; <strong>${escapeHtml(sectionText)}</strong>`
+                : `Candidate: Practice Mode &bull; <strong>${escapeHtml(sectionText)}</strong>`;
+        }
+
+        function getProportionalSeconds(questionCount) {
+            if (timingMode === "untimed") return 0;
+            if (timingMode === "custom") {
+                const secs = parseInt(customSecondsPerQuestion, 10);
+                return questionCount * (Number.isFinite(secs) && secs >= 5 ? secs : 60);
+            }
+            return Math.round(questionCount * ((QUIZ_CONFIG.jambTotalMinutes * 60) / QUIZ_CONFIG.jambTotalQuestions));
+        }
+
+        function formatTime(totalSeconds) {
+            const hrs = Math.floor(totalSeconds / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+            return [hrs, mins, secs].map(v => String(v).padStart(2, "0")).join(":");
+        }
+
+        function getTimingLabel(questionCount) {
+            return timingMode === "untimed" ? "Untimed" : formatTime(getProportionalSeconds(questionCount));
+        }
+
+        function updateTimingPreviewLabel() {
+            if (timingMode === "untimed") {
+                timingPreviewLabel.textContent = "No Timer: Work freely without a countdown";
+            } else if (timingMode === "custom") {
+                timingPreviewLabel.textContent = `Custom Pace: ${customSecondsPerQuestion} secs per question`;
+            } else {
+                timingPreviewLabel.textContent = "JAMB Standard: 40 secs per question";
+            }
+        }
+
+        function saveAttemptToStorage(attemptRecord) {
+            try {
+                const data = getSavedProgress();
+                data.studentName = attemptRecord.studentName;
+                data.attempts.unshift(attemptRecord);
+                if (data.attempts.length > 100) data.attempts.pop();
+                localStorage.setItem(QUIZ_CONFIG.appId, JSON.stringify(data));
+                refreshProgressUI();
+            } catch (e) {}
+        }
+
+        function getBestTopicPercentage(topicId, attempts) {
+            const matching = attempts.filter(a => a.topicId === topicId);
+            return matching.length === 0 ? null : Math.max(...matching.map(a => a.percentage));
+        }
+
+        function refreshProgressUI() {
+            const data = getSavedProgress();
+            const attempts = data.attempts;
+            savedAttemptsBadge.textContent = attempts.length;
+            document.getElementById("statTotalAttempts").textContent = attempts.length;
+
+            if (data.studentName && !candidateNameInput.value) {
+                candidateNameInput.value = data.studentName;
+            }
+
+            if (attempts.length > 0) {
+                const avgPct = Math.round(attempts.reduce((acc, item) => acc + item.percentage, 0) / attempts.length);
+                const bestPct = Math.max(...attempts.map(item => item.percentage));
+                document.getElementById("statAvgScore").textContent = `${avgPct}%`;
+                document.getElementById("statBestScore").textContent = `${bestPct}%`;
+                document.getElementById("lastStudentGreeting").innerHTML =
+                    `Candidate: <strong>${escapeHtml(data.studentName || "Student")}</strong> &bull; Last score: <strong>${attempts[0].score}/${attempts[0].total} (${attempts[0].percentage}%)</strong>.`;
+            } else {
+                document.getElementById("statAvgScore").textContent = "0%";
+                document.getElementById("statBestScore").textContent = "0%";
+                document.getElementById("lastStudentGreeting").innerHTML = data.studentName
+                    ? `Candidate: <strong>${escapeHtml(data.studentName)}</strong> &bull; Ready to start your first quiz.`
+                    : "Enter your name once below to personalize your exam &amp; save progress.";
+            }
+            updateCandidateBannerLabels();
+        }
+
+        function renderHistoryModalContent() {
+            const data = getSavedProgress();
+            const attempts = data.attempts;
+            const masteryContainer = document.getElementById("topicMasterySummary");
+            const historyList = document.getElementById("attemptHistoryList");
+
+            let masteryHtml = `<h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Topic Mastery Overview</h6><div class="row g-2">`;
+            subjectTopics.forEach(t => {
+                const best = getBestTopicPercentage(t.id, attempts);
+                const badgeColor = best === null ? "bg-secondary-subtle text-secondary" : (best >= 70 ? "bg-success text-white" : (best >= 50 ? "bg-warning text-dark" : "bg-danger text-white"));
+                masteryHtml += `
+                    <div class="col-md-12">
+                        <div class="p-2 px-3 border rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-dark text-truncate me-2">${t.shortTitle}</span>
+                            <span class="badge ${badgeColor}">${best === null ? "Not Attempted" : "Best: " + best + "%"}</span>
+                        </div>
+                    </div>`;
+            });
+            masteryHtml += `</div>`;
+            masteryContainer.innerHTML = masteryHtml;
+
+            if (attempts.length === 0) {
+                historyList.innerHTML = `<div class="text-center text-muted py-4">No quiz attempts recorded on this device yet.</div>`;
+                return;
+            }
+
+            let tableHtml = `<div class="table-responsive"><table class="table table-hover align-middle small mb-0"><thead class="table-light"><tr><th>Date</th><th>Student</th><th>Topic</th><th class="text-center">Score</th><th class="text-end">Result</th></tr></thead><tbody>`;
+            attempts.forEach(item => {
+                const pillClass = item.percentage >= 70 ? "bg-success" : (item.percentage >= 50 ? "bg-warning text-dark" : "bg-danger");
+                tableHtml += `<tr><td class="text-muted">${escapeHtml(item.date)}</td><td class="fw-semibold">${escapeHtml(item.studentName)}</td><td>${escapeHtml(item.topicTitle)}</td><td class="text-center fw-bold">${item.score}/${item.total}</td><td class="text-end"><span class="badge ${pillClass}">${item.percentage}%</span></td></tr>`;
+            });
+            tableHtml += `</tbody></table></div>`;
+            historyList.innerHTML = tableHtml;
+        }
+
+        function updateTimerDisplay() {
+            if (timingMode === "untimed") {
+                jambTimerDisplay.textContent = "UNTIMED";
+                jambTimerDisplay.classList.remove("timer-warning");
+                return;
+            }
+            jambTimerDisplay.textContent = formatTime(examSecondsRemaining);
+            jambTimerDisplay.classList.toggle("timer-warning", examSecondsRemaining <= 120 && examSecondsRemaining > 0 && !isReviewMode);
+        }
+
+        function stopExamTimer() {
+            if (examTimerInterval) {
+                clearInterval(examTimerInterval);
+                examTimerInterval = null;
+            }
+        }
+
+        function startExamTimer(durationSeconds) {
+            stopExamTimer();
+            if (timingMode === "untimed") {
+                examSecondsRemaining = 0;
+                updateTimerDisplay();
+                return;
+            }
+            examSecondsRemaining = durationSeconds;
+            updateTimerDisplay();
+            examTimerInterval = setInterval(() => {
+                if (isReviewMode) { stopExamTimer(); return; }
+                examSecondsRemaining--;
+                updateTimerDisplay();
+                if (examSecondsRemaining <= 0) {
+                    stopExamTimer();
+                    confirmModal.hide();
+                    enterReviewMode(getActiveCandidateName() || "UTME Candidate (Time Up)");
+                }
+            }, 1000);
+        }
+
+        // Calculator
+        let calcExpression = "";
+        const calcScreen = document.getElementById("calcScreen");
+        document.querySelectorAll(".calc-key").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const val = btn.dataset.val;
+                if (val === "C") { calcExpression = ""; calcScreen.value = "0"; }
+                else if (val === "DEL") { calcExpression = calcExpression.slice(0, -1); calcScreen.value = calcExpression || "0"; }
+                else if (val === "SQRT") {
+                    const num = parseFloat(calcExpression || calcScreen.value);
+                    calcExpression = num < 0 ? "" : String(Number(Math.sqrt(num).toFixed(6)));
+                    calcScreen.value = num < 0 ? "Error" : calcExpression;
+                } else if (val === "=") {
+                    try {
+                        if (!/^[0-9+\-*/.() ]+$/.test(calcExpression)) throw new Error();
+                        calcExpression = String(Number(Function('"use strict";return (' + calcExpression + ')')().toFixed(6)));
+                        calcScreen.value = calcExpression;
+                    } catch { calcScreen.value = "Error"; calcExpression = ""; }
+                } else { calcExpression += val; calcScreen.value = calcExpression; }
+            });
+        });
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function getActiveQuestions() {
+            return isRandomExamMode ? randomExamQuestions : subjectTopics[currentTopicIndex].questions;
+        }
+
+        function getActiveTopicTitle() {
+            return isRandomExamMode ? `Randomized Exam (${randomExamQuestions.length} Qs)` : subjectTopics[currentTopicIndex].title;
+        }
+
+        function getActiveTopicId() {
+            return isRandomExamMode ? "random_exam" : subjectTopics[currentTopicIndex].id;
+        }
+
+        function renderTopicSelector() {
+            const savedData = getSavedProgress();
+            const totalQsInBank = subjectTopics.reduce((sum, t) => sum + t.questions.length, 0);
+            document.getElementById("totalBankSummary").innerHTML =
+                `<i class="bi bi-check2-circle text-success me-1"></i>${subjectTopics.length} Topic &bull; ${totalQsInBank} Total Questions`;
+
+            topicSelectorGrid.innerHTML = "";
+            subjectTopics.forEach((topic, idx) => {
+                const isSelected = idx === currentTopicIndex;
+                const bestPct = getBestTopicPercentage(topic.id, savedData.attempts);
+                const col = document.createElement("div");
+                col.className = "col-12";
+                col.innerHTML = `
+                    <button type="button" class="btn w-100 text-start p-3 rounded-3 border-2 ${isSelected ? 'btn-primary text-white border-primary shadow-sm' : 'btn-outline-secondary bg-white text-dark'}">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge ${isSelected ? 'bg-warning text-dark' : topic.badgeClass}">${topic.questions.length} Qs &bull; ${getTimingLabel(topic.questions.length)}</span>
+                            ${bestPct !== null
+                                ? `<span class="badge ${isSelected ? 'bg-light text-success' : 'bg-success-subtle text-success'}">Best: ${bestPct}%</span>`
+                                : (isSelected ? '<i class="bi bi-check-circle-fill text-warning"></i>' : '')}
+                        </div>
+                        <div class="fw-bold small lh-sm mt-1">${topic.shortTitle}</div>
+                    </button>`;
+                col.querySelector("button").addEventListener("click", () => selectTopic(idx, true));
+                topicSelectorGrid.appendChild(col);
+            });
+        }
+
+        function renderStudyNotesForTopic(topic) {
+            const propTimeStr = getTimingLabel(topic.questions.length);
+            noteTopicTitle.textContent = topic.title;
+            noteTopicSubtitle.textContent = `${topic.subtitle} (${timingMode === "untimed" ? "Untimed Practice" : "Pacing: " + propTimeStr})`;
+            bottomCtaTitle.textContent = `Ready for the ${topic.questions.length}-question CBT (${propTimeStr}) on ${topic.shortTitle}?`;
+            startQuizTopBtn.innerHTML = `Start ${topic.questions.length}-Question CBT (${propTimeStr}) <i class="bi bi-arrow-right-circle-fill ms-2"></i>`;
+
+            topicNotesContainer.innerHTML = "";
+            topic.notes.forEach(card => {
+                const col = document.createElement("div");
+                col.className = "col-md-6";
+                col.innerHTML = `
+                    <div class="note-section-card p-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="note-icon-box ${card.colorClass}"><i class="bi ${card.icon}"></i></div>
+                            <h4 class="h6 fw-bold mb-0 text-dark">${card.title}</h4>
+                        </div>
+                        <ul class="note-list small text-secondary ps-3 mb-0">${card.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
+                    </div>`;
+                topicNotesContainer.appendChild(col);
+            });
+        }
+
+        function selectTopic(topicIdx, stayOnNotes = true) {
+            isRandomExamMode = false;
+            currentTopicIndex = topicIdx;
+            const topic = subjectTopics[currentTopicIndex];
+            const totalQs = topic.questions.length;
+
+            currentQuestionIndex = 0;
+            userAnswers = new Array(totalQs).fill(null);
+            isReviewMode = false;
+
+            topicHeading.textContent = `${topic.title} — CBT Assessment`;
+            updateCandidateBannerLabels();
+            totalQuestionsBadge.textContent = `1 - ${totalQs}`;
+
+            scoreCard.classList.add("d-none");
+            submitQuizBtn.classList.remove("d-none");
+            retakeQuizBtn.classList.add("d-none");
+            retakeQuizBtn.innerHTML = `<i class="bi bi-arrow-clockwise me-1"></i>Retake Current Topic`;
+            quizLegend.classList.remove("d-none");
+            reviewLegend.classList.add("d-none");
+            clearChoiceBtn.disabled = false;
+
+            stopExamTimer();
+            examSecondsRemaining = getProportionalSeconds(totalQs);
+            updateTimerDisplay();
+
+            renderTopicSelector();
+            renderStudyNotesForTopic(topic);
+            buildNavigatorGrid();
+            updateProgressCounter();
+            renderQuestion(0);
+
+            if (stayOnNotes) openStudyNotesView();
+            else { startExamTimer(getProportionalSeconds(totalQs)); openQuizView(); }
+        }
+
+        function startRandomizedExam() {
+            const candidateName = getActiveCandidateName();
+            if (!persistCandidateName(candidateName)) { candidateNameInput.focus(); return; }
+
+            const allQuestions = [];
+            subjectTopics.forEach(topic => {
+                topic.questions.forEach(qObj => allQuestions.push({ ...qObj, sourceTopic: topic.shortTitle }));
+            });
+
+            const requested = randomCountSelect.value === "ALL"
+                ? allQuestions.length
+                : Math.min(parseInt(randomCountSelect.value, 10) || QUIZ_CONFIG.defaultRandomCount, allQuestions.length);
+
+            randomExamQuestions = shuffleArray(allQuestions).slice(0, requested).map(qObj => {
+                const indexed = qObj.options.map((optText, idx) => ({ optText, isCorrect: idx === qObj.answer }));
+                const shuffled = shuffleArray(indexed);
+                return { ...qObj, options: shuffled.map(o => o.optText), answer: shuffled.findIndex(o => o.isCorrect) };
+            });
+
+            isRandomExamMode = true;
+            currentQuestionIndex = 0;
+            userAnswers = new Array(randomExamQuestions.length).fill(null);
+            isReviewMode = false;
+
+            topicHeading.textContent = `Randomized Exam (${randomExamQuestions.length} Qs) — Sentence Completion`;
+            updateCandidateBannerLabels();
+            totalQuestionsBadge.textContent = `1 - ${randomExamQuestions.length}`;
+
+            scoreCard.classList.add("d-none");
+            submitQuizBtn.classList.remove("d-none");
+            retakeQuizBtn.classList.add("d-none");
+            retakeQuizBtn.innerHTML = `<i class="bi bi-arrow-clockwise me-1"></i>New Random Set`;
+            quizLegend.classList.remove("d-none");
+            reviewLegend.classList.add("d-none");
+            clearChoiceBtn.disabled = false;
+
+            startExamTimer(getProportionalSeconds(randomExamQuestions.length));
+            buildNavigatorGrid();
+            updateProgressCounter();
+            renderQuestion(0);
+            openQuizView();
+        }
+
+        function openStudyNotesView() {
+            stopExamTimer();
+            studyNotesSection.classList.remove("d-none");
+            quizMainSection.classList.add("d-none");
+            viewNotesBtn.classList.add("d-none");
+            switchTopicBtn.classList.add("d-none");
+            modeBadge.textContent = "Topic Selection & Study Guide";
+            renderTopicSelector();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function openQuizView() {
+            studyNotesSection.classList.add("d-none");
+            quizMainSection.classList.remove("d-none");
+            viewNotesBtn.classList.remove("d-none");
+            switchTopicBtn.classList.remove("d-none");
+            modeBadge.textContent = timingMode === "untimed"
+                ? "JAMB UTME CBT Simulator (Untimed)"
+                : (timingMode === "custom" ? `JAMB UTME CBT Simulator (${customSecondsPerQuestion}s/Q)` : "JAMB UTME CBT Simulator (40s/Q)");
+            if (!isReviewMode && timingMode !== "untimed" && !examTimerInterval) {
+                startExamTimer(examSecondsRemaining || getProportionalSeconds(getActiveQuestions().length));
+            } else updateTimerDisplay();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function buildNavigatorGrid() {
+            const activeQuestions = getActiveQuestions();
+            navigatorGrid.innerHTML = "";
+            activeQuestions.forEach((_, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "jamb-grid-btn";
+                btn.textContent = idx + 1;
+                btn.addEventListener("click", () => renderQuestion(idx));
+                navigatorGrid.appendChild(btn);
+            });
+        }
+
+        function renderQuestion(index) {
+            const activeQuestions = getActiveQuestions();
+            const totalQs = activeQuestions.length;
+            currentQuestionIndex = index;
+            const qData = activeQuestions[index];
+            const selectedOption = userAnswers[index];
+
+            questionNumberBadge.textContent = `Question ${index + 1} of ${totalQs}`;
+            questionText.innerHTML = qData.q;
+
+            if (isRandomExamMode && qData.sourceTopic) {
+                questionSourceTopicBadge.textContent = qData.sourceTopic;
+                questionSourceTopicBadge.classList.remove("d-none");
+            } else {
+                questionSourceTopicBadge.classList.add("d-none");
+            }
+
+            optionsContainer.innerHTML = "";
+            qData.options.forEach((optText, optIdx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "jamb-option-btn";
+
+                if (!isReviewMode) {
+                    if (selectedOption === optIdx) btn.classList.add("selected");
+                    btn.addEventListener("click", () => handleOptionSelect(optIdx));
+                } else {
+                    btn.disabled = true;
+                    if (optIdx === qData.answer) btn.classList.add("review-correct");
+                    else if (selectedOption === optIdx) btn.classList.add("review-wrong");
+                }
+
+                btn.innerHTML = `<span class="jamb-radio-circle"></span><span class="jamb-option-letter">${optionLetters[optIdx]}.</span><span class="flex-grow-1">${optText}</span>`;
+
+                if (isReviewMode) {
+                    if (optIdx === qData.answer) btn.insertAdjacentHTML("beforeend", `<i class="bi bi-check-circle-fill text-success fs-5 ms-2"></i>`);
+                    else if (selectedOption === optIdx) btn.insertAdjacentHTML("beforeend", `<i class="bi bi-x-circle-fill text-danger fs-5 ms-2"></i>`);
+                }
+                optionsContainer.appendChild(btn);
+            });
+
+            if (isReviewMode) {
+                reviewStatusBadge.classList.remove("d-none");
+                if (selectedOption === qData.answer) {
+                    reviewStatusBadge.className = "badge bg-success text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-check-circle me-1"></i>Correct';
+                } else if (selectedOption === null) {
+                    reviewStatusBadge.className = "badge bg-secondary text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-dash-circle me-1"></i>Unanswered';
+                } else {
+                    reviewStatusBadge.className = "badge bg-danger text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-x-circle me-1"></i>Incorrect';
+                }
+                explanationBox.classList.remove("d-none");
+                const userChoiceText = selectedOption !== null
+                    ? `You selected <strong>Option ${optionLetters[selectedOption]}</strong>.`
+                    : `You <strong>did not answer</strong> this question.`;
+                explanationText.innerHTML = `${userChoiceText} The correct answer is <strong>Option ${optionLetters[qData.answer]}</strong>.<br><span class="text-dark mt-1 d-inline-block">${qData.explanation}</span>`;
+            } else {
+                reviewStatusBadge.classList.add("d-none");
+                explanationBox.classList.add("d-none");
+            }
+
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === totalQs - 1;
+            clearChoiceBtn.disabled = isReviewMode || selectedOption === null;
+            updateGridHighlights();
+        }
+
+        function handleOptionSelect(optIdx) {
+            if (isReviewMode) return;
+            userAnswers[currentQuestionIndex] = optIdx;
+            updateProgressCounter();
+            renderQuestion(currentQuestionIndex);
+        }
+
+        function updateProgressCounter() {
+            const totalQs = getActiveQuestions().length;
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            answeredCounter.textContent = `${answeredCount} / ${totalQs} Answered`;
+        }
+
+        function updateGridHighlights() {
+            const activeQuestions = getActiveQuestions();
+            navigatorGrid.querySelectorAll(".jamb-grid-btn").forEach((btn, idx) => {
+                btn.classList.remove("active-q", "answered", "review-pass", "review-fail");
+                if (idx === currentQuestionIndex) btn.classList.add("active-q");
+                if (!isReviewMode) {
+                    if (userAnswers[idx] !== null) btn.classList.add("answered");
+                } else {
+                    btn.classList.add(userAnswers[idx] === activeQuestions[idx].answer ? "review-pass" : "review-fail");
+                }
+            });
+        }
+
+        function enterReviewMode(studentName) {
+            stopExamTimer();
+            isReviewMode = true;
+            const activeQuestions = getActiveQuestions();
+            const totalQs = activeQuestions.length;
+            const correctCount = activeQuestions.reduce((sum, q, idx) => sum + (userAnswers[idx] === q.answer ? 1 : 0), 0);
+            const percentage = Math.round((correctCount / totalQs) * 100);
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) +
+                " " + now.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+
+            saveAttemptToStorage({ studentName, topicId: getActiveTopicId(), topicTitle: getActiveTopicTitle(), score: correctCount, total: totalQs, percentage, date: formattedDate });
+
+            submitQuizBtn.classList.add("d-none");
+            retakeQuizBtn.classList.remove("d-none");
+            clearChoiceBtn.disabled = true;
+            quizLegend.classList.add("d-none");
+            reviewLegend.classList.remove("d-none");
+            jambCandidateLabel.innerHTML = `Candidate: <strong>${escapeHtml(studentName)}</strong> &bull; REVIEW MODE`;
+
+            scoreCard.classList.remove("d-none");
+            document.getElementById("studentNameDisplay").textContent = studentName;
+            document.getElementById("scoreSubjectTopic").textContent = `${QUIZ_CONFIG.subjectShort} — ${getActiveTopicTitle()}`;
+            document.getElementById("actualScoreText").textContent = `${correctCount}/${totalQs}`;
+            document.getElementById("percentageText").textContent = `${percentage}%`;
+
+            const progressBar = document.getElementById("scoreProgressBar");
+            const gradeRemark = document.getElementById("gradeRemarkText");
+            progressBar.style.width = `${percentage}%`;
+            progressBar.className = `progress-bar progress-bar-striped ${percentage >= 70 ? "bg-success" : (percentage >= 50 ? "bg-warning" : "bg-danger")}`;
+            gradeRemark.className = percentage >= 70 ? "text-success" : (percentage >= 50 ? "text-warning" : "text-danger");
+            gradeRemark.textContent = percentage >= 70 ? "Excellent Distinction!" : (percentage >= 50 ? "Credit / Good Effort" : "Needs Revision");
+
+            renderQuestion(0);
+        }
+
+        // Event Listeners
+        startQuizTopBtn.addEventListener("click", () => { if (persistCandidateName(getActiveCandidateName())) openQuizView(); else candidateNameInput.focus(); });
+        startQuizBottomBtn.addEventListener("click", () => { if (persistCandidateName(getActiveCandidateName())) openQuizView(); else candidateNameInput.focus(); });
+        startRandomQuizBtn.addEventListener("click", startRandomizedExam);
+        viewNotesBtn.addEventListener("click", openStudyNotesView);
+        switchTopicBtn.addEventListener("click", openStudyNotesView);
+        openHistoryBtn.addEventListener("click", () => { renderHistoryModalContent(); historyModal.show(); });
+        document.getElementById("clearHistoryBtn").addEventListener("click", () => { localStorage.removeItem(QUIZ_CONFIG.appId); refreshProgressUI(); renderHistoryModalContent(); });
+        prevBtn.addEventListener("click", () => { if (currentQuestionIndex > 0) renderQuestion(currentQuestionIndex - 1); });
+        nextBtn.addEventListener("click", () => { if (currentQuestionIndex < getActiveQuestions().length - 1) renderQuestion(currentQuestionIndex + 1); });
+        clearChoiceBtn.addEventListener("click", () => { if (!isReviewMode) { userAnswers[currentQuestionIndex] = null; updateProgressCounter(); renderQuestion(currentQuestionIndex); } });
+        openCalcBtn.addEventListener("click", () => calcModal.show());
+        saveCandidateNameBtn.addEventListener("click", () => { if (persistCandidateName(candidateNameInput.value)) refreshProgressUI(); else candidateNameInput.focus(); });
+        candidateNameInput.addEventListener("change", () => { if (candidateNameInput.value.trim()) { persistCandidateName(candidateNameInput.value); refreshProgressUI(); } });
+
+        timingModeSelect.addEventListener("change", () => {
+            timingMode = timingModeSelect.value;
+            customSecondsWrapper.classList.toggle("d-none", timingMode !== "custom");
+            updateTimingPreviewLabel();
+            renderTopicSelector();
+            renderStudyNotesForTopic(subjectTopics[currentTopicIndex]);
+            examSecondsRemaining = getProportionalSeconds(getActiveQuestions().length);
+            updateTimerDisplay();
+        });
+
+        customSecondsInput.addEventListener("input", () => {
+            const val = parseInt(customSecondsInput.value, 10);
+            if (Number.isFinite(val) && val >= 5) {
+                customSecondsPerQuestion = Math.min(val, 600);
+                updateTimingPreviewLabel();
+                renderTopicSelector();
+                renderStudyNotesForTopic(subjectTopics[currentTopicIndex]);
+                examSecondsRemaining = getProportionalSeconds(getActiveQuestions().length);
+                updateTimerDisplay();
+            }
+        });
+
+        submitQuizBtn.addEventListener("click", () => {
+            const totalQs = getActiveQuestions().length;
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            confirmProgressMessage.textContent = `Are you sure? You have answered ${answeredCount}/${totalQs} questions.`;
+            confirmCandidateNameDisplay.textContent = getActiveCandidateName() || "Candidate";
+            confirmSubjectDisplay.textContent = QUIZ_CONFIG.subjectShort;
+            confirmTopicDisplay.textContent = getActiveTopicTitle();
+            confirmModal.show();
+        });
+
+        confirmFinalSubmitBtn.addEventListener("click", () => {
+            confirmModal.hide();
+            enterReviewMode(getActiveCandidateName() || "Candidate");
+        });
+
+        retakeQuizBtn.addEventListener("click", () => {
+            if (isRandomExamMode) startRandomizedExam();
+            else selectTopic(currentTopicIndex, false);
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (quizMainSection.classList.contains("d-none") || document.querySelector(".modal.show")) return;
+            const key = e.key.toUpperCase();
+            if (!isReviewMode && ["A", "B", "C", "D"].includes(key)) { e.preventDefault(); handleOptionSelect(["A", "B", "C", "D"].indexOf(key)); }
+            else if (key === "P" || e.key === "ArrowLeft") { if (currentQuestionIndex > 0) renderQuestion(currentQuestionIndex - 1); }
+            else if (key === "N" || e.key === "ArrowRight") { if (currentQuestionIndex < getActiveQuestions().length - 1) renderQuestion(currentQuestionIndex + 1); }
+            else if (key === "S" && !isReviewMode) { e.preventDefault(); submitQuizBtn.click(); }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("subjectHeading").textContent = `SUBJECT: ${QUIZ_CONFIG.subjectTitle}`;
+            document.getElementById("selectorHeading").textContent = QUIZ_CONFIG.sectionSelectorHeading;
+            jambSubjectTab.innerHTML = `<i class="bi bi-journal-check"></i> ${QUIZ_CONFIG.subjectShort.toUpperCase()}`;
+            refreshProgressUI();
+            selectTopic(0, true);
+        });
+    </script>
+</body>
+</html>

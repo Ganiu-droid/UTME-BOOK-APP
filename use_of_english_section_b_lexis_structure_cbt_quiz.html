@@ -1,0 +1,1739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SCIENCE SQUARE TUTORIALS - Use of English Section B (Lexis &amp; Structure)</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --brand-primary: #0f294a;
+            --brand-secondary: #1d4ed8;
+            --brand-accent: #f59e0b;
+            --bg-surface: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-surface);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Branded Header */
+        .brand-header {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, #1e3a8a 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--brand-accent);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .phone-badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .subject-banner {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+        }
+
+        .quiz-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            background: #ffffff;
+        }
+
+        /* Study Note Cards */
+        .note-section-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            background-color: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+        }
+
+        .note-section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 41, 74, 0.06);
+        }
+
+        .note-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .note-list li {
+            margin-bottom: 0.5rem;
+            line-height: 1.55;
+        }
+
+        /* Underlined target words */
+        u {
+            text-decoration-thickness: 2px;
+            text-underline-offset: 3px;
+            font-weight: 700;
+            color: #0f294a;
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            background-color: #f8fafc;
+            border-left: 5px solid var(--brand-secondary);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+
+        /* =========================================================
+           JAMB UTME CBT EXAM DISPLAY STYLING
+           ========================================================= */
+        .jamb-cbt-shell {
+            background-color: #eef2f6;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .jamb-topbar {
+            background: linear-gradient(90deg, #065f46 0%, #047857 100%);
+            color: #ffffff;
+            padding: 0.65rem 1.25rem;
+            border-bottom: 3px solid #fbbf24;
+        }
+
+        .jamb-subject-tab {
+            background-color: #ffffff;
+            color: #065f46;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 0.4rem 1rem;
+            border-radius: 6px 6px 0 0;
+            border-bottom: 3px solid #fbbf24;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            letter-spacing: 0.3px;
+            margin-top: 0.5rem;
+        }
+
+        .jamb-timer-box {
+            background-color: #022c22;
+            border: 1px solid #34d399;
+            color: #fef08a;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 800;
+            font-size: 1.15rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+
+        .jamb-timer-box.timer-warning {
+            background-color: #7f1d1d;
+            border-color: #f87171;
+            color: #ffffff;
+            animation: pulseTimer 1s infinite;
+        }
+
+        @keyframes pulseTimer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .jamb-question-pane {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        .jamb-q-header {
+            background-color: #f1f5f9;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 0.65rem 1.1rem;
+            border-radius: 8px 8px 0 0;
+        }
+
+        /* JAMB Radio-Style Option Rows */
+        .jamb-option-btn {
+            display: flex;
+            align-items: flex-start;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            margin-bottom: 0.6rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #0f172a;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.45;
+            word-break: break-word;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .jamb-option-btn:hover:not(:disabled) {
+            background-color: #ecfdf5;
+            border-color: #059669;
+        }
+
+        .jamb-radio-circle {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            border-radius: 50%;
+            border: 2px solid #64748b;
+            margin-right: 0.65rem;
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .jamb-option-letter {
+            font-weight: 800;
+            margin-right: 0.5rem;
+            color: #0f172a;
+        }
+
+        .jamb-option-btn.selected {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.selected .jamb-radio-circle {
+            border-color: #16a34a;
+            background-color: #16a34a;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        .jamb-option-btn.review-correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.review-correct .jamb-radio-circle {
+            border-color: #16a34a;
+            background-color: #16a34a;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        .jamb-option-btn.review-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.review-wrong .jamb-radio-circle {
+            border-color: #dc2626;
+            background-color: #dc2626;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        /* JAMB Question Number Palette Grid */
+        .jamb-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 6px;
+            max-height: 290px;
+            overflow-y: auto;
+            padding: 6px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        @media (min-width: 576px) and (max-width: 991.98px) {
+            .jamb-nav-grid {
+                grid-template-columns: repeat(10, minmax(0, 1fr));
+                gap: 6px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .brand-header h1 { font-size: 1.05rem; }
+            .phone-badge { font-size: 0.82rem; padding: 0.3rem 0.75rem; }
+            #subjectHeading { font-size: 0.95rem; line-height: 1.35; }
+            .jamb-topbar { padding: 0.6rem 0.85rem; }
+            .jamb-timer-box { font-size: 0.98rem; padding: 0.25rem 0.6rem; }
+            .jamb-subject-tab { font-size: 0.75rem; padding: 0.35rem 0.7rem; }
+            .jamb-nav-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 5px;
+                max-height: 220px;
+            }
+            .jamb-grid-btn { height: 34px; font-size: 0.8rem; }
+        }
+
+        .jamb-grid-btn {
+            width: 100%;
+            height: 36px;
+            border: 1.5px solid #94a3b8;
+            border-radius: 5px;
+            background-color: #ffffff;
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .jamb-grid-btn:hover {
+            border-color: #059669;
+            background-color: #f0fdf4;
+        }
+
+        .jamb-grid-btn.answered {
+            background-color: #16a34a;
+            border-color: #15803d;
+            color: #ffffff;
+        }
+
+        .jamb-grid-btn.review-pass {
+            background-color: #16a34a !important;
+            border-color: #14532d !important;
+            color: #ffffff !important;
+        }
+
+        .jamb-grid-btn.review-fail {
+            background-color: #dc2626 !important;
+            border-color: #991b1b !important;
+            color: #ffffff !important;
+        }
+
+        .jamb-grid-btn.active-q {
+            outline: 2.5px solid #f59e0b;
+            outline-offset: 1px;
+            box-shadow: 0 0 0 2px #0f172a;
+            z-index: 2;
+        }
+
+        .kbd-hint {
+            font-size: 0.72rem;
+            background-color: #e2e8f0;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-family: monospace;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BRANDED HEADER -->
+    <header class="brand-header py-3">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
+                <div>
+                    <h1 class="h4 fw-bold mb-0">
+                        <i class="bi bi-mortarboard-fill text-warning me-2"></i>THE SCIENCE SQUARE TUTORIALS
+                    </h1>
+                    <small class="text-white-50">JAMB UTME Computer-Based Test (CBT) Portal</small>
+                </div>
+                <div class="phone-badge">
+                    <i class="bi bi-telephone-fill text-warning"></i> 08137450840
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SUBJECT BANNER & CONTROLS -->
+    <div class="subject-banner py-3 mb-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                <div>
+                    <span class="badge bg-primary text-uppercase mb-1" id="modeBadge">Topic Selection &amp; Study Guide</span>
+                    <h2 class="h5 fw-bold text-dark mb-1" id="subjectHeading">SUBJECT: USE OF ENGLISH — SECTION B: LEXIS &amp; STRUCTURE</h2>
+                    <p class="text-muted small mb-0" id="topicHeading">Select a topic below to study key rules, idioms, vocabulary pairs, and take the CBT assessment</p>
+                </div>
+                <div class="d-flex align-items-center justify-content-between justify-content-md-end gap-2 flex-wrap w-100 w-md-auto pt-2 pt-md-0 border-top border-md-0">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <button type="button" id="switchTopicBtn" class="btn btn-outline-dark btn-sm fw-semibold rounded-pill px-3 d-none">
+                            <i class="bi bi-collection me-1"></i> Change Topic
+                        </button>
+                        <button type="button" id="viewNotesBtn" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3 d-none">
+                            <i class="bi bi-book-half me-1"></i> Study Notes
+                        </button>
+                        <button type="button" id="openHistoryBtn" class="btn btn-outline-success btn-sm fw-semibold rounded-pill px-3">
+                            <i class="bi bi-clock-history me-1"></i> Progress (<span id="savedAttemptsBadge">0</span>)
+                        </button>
+                    </div>
+                    <div class="text-start text-md-end ms-md-2">
+                        <span class="d-block small text-muted fw-semibold" style="font-size: 0.72rem;">Quiz Status</span>
+                        <span class="fw-bold text-primary fs-6" id="answeredCounter">0 / 35 Answered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOPIC SELECTOR & STUDY NOTES -->
+    <section id="studyNotesSection" class="container flex-grow-1 pb-5">
+        <!-- Candidate Profile & Timing Card -->
+        <div class="quiz-card p-3 p-md-4 mb-4 border-start border-4 border-success">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <div class="note-icon-box bg-success-subtle text-success flex-shrink-0">
+                            <i class="bi bi-person-check-fill"></i>
+                        </div>
+                        <div>
+                            <h4 class="h6 fw-bold text-dark mb-0">Candidate Profile &amp; Device Progress</h4>
+                            <small class="text-muted" id="lastStudentGreeting">Enter your name once below to personalize your exam &amp; save progress.</small>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <div class="input-group input-group-sm flex-grow-1">
+                            <span class="input-group-text bg-light fw-bold text-dark">
+                                <i class="bi bi-person-fill text-success me-1"></i>Name
+                            </span>
+                            <input type="text" id="candidateNameInput" class="form-control fw-semibold" placeholder="Enter full name (e.g., Adewale Samuel)">
+                        </div>
+                        <button type="button" id="saveCandidateNameBtn" class="btn btn-success btn-sm fw-bold px-3 py-2 py-sm-1 flex-shrink-0">
+                            Save Name
+                        </button>
+                    </div>
+                    <div class="small text-danger fw-semibold d-none mt-1" id="candidateNameError">
+                        Please enter your full name before starting the quiz.
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-2 text-center">
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Attempts</small>
+                                <span class="fw-bold text-dark fs-6" id="statTotalAttempts">0</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Avg Score</small>
+                                <span class="fw-bold text-primary fs-6" id="statAvgScore">0%</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Best Score</small>
+                                <span class="fw-bold text-success fs-6" id="statBestScore">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timing Preference Controls -->
+            <div class="mt-3 pt-3 border-top d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-stopwatch-fill text-primary fs-5"></i>
+                    <div>
+                        <div class="small fw-bold text-dark lh-sm">CBT Timing Mode</div>
+                        <div class="text-muted" style="font-size: 0.74rem;" id="timingPreviewLabel">JAMB Standard: 40 secs per question</div>
+                    </div>
+                </div>
+                <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2">
+                    <select id="timingModeSelect" class="form-select form-select-sm fw-semibold text-dark" style="min-width: 225px;">
+                        <option value="standard" selected>JAMB Standard (40s / question)</option>
+                        <option value="custom">Custom (secs / question)</option>
+                        <option value="untimed">No Timer (Practice Mode)</option>
+                    </select>
+                    <div id="customSecondsWrapper" class="input-group input-group-sm d-none" style="max-width: 170px;">
+                        <input type="number" id="customSecondsInput" class="form-control fw-bold text-center" min="5" max="600" step="5" value="60" aria-label="Seconds per question">
+                        <span class="input-group-text bg-light fw-semibold">sec/Q</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Topic Selector Bar + Randomized Exam Generator -->
+        <div class="quiz-card p-4 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                <div>
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-bold px-3 py-1 rounded-pill mb-1">
+                        <i class="bi bi-ui-checks-grid me-1"></i> STEP 1: CHOOSE A TOPIC OR RANDOMIZED EXAM
+                    </span>
+                    <h3 class="h5 fw-bold text-dark mb-0" id="selectorHeading">Section B: Lexis &amp; Structure — Batch 2A (105 Questions)</h3>
+                </div>
+                <span class="text-muted small fw-semibold" id="totalBankSummary"></span>
+            </div>
+
+            <div id="topicSelectorGrid" class="row g-2 mb-3"></div>
+
+            <!-- Randomized Multi-Topic Exam Generator Card -->
+            <div class="p-3 p-md-4 rounded-4 border border-2 border-warning-subtle" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);">
+                <div class="row align-items-center g-3">
+                    <div class="col-lg-6">
+                        <span class="badge bg-dark text-warning fw-bold px-2 py-1 rounded-pill mb-1">
+                            <i class="bi bi-shuffle me-1"></i> EXAM SIMULATOR MODE
+                        </span>
+                        <h4 class="h6 fw-bold text-dark mb-1">Randomized Cross-Topic Question Generator</h4>
+                        <p class="text-secondary small mb-0">
+                            Randomly shuffles questions and answer options across <strong>all 3 Lexis &amp; Structure topics</strong> (Sentence Interpretation, Antonyms, and Synonyms).
+                        </p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-lg-end gap-2">
+                            <div class="input-group w-100">
+                                <label class="input-group-text bg-white fw-semibold small" for="randomCountSelect">Questions:</label>
+                                <select id="randomCountSelect" class="form-select fw-bold text-dark">
+                                    <option value="10">10 Questions</option>
+                                    <option value="15">15 Questions</option>
+                                    <option value="20" selected>20 Questions</option>
+                                    <option value="30">30 Questions</option>
+                                    <option value="50">50 Questions</option>
+                                    <option value="ALL">All Available (105)</option>
+                                </select>
+                            </div>
+                            <button type="button" id="startRandomQuizBtn" class="btn btn-dark fw-bold px-4 py-2 rounded-3 shadow-sm flex-shrink-0">
+                                <i class="bi bi-shuffle text-warning me-1"></i> Start Random Set
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Study Notes for Active Topic -->
+        <div class="quiz-card p-3 p-sm-4 p-md-5 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 pb-4 mb-4 border-bottom">
+                <div>
+                    <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill mb-2">
+                        <i class="bi bi-journal-bookmark-fill me-1"></i> STEP 2: KEY POINT REVISION NOTES
+                    </span>
+                    <h3 class="h5 fw-bold text-dark mb-1" id="noteTopicTitle">Topic (a): Sentence Interpretation (Q106 – Q140)</h3>
+                    <p class="text-muted small mb-0" id="noteTopicSubtitle"></p>
+                </div>
+                <div class="flex-shrink-0">
+                    <button type="button" id="startQuizTopBtn" class="btn btn-primary w-100 w-md-auto px-4 py-3 fw-bold rounded-3 shadow-sm">
+                        Proceed to CBT Quiz <i class="bi bi-arrow-right-circle-fill ms-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div id="topicNotesContainer" class="row g-3 g-md-4"></div>
+
+            <div class="mt-4 pt-4 border-top d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-3 bg-light p-3 p-md-4 rounded-4">
+                <div>
+                    <h5 class="h6 fw-bold text-dark mb-1" id="bottomCtaTitle">Ready for the quiz on this topic?</h5>
+                    <p class="text-muted small mb-0">You can switch topics or return to these study notes at any time.</p>
+                </div>
+                <button type="button" id="startQuizBottomBtn" class="btn btn-success px-4 py-3 fw-bold rounded-3 shadow-sm flex-shrink-0">
+                    Start Quiz Now <i class="bi bi-play-fill ms-1"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN JAMB UTME CBT EXAM CONTAINER -->
+    <main id="quizMainSection" class="container flex-grow-1 pb-5 d-none">
+        <div class="jamb-cbt-shell">
+            <div class="jamb-topbar">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+                    <div class="d-flex align-items-center gap-2 gap-sm-3">
+                        <div class="bg-white text-success rounded-circle d-flex align-items-center justify-content-center fw-bold flex-shrink-0" style="width: 34px; height: 34px;">
+                            <i class="bi bi-person-badge-fill fs-6"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold small text-uppercase text-warning" style="letter-spacing: 0.4px; font-size: 0.72rem;">UTME COMPUTER-BASED TEST (CBT)</div>
+                            <div class="fw-semibold small text-white" id="jambCandidateLabel">Candidate: Practice Mode</div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between justify-content-md-end gap-2 w-100 w-md-auto pt-1 pt-md-0 border-top border-success-subtle border-md-0">
+                        <button type="button" id="openCalcBtn" class="btn btn-light btn-sm fw-bold text-dark px-2 px-sm-3" title="Open UTME Calculator">
+                            <i class="bi bi-calculator-fill text-success me-1"></i> Calculator
+                        </button>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="small fw-semibold text-white-50">Time:</span>
+                            <div id="jambTimerDisplay" class="jamb-timer-box">00:23:20</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-end">
+                    <div class="jamb-subject-tab" id="jambSubjectTab">
+                        <i class="bi bi-journal-check"></i> USE OF ENGLISH (SECTION B)
+                    </div>
+                    <small class="text-white-50 d-none d-md-inline">
+                        Shortcuts: <span class="badge bg-dark text-warning">A</span> <span class="badge bg-dark text-warning">B</span> <span class="badge bg-dark text-warning">C</span> <span class="badge bg-dark text-warning">D</span> &bull; <span class="badge bg-dark text-warning">P</span> Prev &bull; <span class="badge bg-dark text-warning">N</span> Next
+                    </small>
+                </div>
+            </div>
+
+            <div class="p-2 p-sm-3 p-md-4">
+                <div class="row g-3">
+                    <!-- LEFT: QUESTION PANE -->
+                    <div class="col-lg-8">
+                        <div class="jamb-question-pane h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <div class="jamb-q-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="fw-bold text-dark fs-6" id="questionNumberBadge">Question 1 of 35</span>
+                                        <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle px-2 py-1 d-none" id="questionSourceTopicBadge">Topic</span>
+                                    </div>
+                                    <span id="reviewStatusBadge" class="badge d-none px-3 py-1"></span>
+                                </div>
+
+                                <div class="p-3 p-md-4">
+                                    <h3 class="h5 fw-bold text-dark lh-base mb-3" id="questionText">Loading question...</h3>
+                                    <div id="optionsContainer" class="mt-3"></div>
+                                    <div id="explanationBox" class="explanation-box d-none">
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <i class="bi bi-lightbulb-fill text-warning fs-5"></i>
+                                            <h6 class="fw-bold mb-0 text-dark">Answer &amp; Explanation</h6>
+                                        </div>
+                                        <p class="mb-0 text-secondary small lh-base" id="explanationText"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-light border-top p-2 p-sm-3 d-flex flex-wrap justify-content-between align-items-center gap-2 rounded-bottom">
+                                <div class="d-flex gap-2 flex-grow-1 flex-sm-grow-0">
+                                    <button type="button" id="prevBtn" class="btn btn-secondary fw-bold px-3 px-md-4 flex-fill flex-sm-grow-0">
+                                        <i class="bi bi-caret-left-fill me-1"></i> Prev <span class="kbd-hint ms-1 d-none d-sm-inline">P</span>
+                                    </button>
+                                    <button type="button" id="nextBtn" class="btn btn-success fw-bold px-3 px-md-4 flex-fill flex-sm-grow-0">
+                                        Next <i class="bi bi-caret-right-fill ms-1"></i> <span class="kbd-hint ms-1 d-none d-sm-inline">N</span>
+                                    </button>
+                                </div>
+                                <button type="button" id="clearChoiceBtn" class="btn btn-outline-secondary btn-sm fw-semibold w-100 w-sm-auto">
+                                    <i class="bi bi-eraser me-1"></i> Clear Choice
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: QUESTION PALETTE & SUBMIT -->
+                    <div class="col-lg-4">
+                        <div class="jamb-question-pane p-3 sticky-lg-top" style="top: 16px; z-index: 10;">
+                            <div id="scoreCard" class="score-card mb-3 d-none">
+                                <div class="text-center border-bottom pb-2 mb-2">
+                                    <span class="badge bg-success text-white px-3 py-1 rounded-pill mb-1">
+                                        <i class="bi bi-check-circle-fill me-1"></i> UTME RESULT SLIP
+                                    </span>
+                                    <h5 class="fw-bold text-dark mb-0 mt-1" id="studentNameDisplay">Student Name</h5>
+                                    <small class="text-muted d-block" id="scoreSubjectTopic">Use of English</small>
+                                </div>
+                                <div class="row text-center g-2 mb-2">
+                                    <div class="col-6">
+                                        <div class="p-2 bg-white rounded-3 border">
+                                            <small class="text-muted d-block fw-semibold">Raw Score</small>
+                                            <span class="fs-4 fw-bold text-success" id="actualScoreText">0/35</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-2 bg-white rounded-3 border">
+                                            <small class="text-muted d-block fw-semibold">Percentage</small>
+                                            <span class="fs-4 fw-bold text-dark" id="percentageText">0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-1">
+                                    <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                        <span>Performance</span>
+                                        <span id="gradeRemarkText" class="text-success">Pending</span>
+                                    </div>
+                                    <div class="progress" style="height: 12px; border-radius: 50px;">
+                                        <div id="scoreProgressBar" class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 0%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                                <h6 class="fw-bold mb-0 text-dark text-uppercase">
+                                    <i class="bi bi-grid-3x3-gap-fill text-success me-1"></i> Question Palette
+                                </h6>
+                                <span class="badge bg-dark text-white" id="totalQuestionsBadge">1 - 35</span>
+                            </div>
+
+                            <div id="quizLegend" class="d-flex flex-wrap gap-2 small text-muted mb-2 pb-2 border-bottom" style="font-size: 0.78rem;">
+                                <span><i class="bi bi-square-fill text-success me-1"></i>Attempted</span>
+                                <span><i class="bi bi-square border border-secondary me-1"></i>Unattempted</span>
+                                <span><i class="bi bi-square-fill text-warning me-1"></i>Current</span>
+                            </div>
+
+                            <div id="reviewLegend" class="d-none d-flex flex-wrap gap-2 small text-muted mb-2 pb-2 border-bottom" style="font-size: 0.78rem;">
+                                <span><i class="bi bi-square-fill text-success me-1"></i>Correct</span>
+                                <span><i class="bi bi-square-fill text-danger me-1"></i>Wrong</span>
+                                <span><i class="bi bi-square-fill text-warning me-1"></i>Viewing</span>
+                            </div>
+
+                            <div id="navigatorGrid" class="jamb-nav-grid mb-3"></div>
+
+                            <button type="button" id="submitQuizBtn" class="btn btn-danger btn-lg w-100 py-2 fw-bold shadow-sm">
+                                <i class="bi bi-check2-square me-1"></i> SUBMIT EXAM <span class="kbd-hint ms-1">S</span>
+                            </button>
+
+                            <button type="button" id="retakeQuizBtn" class="btn btn-outline-success w-100 py-2 fw-bold mt-2 d-none">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Retake Current Topic
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- BUILT-IN JAMB UTME CALCULATOR MODAL -->
+    <div class="modal fade" id="jambCalcModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-3">
+                <div class="modal-header bg-success text-white py-2">
+                    <h6 class="modal-title fw-bold"><i class="bi bi-calculator me-1"></i> UTME Calculator</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-light p-3">
+                    <input type="text" id="calcScreen" class="form-control form-control-lg text-end fw-bold font-monospace mb-2 bg-white" value="0" readonly>
+                    <div class="row g-1">
+                        <div class="col-3"><button type="button" class="btn btn-danger w-100 fw-bold calc-key" data-val="C">C</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-secondary w-100 fw-bold calc-key" data-val="DEL">⌫</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-secondary w-100 fw-bold calc-key" data-val="SQRT">√</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="/">÷</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="7">7</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="8">8</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="9">9</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="*">×</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="4">4</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="5">5</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="6">6</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="-">−</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="1">1</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="2">2</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="3">3</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="+">+</button></div>
+                        <div class="col-6"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val="0">0</button></div>
+                        <div class="col-3"><button type="button" class="btn border bg-white w-100 fw-bold calc-key" data-val=".">.</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-success w-100 fw-bold calc-key" data-val="=">=</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-top py-3 mt-auto">
+        <div class="container text-center text-muted small">
+            &copy; 2026 <strong>THE SCIENCE SQUARE TUTORIALS</strong> (08137450840). All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- SUBMISSION CONFIRMATION MODAL -->
+    <div class="modal fade" id="submitConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-danger text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Quiz Submission
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-warning border-warning d-flex align-items-center gap-2 mb-3">
+                        <i class="bi bi-info-circle-fill fs-5"></i>
+                        <div id="confirmProgressMessage" class="fw-semibold">Are you sure?</div>
+                    </div>
+                    <div class="p-3 bg-light rounded-3 border">
+                        <div class="small text-muted fw-semibold">Candidate Name</div>
+                        <div class="fw-bold text-dark fs-6" id="confirmCandidateNameDisplay">Candidate</div>
+                        <hr class="my-2">
+                        <div class="row g-2 small">
+                            <div class="col-sm-5">
+                                <span class="text-muted d-block">Subject</span>
+                                <span class="fw-semibold text-dark" id="confirmSubjectDisplay">Use of English</span>
+                            </div>
+                            <div class="col-sm-7">
+                                <span class="text-muted d-block">Selected Section</span>
+                                <span class="fw-semibold text-dark" id="confirmTopicDisplay">Topic (a)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light rounded-bottom-4">
+                    <button type="button" class="btn btn-secondary px-4 fw-semibold" data-bs-dismiss="modal">Return to Quiz</button>
+                    <button type="button" id="confirmFinalSubmitBtn" class="btn btn-danger px-4 fw-bold">Yes, Submit &amp; View Result</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROGRESS HISTORY MODAL -->
+    <div class="modal fade" id="progressHistoryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold">
+                        <i class="bi bi-trophy-fill text-warning me-2"></i>Saved Quiz Attempts &amp; Topic Mastery
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="topicMasterySummary" class="mb-4"></div>
+                    <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Recent Attempt Log (Stored on This Device)</h6>
+                    <div id="attemptHistoryList"></div>
+                </div>
+                <div class="modal-footer bg-light rounded-bottom-4 d-flex justify-content-between">
+                    <button type="button" id="clearHistoryBtn" class="btn btn-outline-danger btn-sm fw-semibold">
+                        <i class="bi bi-trash3 me-1"></i>Clear Saved History
+                    </button>
+                    <button type="button" class="btn btn-secondary px-4 fw-semibold" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const QUIZ_CONFIG = {
+            appId: "science_square_use_of_english_secB_q106_210_v1",
+            institutionName: "THE SCIENCE SQUARE TUTORIALS",
+            contactPhone: "08137450840",
+            subjectTitle: "USE OF ENGLISH — SECTION B: LEXIS & STRUCTURE",
+            subjectShort: "Use of English (Sec B)",
+            sectionSelectorHeading: "Section B: Lexis & Structure — Batch 2A (105 Questions)",
+            defaultRandomCount: 20,
+            shuffleOptionsInRandomMode: true,
+            jambTotalQuestions: 180,
+            jambTotalMinutes: 120
+        };
+
+        const subjectTopics = [
+            {
+                id: "topicAInterpretation",
+                shortTitle: "Topic (a): Sentence Interpretation (Q106–Q140)",
+                title: "Topic (a): Sentence Interpretation (Q106 – Q140)",
+                subtitle: "Select the option that best explains the idiomatic, figurative, or structural meaning conveyed in each sentence.",
+                badgeClass: "bg-primary",
+                icon: "bi-chat-quote-fill",
+                notes: [
+                    {
+                        title: "Decoding Idioms & Fixed Expressions",
+                        icon: "bi-lightbulb-fill",
+                        colorClass: "bg-primary-subtle text-primary",
+                        points: [
+                            "<strong>Never choose the literal meaning:</strong> Idioms such as <em>caught red-handed</em>, <em>let the cat out of the bag</em>, <em>bury the hatchet</em>, and <em>bite off more than one can chew</em> always carry figurative meanings.",
+                            "<strong>Check sentence context:</strong> Surrounding clues (e.g., <em>unannounced auditor</em>, <em>heavy downpour</em>, <em>extravagant lifestyle</em>) point directly to the intended interpretation."
+                        ]
+                    },
+                    {
+                        title: "Inverted Conditional & Time Structures",
+                        icon: "bi-diagram-3-fill",
+                        colorClass: "bg-warning-subtle text-warning-emphasis",
+                        points: [
+                            "<strong>Unfulfilled Past Condition:</strong> <em>“Had I known..., I would have...”</em> always implies the speaker <strong>did not know</strong> and therefore took the opposite action.",
+                            "<strong>Immediate Succession:</strong> <em>“Scarcely had... when...”</em> and <em>“No sooner had... than...”</em> mean the second event happened <strong>almost immediately after</strong> the first."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "106. When the auditor arrived unannounced, the cashier was <u>caught red-handed</u>. This means the cashier was:", options: ["injured while counting money", "discovered in the very act of committing fraud", "wearing red gloves", "wrongly accused of theft"], answer: 1, explanation: "'Caught red-handed' means apprehended in the exact act of committing a crime or wrongdoing." },
+                    { q: "107. Despite the heavy downpour, the players decided to <u>stick to their guns</u>. This means they:", options: ["carried weapons onto the pitch", "refused to change their decision", "cancelled the match immediately", "argued with the referee"], answer: 1, explanation: "'Stick to one's guns' means to remain firm and refuse to abandon a decision or stance despite opposition or difficulty." },
+                    { q: "108. <u>Had I known</u> the road was flooded, I would have taken the bypass. This implies that I:", options: ["knew about the flood and used the bypass", "did not know about the flood and used the flooded road", "avoided the flood completely", "never intended to travel"], answer: 1, explanation: "This third-conditional structure expresses regret about a past event: the speaker did not know and ended up using the flooded road." },
+                    { q: "109. Tunde's explanation of the missing funds simply <u>does not hold water</u>. This means his explanation is:", options: ["completely logical", "unsound and unconvincing", "written on wet paper", "accepted by everyone"], answer: 1, explanation: "An argument that 'does not hold water' is flawed, illogical, and fails to stand up to scrutiny." },
+                    { q: "110. The principal told the unruly prefect to <u>pull his socks up</u> or face demotion. This means the prefect must:", options: ["dress more neatly", "make a greater effort to improve his conduct", "resign immediately", "punish the junior students"], answer: 1, explanation: "'Pull one's socks up' means to work harder and improve one's performance or behaviour." },
+                    { q: "111. By publishing the confidential memo, the secretary <u>let the cat out of the bag</u>. This means she:", options: ["released a stray animal", "accidentally revealed a secret", "destroyed important files", "resigned from her post"], answer: 1, explanation: "'Let the cat out of the bag' means to disclose a secret, often carelessly or prematurely." },
+                    { q: "112. The new manager's promises turned out to be <u>a flash in the pan</u>. This means the promises:", options: ["brought permanent prosperity", "succeeded briefly and then failed", "caused a kitchen fire", "were fulfilled ahead of schedule"], answer: 1, explanation: "'A flash in the pan' describes something that shows brief promise or success but quickly fizzles out." },
+                    { q: "113. Emeka was <u>left holding the baby</u> when his business partners fled the country. This means Emeka was:", options: ["asked to babysit their children", "left alone to deal with a difficult responsibility", "rewarded with all the company profits", "cleared of all debts"], answer: 1, explanation: "'Left holding the baby' means abandoned to shoulder an unwanted or burdensome responsibility alone." },
+                    { q: "114. The witness gave a <u>cock-and-bull story</u> that amused the entire courtroom. This means the witness told a story that was:", options: ["completely true and verified", "absurd and unbelievable", "about farm animals", "very brief"], answer: 1, explanation: "A 'cock-and-bull story' is an implausible, far-fetched, and fabricated tale." },
+                    { q: "115. Ngozi passed her qualifying examinations <u>with flying colours</u>. This means she:", options: ["barely scraped through", "succeeded brilliantly", "cheated during the test", "wore bright clothes to the hall"], answer: 1, explanation: "To pass 'with flying colours' means to achieve outstanding or distinguished success." },
+                    { q: "116. The two warring communities finally agreed to <u>bury the hatchet</u>. This means they decided to:", options: ["hide their weapons for future war", "make peace and end their quarrel", "dig a trench around the village", "punish the village chief"], answer: 1, explanation: "'Bury the hatchet' means to settle a dispute, forgive past grievances, and restore peace." },
+                    { q: "117. Buying a luxury sports car on a clerk's salary is simply <u>biting off more than one can chew</u>. This means:", options: ["eating too quickly", "taking on a commitment beyond one's capacity", "saving money wisely", "earning a quick promotion"], answer: 1, explanation: "'Bite off more than one can chew' means attempting a task or obligation larger than one can manage." },
+                    { q: "118. The politician's speech was <u>full of sound and fury, signifying nothing</u>. This means his speech was:", options: ["loud and passionate but lacked substance", "quiet and deeply inspiring", "short and factual", "well-received by critics"], answer: 0, explanation: "This Shakespearean idiom describes noisy, dramatic talk that carries no real meaning or practical value." },
+                    { q: "119. After losing his job, Musa had to <u>tighten his belt</u>. This means Musa had to:", options: ["buy smaller clothes", "reduce his spending and live more frugally", "work out at the gym", "borrow money recklessly"], answer: 1, explanation: "'Tighten one's belt' means to economize and cut down expenses during financial hardship." },
+                    { q: "120. The chairman's remarks <u>added fuel to the fire</u> during the heated debate. This means his remarks:", options: ["calmed everyone down", "worsened an already tense situation", "ended the meeting early", "solved the disagreement"], answer: 1, explanation: "'Add fuel to the fire' means to say or do something that intensifies anger or conflict." },
+                    { q: "121. Bola is <u>too clever by half</u>; she will soon outsmart herself. This means Bola is:", options: ["moderately intelligent", "irritatingly overconfident in her cleverness", "slow to understand", "genuinely wise"], answer: 1, explanation: "'Too clever by half' describes someone who is annoyingly smug or overconfident in showing off their intelligence." },
+                    { q: "122. The suspect was released because the evidence against him was <u>circumstantial</u>. This means the evidence:", options: ["proved his guilt directly", "suggested guilt indirectly without conclusive proof", "was forged by the police", "came from an eyewitness"], answer: 1, explanation: "'Circumstantial' evidence points indirectly to a conclusion rather than proving it directly." },
+                    { q: "123. You <u>cannot have your cake and eat it too</u>. This means you:", options: ["must share your food with others", "cannot enjoy two incompatible advantages at the same time", "should save dessert for later", "are not allowed to bake"], answer: 1, explanation: "The proverb means one cannot simultaneously retain a benefit and consume or give it up." },
+                    { q: "124. The new policy is <u>a double-edged sword</u> for small businesses. This means the policy:", options: ["has both beneficial and harmful effects", "is completely useless", "guarantees instant profit", "applies only to large corporations"], answer: 0, explanation: "A 'double-edged sword' brings both advantages and disadvantages." },
+                    { q: "125. <u>Scarcely had the plane landed when</u> the storm broke out. This means:", options: ["the storm began long before the plane landed", "the storm started almost immediately after the plane landed", "the plane could not land due to the storm", "there was no storm at all"], answer: 1, explanation: "'Scarcely had... when...' indicates that the second event occurred almost instantly after the first." },
+                    { q: "126. Kemi's sudden resignation came <u>like a bolt from the blue</u>. This means her resignation was:", options: ["expected for months", "a complete and sudden surprise", "caused by bad weather", "forced by the board"], answer: 1, explanation: "'A bolt from the blue' refers to an unexpected, shocking event." },
+                    { q: "127. The old professor is <u>a mine of information</u> on West African history. This means he:", options: ["works in a coal mine", "possesses vast knowledge on the subject", "refuses to share his books", "writes fictional novels"], answer: 1, explanation: "'A mine of information' is a metaphor for someone with abundant knowledge." },
+                    { q: "128. If you <u>sit on the fence</u> during this crisis, neither side will trust you. This means if you:", options: ["climb the compound wall", "refuse to take sides or make a decision", "support both parties openly", "leave the country"], answer: 1, explanation: "'Sit on the fence' means remaining neutral and avoiding taking a stance in a dispute." },
+                    { q: "129. The contractor <u>cut corners</u> to finish the bridge ahead of schedule. This means he:", options: ["built a curved bridge", "did the job cheaply and poorly by skipping vital steps", "worked overtime every night", "saved the government money honestly"], answer: 1, explanation: "'Cut corners' means doing something hastily or carelessly to save time or money, sacrificing quality." },
+                    { q: "130. <u>No sooner had the teacher stepped out than</u> the class erupted into noise. This means:", options: ["the class remained quiet until the teacher returned", "the students started making noise the exact moment the teacher left", "the teacher left because of the noise", "only one student spoke"], answer: 1, explanation: "'No sooner had... than...' means the second action followed immediately upon completion of the first." },
+                    { q: "131. His apology was merely <u>lip service</u>; he continued his bad behaviour the next day. This means his apology was:", options: ["heartfelt and sincere", "insincere and not backed by action", "written in a formal letter", "accepted permanently"], answer: 1, explanation: "'Lip service' refers to verbal agreement or apology without genuine commitment or action." },
+                    { q: "132. The detective <u>left no stone unturned</u> in his search for the missing heirloom. This means he:", options: ["searched every possible place thoroughly", "demolished the entire house", "gave up after two days", "suspected only the gardener"], answer: 0, explanation: "'Leave no stone unturned' means making every possible effort and investigating thoroughly." },
+                    { q: "133. Amina was <u>on cloud nine</u> after receiving her scholarship letter. This means Amina was:", options: ["travelling by air", "extremely happy and elated", "confused about the terms", "disappointed with the amount"], answer: 1, explanation: "'On cloud nine' means in a state of extreme joy and euphoria." },
+                    { q: "134. The new law has become <u>a dead letter</u> since nobody enforces it. This means the law is:", options: ["written in an ancient language", "no longer effective or observed", "strictly applied nationwide", "awaiting presidential assent"], answer: 1, explanation: "A 'dead letter' is a law or rule that remains on the books but is no longer enforced or valid in practice." },
+                    { q: "135. Chidi's extravagant lifestyle soon landed him <u>in Queer Street</u>. This means Chidi found himself in:", options: ["a wealthy neighbourhood", "serious financial difficulty and debt", "a foreign country", "a legal profession"], answer: 1, explanation: "'In Queer Street' is an idiom meaning deep in debt or financial trouble." },
+                    { q: "136. To <u>keep the wolf from the door</u>, the retired teacher took up part-time tutoring. This means he tutored in order to:", options: ["protect his house from wild animals", "earn enough money to avoid hunger and poverty", "pass his leisure time", "train future teachers"], answer: 1, explanation: "'Keep the wolf from the door' means earning just enough to stave off starvation and extreme poverty." },
+                    { q: "137. The committee <u>threw cold water on</u> the treasurer's ambitious proposal. This means the committee:", options: ["praised the proposal enthusiastically", "discouraged and rejected the proposal", "postponed the vote", "approved extra funding"], answer: 1, explanation: "'Throw cold water on' an idea means to dampen enthusiasm for it or dismiss/discourage it." },
+                    { q: "138. <u>It goes without saying</u> that hard work is essential for academic excellence. This means:", options: ["nobody talks about hard work", "it is obvious and needs no emphasis", "hard work is optional", "students dislike studying"], answer: 1, explanation: "'It goes without saying' means something is so obvious that it does not need to be stated." },
+                    { q: "139. The accused was given <u>the benefit of the doubt</u>. This means he was:", options: ["convicted without evidence", "acquitted because guilt was not conclusively proven", "sentenced to a fine", "retried by another judge"], answer: 1, explanation: "'Giving someone the benefit of the doubt' means presuming them innocent or truthful in the absence of conclusive proof." },
+                    { q: "140. Sola <u>wears her heart on her sleeve</u> whenever she is upset. This means Sola:", options: ["hides her feelings effortlessly", "openly displays her emotions for everyone to see", "wears embroidered blouses", "suffers from heart disease"], answer: 1, explanation: "'Wear one's heart on one's sleeve' means expressing one's emotions openly rather than concealing them." }
+                ]
+            },
+            {
+                id: "topicBAntonyms",
+                shortTitle: "Topic (b): Antonyms (Q141–Q175)",
+                title: "Topic (b): Antonyms — Opposite in Meaning (Q141 – Q175)",
+                subtitle: "Choose the word that is most nearly opposite in meaning to the underlined word and correctly fills the gap.",
+                badgeClass: "bg-success",
+                icon: "bi-arrow-left-right",
+                notes: [
+                    {
+                        title: "Antonym Strategy (Contrast Markers)",
+                        icon: "bi-signpost-split-fill",
+                        colorClass: "bg-success-subtle text-success",
+                        points: [
+                            "<strong>Spot Contrast Signals:</strong> Words like <em>while</em>, <em>whereas</em>, <em>although</em>, <em>unlike</em>, <em>in contrast to</em>, and <em>rather than</em> signal that the blank needs the direct opposite of the underlined word.",
+                            "<strong>Match Word Class:</strong> Ensure your chosen opposite matches the part of speech (adjective &harr; adjective, verb &harr; verb, noun &harr; noun)."
+                        ]
+                    },
+                    {
+                        title: "High-Frequency UTME Opposite Pairs",
+                        icon: "bi-bookmarks-fill",
+                        colorClass: "bg-danger-subtle text-danger",
+                        points: [
+                            "<strong>Character &amp; Speech:</strong> <em>frugal</em> &harr; <strong>extravagant</strong>; <em>candid</em> &harr; <strong>evasive</strong>; <em>gregarious</em> &harr; <strong>reclusive</strong>; <em>loquacious</em> &harr; <strong>taciturn</strong>; <em>concise</em> &harr; <strong>verbose</strong>.",
+                            "<strong>States &amp; Outcomes:</strong> <em>mitigate</em> &harr; <strong>aggravate</strong>; <em>perennial</em> &harr; <strong>ephemeral</strong>; <em>authentic</em> &harr; <strong>spurious</strong>; <em>zenith</em> &harr; <strong>nadir</strong>."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "141. While the managing director is known for his <u>frugal</u> lifestyle, his deputy is notoriously ________.", options: ["thrifty", "extravagant", "prudent", "modest"], answer: 1, explanation: "'Frugal' means sparing and economical; its direct opposite is 'extravagant' (wastefully lavish)." },
+                    { q: "142. The witness gave a <u>candid</u> account of the incident, whereas the suspect offered a ________ version.", options: ["frank", "evasive", "sincere", "blunt"], answer: 1, explanation: "'Candid' means open and truthful; its opposite is 'evasive' (avoiding giving a direct answer)." },
+                    { q: "143. Although the soil in the valley is <u>fertile</u>, the rocky plateau above is completely ________.", options: ["arable", "barren", "lush", "productive"], answer: 1, explanation: "'Fertile' means capable of producing abundant crops; its opposite is 'barren' (infertile)." },
+                    { q: "144. The speaker's arguments were <u>cogent</u>, unlike his opponent's remarks which were largely ________.", options: ["persuasive", "feeble", "logical", "compelling"], answer: 1, explanation: "'Cogent' means clear, logical, and convincing; its opposite is 'feeble' (weak and unconvincing)." },
+                    { q: "145. Rather than <u>mitigate</u> the workers' grievances, the circular served only to ________ them.", options: ["alleviate", "aggravate", "soothe", "pacify"], answer: 1, explanation: "To 'mitigate' is to make less severe; its opposite is 'aggravate' (make worse)." },
+                    { q: "146. The judge <u>exonerated</u> the first accused from all charges but ________ the second accused.", options: ["acquitted", "convicted", "pardoned", "discharged"], answer: 1, explanation: "To 'exonerate' is to absolve from blame; its opposite in court is 'convicted' (declared guilty)." },
+                    { q: "147. In contrast to his <u>gregarious</u> twin brother, Olu is remarkably ________.", options: ["sociable", "reclusive", "outgoing", "friendly"], answer: 1, explanation: "'Gregarious' means fond of company and sociable; its opposite is 'reclusive' (withdrawn from society)." },
+                    { q: "148. The coastal town enjoys a <u>benign</u> climate, while the interior desert suffers from a ________ environment.", options: ["mild", "harsh", "gentle", "favourable"], answer: 1, explanation: "'Benign' means gentle and favourable; its opposite is 'harsh' (severe and hostile)." },
+                    { q: "149. While the senior prefect is <u>diligent</u> in his duties, his assistant is rather ________.", options: ["industrious", "indolent", "conscientious", "zealous"], answer: 1, explanation: "'Diligent' means hardworking and careful; its opposite is 'indolent' (lazy)." },
+                    { q: "150. The king's <u>benevolent</u> rule endeared him to his subjects, unlike his predecessor's ________ reign.", options: ["charitable", "malevolent", "generous", "compassionate"], answer: 1, explanation: "'Benevolent' means kind and well-meaning; its opposite is 'malevolent' (wishing evil/harm)." },
+                    { q: "151. Some plants are <u>indigenous</u> to West Africa, whereas others are ________ species introduced by traders.", options: ["native", "exotic", "local", "endemic"], answer: 1, explanation: "'Indigenous' means native to a region; its opposite is 'exotic' (foreign/introduced)." },
+                    { q: "152. The initial <u>panic</u> soon subsided and gave way to ________ in the marketplace.", options: ["chaos", "tranquillity", "commotion", "hysteria"], answer: 1, explanation: "'Panic' is sudden fear and turmoil; its opposite is 'tranquillity' (calmness and peace)." },
+                    { q: "153. Though the medicine tasted <u>palatable</u> at first, it left a ________ aftertaste.", options: ["pleasant", "nauseating", "delicious", "sweet"], answer: 1, explanation: "'Palatable' means pleasant to taste; its opposite is 'nauseating' (disgusting/sickening)." },
+                    { q: "154. The chairman's speech was <u>concise</u>, whereas the secretary's report was needlessly ________.", options: ["brief", "verbose", "succinct", "terse"], answer: 1, explanation: "'Concise' means brief and to the point; its opposite is 'verbose' (using far too many words)." },
+                    { q: "155. While the new drug <u>accelerates</u> wound healing, untreated infection ________ recovery.", options: ["hastens", "retards", "speeds", "promotes"], answer: 1, explanation: "To 'accelerate' is to speed up; its opposite is 'retards' (slows down or delays)." },
+                    { q: "156. The defendant's <u>arrogant</u> demeanour annoyed the jury, while the plaintiff's ________ attitude earned their sympathy.", options: ["haughty", "humble", "pompous", "insolent"], answer: 1, explanation: "'Arrogant' means prideful and haughty; its opposite is 'humble' (modest)." },
+                    { q: "157. Natural rubber is <u>flexible</u>, whereas cast iron is rigid and ________.", options: ["elastic", "brittle", "supple", "pliable"], answer: 1, explanation: "'Flexible' bends easily without breaking; its opposite here is 'brittle' (hard yet easily broken)." },
+                    { q: "158. The general ordered his troops to <u>advance</u> at dawn, not to ________.", options: ["march", "retreat", "attack", "proceed"], answer: 1, explanation: "To 'advance' is to move forward; its opposite is 'retreat' (withdraw/move back)." },
+                    { q: "159. Her <u>optimistic</u> outlook kept the team motivated despite the ________ forecast from analysts.", options: ["hopeful", "pessimistic", "cheerful", "confident"], answer: 1, explanation: "'Optimistic' means expecting the best; its opposite is 'pessimistic' (expecting the worst)." },
+                    { q: "160. The river water is <u>turbid</u> during the rainy season, but becomes crystal ________ in the dry season.", options: ["muddy", "clear", "murky", "cloudy"], answer: 1, explanation: "'Turbid' means muddy or cloudy; its opposite is 'clear'." },
+                    { q: "161. While urban centres are <u>densely</u> populated, rural highlands remain ________ inhabited.", options: ["heavily", "sparsely", "thickly", "closely"], answer: 1, explanation: "'Densely' means crowded together; its opposite is 'sparsely' (thinly scattered)." },
+                    { q: "162. The teacher <u>commended</u> the punctual students and ________ the habitual latecomers.", options: ["praised", "reprimanded", "applauded", "rewarded"], answer: 1, explanation: "To 'commend' is to praise; its opposite is 'reprimanded' (formally rebuked or scolded)." },
+                    { q: "163. A <u>novice</u> in computer programming requires guidance from a ________ developer.", options: ["amateur", "veteran", "apprentice", "beginner"], answer: 1, explanation: "A 'novice' is a beginner; its opposite is 'veteran' (a highly experienced practitioner)." },
+                    { q: "164. The company recorded a <u>surplus</u> last fiscal year, in sharp contrast to this year's ________.", options: ["profit", "deficit", "excess", "dividend"], answer: 1, explanation: "A 'surplus' is an excess of revenue over expenditure; its opposite is 'deficit' (shortfall)." },
+                    { q: "165. His <u>clandestine</u> meetings with rivals were eventually exposed to ________ scrutiny.", options: ["secret", "public", "covert", "stealthy"], answer: 1, explanation: "'Clandestine' means secret and hidden; its opposite is 'public' (open to all)." },
+                    { q: "166. The lake is <u>perennial</u>, unlike the seasonal streams that are ________.", options: ["permanent", "ephemeral", "constant", "enduring"], answer: 1, explanation: "'Perennial' means lasting all year/permanently; its opposite is 'ephemeral' (short-lived)." },
+                    { q: "167. While the elder sister is <u>loquacious</u>, the younger one is naturally ________.", options: ["talkative", "taciturn", "garrulous", "chatty"], answer: 1, explanation: "'Loquacious' means very talkative; its opposite is 'taciturn' (reserved and saying little)." },
+                    { q: "168. The evidence presented was <u>authentic</u>, not ________ as the defence claimed.", options: ["genuine", "spurious", "valid", "reliable"], answer: 1, explanation: "'Authentic' means genuine; its opposite is 'spurious' (false or fake)." },
+                    { q: "169. Good governance fosters <u>harmony</u>, whereas corruption breeds social ________.", options: ["concord", "discord", "unity", "peace"], answer: 1, explanation: "'Harmony' means peaceful agreement; its opposite is 'discord' (disagreement/conflict)." },
+                    { q: "170. The soldier's <u>valour</u> on the battlefield contrasted sharply with the commander's ________.", options: ["bravery", "cowardice", "heroism", "courage"], answer: 1, explanation: "'Valour' means great courage; its opposite is 'cowardice' (lack of courage)." },
+                    { q: "171. Water is <u>abundant</u> in the delta region, but ________ in the arid north.", options: ["plentiful", "scarce", "ample", "copious"], answer: 1, explanation: "'Abundant' means plentiful; its opposite is 'scarce' (in short supply)." },
+                    { q: "172. The patient's condition is <u>stable</u>, no longer ________ as it was last night.", options: ["steady", "critical", "secure", "balanced"], answer: 1, explanation: "'Stable' means steady and out of danger; its opposite in medicine is 'critical' (dangerously unstable)." },
+                    { q: "173. He <u>reluctantly</u> signed the agreement after his lawyer ________ advised him to do so.", options: ["unwillingly", "enthusiastically", "hesitantly", "grudgingly"], answer: 1, explanation: "'Reluctantly' means unwillingly; its opposite is 'enthusiastically' (eagerly)." },
+                    { q: "174. The <u>zenith</u> of his political career was followed swiftly by its ________.", options: ["peak", "nadir", "summit", "pinnacle"], answer: 1, explanation: "'Zenith' means the highest peak; its opposite is 'nadir' (the lowest point)." },
+                    { q: "175. Modern smartphones have made landline telephones largely <u>obsolete</u>, though wireless networks remain ________.", options: ["outdated", "indispensable", "archaic", "redundant"], answer: 1, explanation: "'Obsolete' means no longer used or needed; its opposite is 'indispensable' (absolutely essential)." }
+                ]
+            },
+            {
+                id: "topicCSynonyms",
+                shortTitle: "Topic (c): Synonyms (Q176–Q210)",
+                title: "Topic (c): Synonyms — Nearest in Meaning (Q176 – Q210)",
+                subtitle: "Choose the word or group of words that is nearest in meaning to the underlined word as used in the sentence.",
+                badgeClass: "bg-warning text-dark",
+                icon: "bi-equal-circle-fill",
+                notes: [
+                    {
+                        title: "Synonym Substitution Technique",
+                        icon: "bi-check2-all",
+                        colorClass: "bg-warning-subtle text-warning-emphasis",
+                        points: [
+                            "<strong>Replace directly inside the sentence:</strong> Read the sentence aloud with your chosen option to verify that both tone and exact meaning remain intact.",
+                            "<strong>Avoid false friends:</strong> Words like <em>acute</em> (severe), <em>incisive</em> (penetrating), and <em>ostentatious</em> (showy) test precise contextual usage."
+                        ]
+                    },
+                    {
+                        title: "Key Academic & Exam Vocabulary",
+                        icon: "bi-journal-text",
+                        colorClass: "bg-info-subtle text-info-emphasis",
+                        points: [
+                            "<strong>Verbs:</strong> <em>ratify</em> = approve; <em>corroborate</em> = confirm; <em>pacify</em> = appease; <em>curtail</em> = reduce; <em>avert</em> = prevent; <em>divulge</em> = reveal; <em>deplete</em> = exhaust.",
+                            "<strong>Adjectives:</strong> <em>ubiquitous</em> = omnipresent; <em>meticulous</em> = painstaking; <em>pragmatic</em> = practical; <em>ambiguous</em> = equivocal; <em>rudimentary</em> = basic; <em>candid</em> = forthright."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "176. The committee decided to <u>ratify</u> the treaty without further delay.", options: ["reject", "approve", "postpone", "amend"], answer: 1, explanation: "To 'ratify' means to formally approve or confirm an agreement or treaty." },
+                    { q: "177. The principal warned the students against <u>culpable</u> negligence during laboratory practicals.", options: ["innocent", "blameworthy", "accidental", "minor"], answer: 1, explanation: "'Culpable' means deserving blame or guilty of negligence ('blameworthy')." },
+                    { q: "178. A <u>ubiquitous</u> mobile network has transformed rural banking across Nigeria.", options: ["rare", "omnipresent", "unreliable", "expensive"], answer: 1, explanation: "'Ubiquitous' means present, appearing, or found everywhere ('omnipresent')." },
+                    { q: "179. The governor's <u>magnanimous</u> gesture toward the flood victims won widespread praise.", options: ["selfish", "generous", "harsh", "hasty"], answer: 1, explanation: "'Magnanimous' means noble, forgiving, and 'generous'." },
+                    { q: "180. The scientist's hypothesis was <u>corroborated</u> by independent laboratory experiments.", options: ["contradicted", "confirmed", "ignored", "simplified"], answer: 1, explanation: "To 'corroborate' means to support or verify with additional evidence ('confirmed')." },
+                    { q: "181. The manager had to <u>pacify</u> the angry customers after the system crashed.", options: ["provoke", "appease", "dismiss", "ignore"], answer: 1, explanation: "To 'pacify' means to calm anger or agitation ('appease')." },
+                    { q: "182. His <u>meticulous</u> attention to detail ensured zero errors in the financial audit.", options: ["careless", "painstaking", "rapid", "casual"], answer: 1, explanation: "'Meticulous' means showing extreme care about details ('painstaking')." },
+                    { q: "183. The outbreak of cholera was traced to <u>contaminated</u> well water.", options: ["purified", "polluted", "stagnant", "underground"], answer: 1, explanation: "'Contaminated' means made impure by exposure to pollutants or pathogens ('polluted')." },
+                    { q: "184. The veteran journalist was known for his <u>incisive</u> analysis of economic policies.", options: ["superficial", "penetrating", "biased", "lengthy"], answer: 1, explanation: "'Incisive' means intelligently analytical, sharp, and penetrating." },
+                    { q: "185. The court declared the forged contract <u>null and void</u>.", options: ["binding", "invalid", "permanent", "authentic"], answer: 1, explanation: "'Null and void' means having no legal force or effect ('invalid')." },
+                    { q: "186. Prolonged drought can <u>decimate</u> livestock populations in pastoral communities.", options: ["multiply", "destroy", "relocate", "vaccinate"], answer: 1, explanation: "To 'decimate' means to kill, destroy, or drastically reduce a large proportion." },
+                    { q: "187. The speaker's <u>eloquent</u> address moved the audience to a standing ovation.", options: ["clumsy", "articulate", "brief", "monotonous"], answer: 1, explanation: "'Eloquent' means fluent, persuasive, and articulate in speech." },
+                    { q: "188. The police launched a <u>rigorous</u> investigation into the bank robbery.", options: ["lax", "thorough", "brief", "secret"], answer: 1, explanation: "'Rigorous' means extremely thorough, strict, and exhaustive." },
+                    { q: "189. Many traditional artisans are <u>adept</u> at weaving intricate ceremonial fabrics.", options: ["clumsy", "skilled", "reluctant", "slow"], answer: 1, explanation: "'Adept' means highly skilled or proficient at an activity." },
+                    { q: "190. The board resolved to <u>curtail</u> unnecessary administrative expenditure.", options: ["expand", "reduce", "audit", "double"], answer: 1, explanation: "To 'curtail' means to reduce in extent, quantity, or cost." },
+                    { q: "191. The new vaccine proved <u>efficacious</u> against the mutated virus strain.", options: ["ineffective", "effective", "toxic", "expensive"], answer: 1, explanation: "'Efficacious' means successful in producing a desired or intended result ('effective')." },
+                    { q: "192. His <u>ostentatious</u> display of wealth drew criticism from community elders.", options: ["modest", "showy", "charitable", "secret"], answer: 1, explanation: "'Ostentatious' means characterized by vulgar or pretentious display ('showy')." },
+                    { q: "193. The diplomat tried to <u>avert</u> an all-out trade war between the two nations.", options: ["provoke", "prevent", "prolong", "finance"], answer: 1, explanation: "To 'avert' means to turn away or prevent something undesirable from happening." },
+                    { q: "194. The witness's testimony was <u>pertinent</u> to the central issue before the tribunal.", options: ["irrelevant", "relevant", "false", "confusing"], answer: 1, explanation: "'Pertinent' means relevant or directly applicable to the matter at hand." },
+                    { q: "195. After hours of questioning, the suspect finally <u>divulged</u> the location of the stolen goods.", options: ["concealed", "revealed", "forgot", "altered"], answer: 1, explanation: "To 'divulge' means to make known private or sensitive information ('reveal')." },
+                    { q: "196. The country faces an <u>acute</u> shortage of qualified science teachers.", options: ["mild", "severe", "temporary", "artificial"], answer: 1, explanation: "'Acute' in this context means extremely serious or 'severe'." },
+                    { q: "197. The judge warned the lawyer against making <u>derogatory</u> remarks about the witness.", options: ["complimentary", "disparaging", "humorous", "accurate"], answer: 1, explanation: "'Derogatory' means showing a critical or disrespectful attitude ('disparaging')." },
+                    { q: "198. A <u>pragmatic</u> leader focuses on workable solutions rather than abstract theories.", options: ["idealistic", "practical", "stubborn", "reckless"], answer: 1, explanation: "'Pragmatic' means dealing with things sensibly and realistically ('practical')." },
+                    { q: "199. The ancient manuscript was <u>legible</u> despite its faded ink.", options: ["unreadable", "readable", "torn", "priceless"], answer: 1, explanation: "'Legible' means clear enough to be read ('readable')." },
+                    { q: "200. The rebels agreed to a <u>temporary</u> ceasefire during the peace talks.", options: ["permanent", "provisional", "unilateral", "violent"], answer: 1, explanation: "'Temporary' means lasting for a limited time ('provisional')." },
+                    { q: "201. The auditor detected a glaring <u>discrepancy</u> between the cashbook and the bank statement.", options: ["agreement", "inconsistency", "balance", "surplus"], answer: 1, explanation: "A 'discrepancy' is a lack of compatibility or similarity between two facts ('inconsistency')." },
+                    { q: "202. The students listened with <u>rapt</u> attention as the Nobel laureate spoke.", options: ["divided", "engrossed", "bored", "noisy"], answer: 1, explanation: "'Rapt' means completely fascinated or absorbed ('engrossed')." },
+                    { q: "203. Continuous soil erosion will <u>deplete</u> topsoil nutrients over time.", options: ["enrich", "exhaust", "preserve", "double"], answer: 1, explanation: "To 'deplete' means to use up or diminish the supply of a resource ('exhaust')." },
+                    { q: "204. The minister's <u>ambiguous</u> statement left reporters confused about the government's position.", options: ["clear", "equivocal", "brief", "forceful"], answer: 1, explanation: "'Ambiguous' means open to more than one interpretation ('equivocal')." },
+                    { q: "205. The athlete showed remarkable <u>resilience</u> by recovering from injury to win gold.", options: ["fragility", "toughness", "arrogance", "hesitation"], answer: 1, explanation: "'Resilience' is the capacity to recover quickly from difficulties ('toughness')." },
+                    { q: "206. The company's <u>lucrative</u> contract attracted several rival bidders.", options: ["unprofitable", "profitable", "risky", "illegal"], answer: 1, explanation: "'Lucrative' means producing a great deal of profit ('profitable')." },
+                    { q: "207. He was <u>ostracized</u> by his peers for betraying the team's trust.", options: ["welcomed", "excluded", "promoted", "forgiven"], answer: 1, explanation: "To 'ostracize' someone is to exclude them from a society or group." },
+                    { q: "208. The doctor prescribed an <u>analgesic</u> to relieve the patient's severe headache.", options: ["stimulant", "painkiller", "antibiotic", "sedative"], answer: 1, explanation: "An 'analgesic' is a medication designed to relieve pain ('painkiller')." },
+                    { q: "209. The <u>rudimentary</u> tools used by early farmers have been replaced by modern machinery.", options: ["sophisticated", "basic", "imported", "motorized"], answer: 1, explanation: "'Rudimentary' means limited to basic principles or early development ('basic')." },
+                    { q: "210. Her <u>candid</u> refusal surprised everyone who expected polite agreement.", options: ["dishonest", "forthright", "timid", "delayed"], answer: 1, explanation: "'Candid' means truthful and straightforward ('forthright')." }
+                ]
+            }
+        ];
+
+        // Application State
+        let currentTopicIndex = 0;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let isReviewMode = false;
+        let isRandomExamMode = false;
+        let randomExamQuestions = [];
+        let examTimerInterval = null;
+        let examSecondsRemaining = 0;
+        let timingMode = "standard";
+        let customSecondsPerQuestion = 60;
+
+        // DOM Elements
+        const studyNotesSection = document.getElementById("studyNotesSection");
+        const quizMainSection = document.getElementById("quizMainSection");
+        const modeBadge = document.getElementById("modeBadge");
+        const viewNotesBtn = document.getElementById("viewNotesBtn");
+        const switchTopicBtn = document.getElementById("switchTopicBtn");
+        const openHistoryBtn = document.getElementById("openHistoryBtn");
+        const savedAttemptsBadge = document.getElementById("savedAttemptsBadge");
+        const startQuizTopBtn = document.getElementById("startQuizTopBtn");
+        const startQuizBottomBtn = document.getElementById("startQuizBottomBtn");
+        const startRandomQuizBtn = document.getElementById("startRandomQuizBtn");
+        const randomCountSelect = document.getElementById("randomCountSelect");
+        const timingModeSelect = document.getElementById("timingModeSelect");
+        const customSecondsWrapper = document.getElementById("customSecondsWrapper");
+        const customSecondsInput = document.getElementById("customSecondsInput");
+        const timingPreviewLabel = document.getElementById("timingPreviewLabel");
+        const topicSelectorGrid = document.getElementById("topicSelectorGrid");
+        const topicNotesContainer = document.getElementById("topicNotesContainer");
+        const noteTopicTitle = document.getElementById("noteTopicTitle");
+        const noteTopicSubtitle = document.getElementById("noteTopicSubtitle");
+        const topicHeading = document.getElementById("topicHeading");
+        const bottomCtaTitle = document.getElementById("bottomCtaTitle");
+
+        const jambCandidateLabel = document.getElementById("jambCandidateLabel");
+        const jambTimerDisplay = document.getElementById("jambTimerDisplay");
+        const jambSubjectTab = document.getElementById("jambSubjectTab");
+        const openCalcBtn = document.getElementById("openCalcBtn");
+        const clearChoiceBtn = document.getElementById("clearChoiceBtn");
+
+        const questionNumberBadge = document.getElementById("questionNumberBadge");
+        const questionSourceTopicBadge = document.getElementById("questionSourceTopicBadge");
+        const reviewStatusBadge = document.getElementById("reviewStatusBadge");
+        const questionText = document.getElementById("questionText");
+        const optionsContainer = document.getElementById("optionsContainer");
+        const explanationBox = document.getElementById("explanationBox");
+        const explanationText = document.getElementById("explanationText");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const navigatorGrid = document.getElementById("navigatorGrid");
+        const answeredCounter = document.getElementById("answeredCounter");
+        const totalQuestionsBadge = document.getElementById("totalQuestionsBadge");
+        const submitQuizBtn = document.getElementById("submitQuizBtn");
+        const retakeQuizBtn = document.getElementById("retakeQuizBtn");
+        const scoreCard = document.getElementById("scoreCard");
+        const quizLegend = document.getElementById("quizLegend");
+        const reviewLegend = document.getElementById("reviewLegend");
+
+        const confirmModal = new bootstrap.Modal(document.getElementById("submitConfirmModal"));
+        const historyModal = new bootstrap.Modal(document.getElementById("progressHistoryModal"));
+        const calcModal = new bootstrap.Modal(document.getElementById("jambCalcModal"));
+        const confirmProgressMessage = document.getElementById("confirmProgressMessage");
+        const candidateNameInput = document.getElementById("candidateNameInput");
+        const saveCandidateNameBtn = document.getElementById("saveCandidateNameBtn");
+        const candidateNameError = document.getElementById("candidateNameError");
+        const confirmCandidateNameDisplay = document.getElementById("confirmCandidateNameDisplay");
+        const confirmSubjectDisplay = document.getElementById("confirmSubjectDisplay");
+        const confirmTopicDisplay = document.getElementById("confirmTopicDisplay");
+        const confirmFinalSubmitBtn = document.getElementById("confirmFinalSubmitBtn");
+
+        const optionLetters = ["A", "B", "C", "D"];
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+            }[s]));
+        }
+
+        function getSavedProgress() {
+            try {
+                const raw = localStorage.getItem(QUIZ_CONFIG.appId);
+                if (!raw) return { studentName: "", attempts: [] };
+                const parsed = JSON.parse(raw);
+                return {
+                    studentName: parsed.studentName || "",
+                    attempts: Array.isArray(parsed.attempts) ? parsed.attempts : []
+                };
+            } catch (e) {
+                return { studentName: "", attempts: [] };
+            }
+        }
+
+        function getActiveCandidateName() {
+            const typed = candidateNameInput.value.trim();
+            if (typed) return typed;
+            return (getSavedProgress().studentName || "").trim();
+        }
+
+        function persistCandidateName(nameVal) {
+            const cleanName = nameVal.trim();
+            if (!cleanName) {
+                candidateNameInput.classList.add("is-invalid");
+                candidateNameError.classList.remove("d-none");
+                return false;
+            }
+            candidateNameInput.classList.remove("is-invalid");
+            candidateNameError.classList.add("d-none");
+            candidateNameInput.value = cleanName;
+            try {
+                const data = getSavedProgress();
+                data.studentName = cleanName;
+                localStorage.setItem(QUIZ_CONFIG.appId, JSON.stringify(data));
+            } catch (e) {}
+            updateCandidateBannerLabels();
+            return true;
+        }
+
+        function updateCandidateBannerLabels() {
+            const nameVal = getActiveCandidateName();
+            const sectionText = isRandomExamMode
+                ? `Randomized Exam (${randomExamQuestions.length} Qs)`
+                : subjectTopics[currentTopicIndex].shortTitle;
+            jambCandidateLabel.innerHTML = nameVal
+                ? `Candidate: <strong>${escapeHtml(nameVal)}</strong> &bull; <strong>${escapeHtml(sectionText)}</strong>`
+                : `Candidate: Practice Mode &bull; <strong>${escapeHtml(sectionText)}</strong>`;
+        }
+
+        function getProportionalSeconds(questionCount) {
+            if (timingMode === "untimed") return 0;
+            if (timingMode === "custom") {
+                const secs = parseInt(customSecondsPerQuestion, 10);
+                return questionCount * (Number.isFinite(secs) && secs >= 5 ? secs : 60);
+            }
+            return Math.round(questionCount * ((QUIZ_CONFIG.jambTotalMinutes * 60) / QUIZ_CONFIG.jambTotalQuestions));
+        }
+
+        function formatTime(totalSeconds) {
+            const hrs = Math.floor(totalSeconds / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+            return [hrs, mins, secs].map(v => String(v).padStart(2, "0")).join(":");
+        }
+
+        function getTimingLabel(questionCount) {
+            return timingMode === "untimed" ? "Untimed" : formatTime(getProportionalSeconds(questionCount));
+        }
+
+        function updateTimingPreviewLabel() {
+            if (timingMode === "untimed") {
+                timingPreviewLabel.textContent = "No Timer: Work freely without a countdown";
+            } else if (timingMode === "custom") {
+                timingPreviewLabel.textContent = `Custom Pace: ${customSecondsPerQuestion} secs per question`;
+            } else {
+                timingPreviewLabel.textContent = "JAMB Standard: 40 secs per question";
+            }
+        }
+
+        function saveAttemptToStorage(attemptRecord) {
+            try {
+                const data = getSavedProgress();
+                data.studentName = attemptRecord.studentName;
+                data.attempts.unshift(attemptRecord);
+                if (data.attempts.length > 100) data.attempts.pop();
+                localStorage.setItem(QUIZ_CONFIG.appId, JSON.stringify(data));
+                refreshProgressUI();
+            } catch (e) {}
+        }
+
+        function getBestTopicPercentage(topicId, attempts) {
+            const matching = attempts.filter(a => a.topicId === topicId);
+            return matching.length === 0 ? null : Math.max(...matching.map(a => a.percentage));
+        }
+
+        function refreshProgressUI() {
+            const data = getSavedProgress();
+            const attempts = data.attempts;
+            savedAttemptsBadge.textContent = attempts.length;
+            document.getElementById("statTotalAttempts").textContent = attempts.length;
+
+            if (data.studentName && !candidateNameInput.value) {
+                candidateNameInput.value = data.studentName;
+            }
+
+            if (attempts.length > 0) {
+                const avgPct = Math.round(attempts.reduce((acc, item) => acc + item.percentage, 0) / attempts.length);
+                const bestPct = Math.max(...attempts.map(item => item.percentage));
+                document.getElementById("statAvgScore").textContent = `${avgPct}%`;
+                document.getElementById("statBestScore").textContent = `${bestPct}%`;
+                document.getElementById("lastStudentGreeting").innerHTML =
+                    `Candidate: <strong>${escapeHtml(data.studentName || "Student")}</strong> &bull; Last score: <strong>${attempts[0].score}/${attempts[0].total} (${attempts[0].percentage}%)</strong>.`;
+            } else {
+                document.getElementById("statAvgScore").textContent = "0%";
+                document.getElementById("statBestScore").textContent = "0%";
+                document.getElementById("lastStudentGreeting").innerHTML = data.studentName
+                    ? `Candidate: <strong>${escapeHtml(data.studentName)}</strong> &bull; Ready to start your first quiz.`
+                    : "Enter your name once below to personalize your exam &amp; save progress.";
+            }
+            updateCandidateBannerLabels();
+        }
+
+        function renderHistoryModalContent() {
+            const data = getSavedProgress();
+            const attempts = data.attempts;
+            const masteryContainer = document.getElementById("topicMasterySummary");
+            const historyList = document.getElementById("attemptHistoryList");
+
+            let masteryHtml = `<h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Topic Mastery Overview</h6><div class="row g-2">`;
+            subjectTopics.forEach(t => {
+                const best = getBestTopicPercentage(t.id, attempts);
+                const badgeColor = best === null ? "bg-secondary-subtle text-secondary" : (best >= 70 ? "bg-success text-white" : (best >= 50 ? "bg-warning text-dark" : "bg-danger text-white"));
+                masteryHtml += `
+                    <div class="col-md-6">
+                        <div class="p-2 px-3 border rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-dark text-truncate me-2">${t.shortTitle}</span>
+                            <span class="badge ${badgeColor}">${best === null ? "Not Attempted" : "Best: " + best + "%"}</span>
+                        </div>
+                    </div>`;
+            });
+            masteryHtml += `</div>`;
+            masteryContainer.innerHTML = masteryHtml;
+
+            if (attempts.length === 0) {
+                historyList.innerHTML = `<div class="text-center text-muted py-4">No quiz attempts recorded on this device yet.</div>`;
+                return;
+            }
+
+            let tableHtml = `<div class="table-responsive"><table class="table table-hover align-middle small mb-0"><thead class="table-light"><tr><th>Date</th><th>Student</th><th>Topic</th><th class="text-center">Score</th><th class="text-end">Result</th></tr></thead><tbody>`;
+            attempts.forEach(item => {
+                const pillClass = item.percentage >= 70 ? "bg-success" : (item.percentage >= 50 ? "bg-warning text-dark" : "bg-danger");
+                tableHtml += `<tr><td class="text-muted">${escapeHtml(item.date)}</td><td class="fw-semibold">${escapeHtml(item.studentName)}</td><td>${escapeHtml(item.topicTitle)}</td><td class="text-center fw-bold">${item.score}/${item.total}</td><td class="text-end"><span class="badge ${pillClass}">${item.percentage}%</span></td></tr>`;
+            });
+            tableHtml += `</tbody></table></div>`;
+            historyList.innerHTML = tableHtml;
+        }
+
+        function updateTimerDisplay() {
+            if (timingMode === "untimed") {
+                jambTimerDisplay.textContent = "UNTIMED";
+                jambTimerDisplay.classList.remove("timer-warning");
+                return;
+            }
+            jambTimerDisplay.textContent = formatTime(examSecondsRemaining);
+            jambTimerDisplay.classList.toggle("timer-warning", examSecondsRemaining <= 120 && examSecondsRemaining > 0 && !isReviewMode);
+        }
+
+        function stopExamTimer() {
+            if (examTimerInterval) {
+                clearInterval(examTimerInterval);
+                examTimerInterval = null;
+            }
+        }
+
+        function startExamTimer(durationSeconds) {
+            stopExamTimer();
+            if (timingMode === "untimed") {
+                examSecondsRemaining = 0;
+                updateTimerDisplay();
+                return;
+            }
+            examSecondsRemaining = durationSeconds;
+            updateTimerDisplay();
+            examTimerInterval = setInterval(() => {
+                if (isReviewMode) { stopExamTimer(); return; }
+                examSecondsRemaining--;
+                updateTimerDisplay();
+                if (examSecondsRemaining <= 0) {
+                    stopExamTimer();
+                    confirmModal.hide();
+                    enterReviewMode(getActiveCandidateName() || "UTME Candidate (Time Up)");
+                }
+            }, 1000);
+        }
+
+        // Calculator
+        let calcExpression = "";
+        const calcScreen = document.getElementById("calcScreen");
+        document.querySelectorAll(".calc-key").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const val = btn.dataset.val;
+                if (val === "C") { calcExpression = ""; calcScreen.value = "0"; }
+                else if (val === "DEL") { calcExpression = calcExpression.slice(0, -1); calcScreen.value = calcExpression || "0"; }
+                else if (val === "SQRT") {
+                    const num = parseFloat(calcExpression || calcScreen.value);
+                    calcExpression = num < 0 ? "" : String(Number(Math.sqrt(num).toFixed(6)));
+                    calcScreen.value = num < 0 ? "Error" : calcExpression;
+                } else if (val === "=") {
+                    try {
+                        if (!/^[0-9+\-*/.() ]+$/.test(calcExpression)) throw new Error();
+                        calcExpression = String(Number(Function('"use strict";return (' + calcExpression + ')')().toFixed(6)));
+                        calcScreen.value = calcExpression;
+                    } catch { calcScreen.value = "Error"; calcExpression = ""; }
+                } else { calcExpression += val; calcScreen.value = calcExpression; }
+            });
+        });
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function getActiveQuestions() {
+            return isRandomExamMode ? randomExamQuestions : subjectTopics[currentTopicIndex].questions;
+        }
+
+        function getActiveTopicTitle() {
+            return isRandomExamMode ? `Randomized Exam (${randomExamQuestions.length} Qs)` : subjectTopics[currentTopicIndex].title;
+        }
+
+        function getActiveTopicId() {
+            return isRandomExamMode ? "random_exam" : subjectTopics[currentTopicIndex].id;
+        }
+
+        function renderTopicSelector() {
+            const savedData = getSavedProgress();
+            const totalQsInBank = subjectTopics.reduce((sum, t) => sum + t.questions.length, 0);
+            document.getElementById("totalBankSummary").innerHTML =
+                `<i class="bi bi-check2-circle text-success me-1"></i>${subjectTopics.length} Topics &bull; ${totalQsInBank} Total Questions`;
+
+            topicSelectorGrid.innerHTML = "";
+            subjectTopics.forEach((topic, idx) => {
+                const isSelected = idx === currentTopicIndex;
+                const bestPct = getBestTopicPercentage(topic.id, savedData.attempts);
+                const col = document.createElement("div");
+                col.className = "col-md-4";
+                col.innerHTML = `
+                    <button type="button" class="btn w-100 text-start p-3 rounded-3 border-2 ${isSelected ? 'btn-primary text-white border-primary shadow-sm' : 'btn-outline-secondary bg-white text-dark'}">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge ${isSelected ? 'bg-warning text-dark' : topic.badgeClass}">${topic.questions.length} Qs &bull; ${getTimingLabel(topic.questions.length)}</span>
+                            ${bestPct !== null
+                                ? `<span class="badge ${isSelected ? 'bg-light text-success' : 'bg-success-subtle text-success'}">Best: ${bestPct}%</span>`
+                                : (isSelected ? '<i class="bi bi-check-circle-fill text-warning"></i>' : '')}
+                        </div>
+                        <div class="fw-bold small lh-sm mt-1">${topic.shortTitle}</div>
+                    </button>`;
+                col.querySelector("button").addEventListener("click", () => selectTopic(idx, true));
+                topicSelectorGrid.appendChild(col);
+            });
+        }
+
+        function renderStudyNotesForTopic(topic) {
+            const propTimeStr = getTimingLabel(topic.questions.length);
+            noteTopicTitle.textContent = topic.title;
+            noteTopicSubtitle.textContent = `${topic.subtitle} (${timingMode === "untimed" ? "Untimed Practice" : "Pacing: " + propTimeStr})`;
+            bottomCtaTitle.textContent = `Ready for the ${topic.questions.length}-question CBT (${propTimeStr}) on ${topic.shortTitle}?`;
+            startQuizTopBtn.innerHTML = `Start ${topic.questions.length}-Question CBT (${propTimeStr}) <i class="bi bi-arrow-right-circle-fill ms-2"></i>`;
+
+            topicNotesContainer.innerHTML = "";
+            topic.notes.forEach(card => {
+                const col = document.createElement("div");
+                col.className = "col-md-6";
+                col.innerHTML = `
+                    <div class="note-section-card p-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="note-icon-box ${card.colorClass}"><i class="bi ${card.icon}"></i></div>
+                            <h4 class="h6 fw-bold mb-0 text-dark">${card.title}</h4>
+                        </div>
+                        <ul class="note-list small text-secondary ps-3 mb-0">${card.points.map(pt => `<li>${pt}</li>`).join("")}</ul>
+                    </div>`;
+                topicNotesContainer.appendChild(col);
+            });
+        }
+
+        function selectTopic(topicIdx, stayOnNotes = true) {
+            isRandomExamMode = false;
+            currentTopicIndex = topicIdx;
+            const topic = subjectTopics[currentTopicIndex];
+            const totalQs = topic.questions.length;
+
+            currentQuestionIndex = 0;
+            userAnswers = new Array(totalQs).fill(null);
+            isReviewMode = false;
+
+            topicHeading.textContent = `${topic.title} — CBT Assessment`;
+            updateCandidateBannerLabels();
+            totalQuestionsBadge.textContent = `1 - ${totalQs}`;
+
+            scoreCard.classList.add("d-none");
+            submitQuizBtn.classList.remove("d-none");
+            retakeQuizBtn.classList.add("d-none");
+            retakeQuizBtn.innerHTML = `<i class="bi bi-arrow-clockwise me-1"></i>Retake Current Topic`;
+            quizLegend.classList.remove("d-none");
+            reviewLegend.classList.add("d-none");
+            clearChoiceBtn.disabled = false;
+
+            stopExamTimer();
+            examSecondsRemaining = getProportionalSeconds(totalQs);
+            updateTimerDisplay();
+
+            renderTopicSelector();
+            renderStudyNotesForTopic(topic);
+            buildNavigatorGrid();
+            updateProgressCounter();
+            renderQuestion(0);
+
+            if (stayOnNotes) openStudyNotesView();
+            else { startExamTimer(getProportionalSeconds(totalQs)); openQuizView(); }
+        }
+
+        function startRandomizedExam() {
+            const candidateName = getActiveCandidateName();
+            if (!persistCandidateName(candidateName)) { candidateNameInput.focus(); return; }
+
+            const allQuestions = [];
+            subjectTopics.forEach(topic => {
+                topic.questions.forEach(qObj => allQuestions.push({ ...qObj, sourceTopic: topic.shortTitle }));
+            });
+
+            const requested = randomCountSelect.value === "ALL"
+                ? allQuestions.length
+                : Math.min(parseInt(randomCountSelect.value, 10) || QUIZ_CONFIG.defaultRandomCount, allQuestions.length);
+
+            randomExamQuestions = shuffleArray(allQuestions).slice(0, requested).map(qObj => {
+                const indexed = qObj.options.map((optText, idx) => ({ optText, isCorrect: idx === qObj.answer }));
+                const shuffled = shuffleArray(indexed);
+                return { ...qObj, options: shuffled.map(o => o.optText), answer: shuffled.findIndex(o => o.isCorrect) };
+            });
+
+            isRandomExamMode = true;
+            currentQuestionIndex = 0;
+            userAnswers = new Array(randomExamQuestions.length).fill(null);
+            isReviewMode = false;
+
+            topicHeading.textContent = `Randomized Exam (${randomExamQuestions.length} Qs) — Mixed Across All Topics`;
+            updateCandidateBannerLabels();
+            totalQuestionsBadge.textContent = `1 - ${randomExamQuestions.length}`;
+
+            scoreCard.classList.add("d-none");
+            submitQuizBtn.classList.remove("d-none");
+            retakeQuizBtn.classList.add("d-none");
+            retakeQuizBtn.innerHTML = `<i class="bi bi-arrow-clockwise me-1"></i>New Random Set`;
+            quizLegend.classList.remove("d-none");
+            reviewLegend.classList.add("d-none");
+            clearChoiceBtn.disabled = false;
+
+            startExamTimer(getProportionalSeconds(randomExamQuestions.length));
+            buildNavigatorGrid();
+            updateProgressCounter();
+            renderQuestion(0);
+            openQuizView();
+        }
+
+        function openStudyNotesView() {
+            stopExamTimer();
+            studyNotesSection.classList.remove("d-none");
+            quizMainSection.classList.add("d-none");
+            viewNotesBtn.classList.add("d-none");
+            switchTopicBtn.classList.add("d-none");
+            modeBadge.textContent = "Topic Selection & Study Guide";
+            renderTopicSelector();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function openQuizView() {
+            studyNotesSection.classList.add("d-none");
+            quizMainSection.classList.remove("d-none");
+            viewNotesBtn.classList.remove("d-none");
+            switchTopicBtn.classList.remove("d-none");
+            modeBadge.textContent = timingMode === "untimed"
+                ? "JAMB UTME CBT Simulator (Untimed)"
+                : (timingMode === "custom" ? `JAMB UTME CBT Simulator (${customSecondsPerQuestion}s/Q)` : "JAMB UTME CBT Simulator (40s/Q)");
+            if (!isReviewMode && timingMode !== "untimed" && !examTimerInterval) {
+                startExamTimer(examSecondsRemaining || getProportionalSeconds(getActiveQuestions().length));
+            } else updateTimerDisplay();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function buildNavigatorGrid() {
+            const activeQuestions = getActiveQuestions();
+            navigatorGrid.innerHTML = "";
+            activeQuestions.forEach((_, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "jamb-grid-btn";
+                btn.textContent = idx + 1;
+                btn.addEventListener("click", () => renderQuestion(idx));
+                navigatorGrid.appendChild(btn);
+            });
+        }
+
+        function renderQuestion(index) {
+            const activeQuestions = getActiveQuestions();
+            const totalQs = activeQuestions.length;
+            currentQuestionIndex = index;
+            const qData = activeQuestions[index];
+            const selectedOption = userAnswers[index];
+
+            questionNumberBadge.textContent = `Question ${index + 1} of ${totalQs}`;
+            questionText.innerHTML = qData.q;
+
+            if (isRandomExamMode && qData.sourceTopic) {
+                questionSourceTopicBadge.textContent = qData.sourceTopic;
+                questionSourceTopicBadge.classList.remove("d-none");
+            } else {
+                questionSourceTopicBadge.classList.add("d-none");
+            }
+
+            optionsContainer.innerHTML = "";
+            qData.options.forEach((optText, optIdx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "jamb-option-btn";
+
+                if (!isReviewMode) {
+                    if (selectedOption === optIdx) btn.classList.add("selected");
+                    btn.addEventListener("click", () => handleOptionSelect(optIdx));
+                } else {
+                    btn.disabled = true;
+                    if (optIdx === qData.answer) btn.classList.add("review-correct");
+                    else if (selectedOption === optIdx) btn.classList.add("review-wrong");
+                }
+
+                btn.innerHTML = `<span class="jamb-radio-circle"></span><span class="jamb-option-letter">${optionLetters[optIdx]}.</span><span class="flex-grow-1">${optText}</span>`;
+
+                if (isReviewMode) {
+                    if (optIdx === qData.answer) btn.insertAdjacentHTML("beforeend", `<i class="bi bi-check-circle-fill text-success fs-5 ms-2"></i>`);
+                    else if (selectedOption === optIdx) btn.insertAdjacentHTML("beforeend", `<i class="bi bi-x-circle-fill text-danger fs-5 ms-2"></i>`);
+                }
+                optionsContainer.appendChild(btn);
+            });
+
+            if (isReviewMode) {
+                reviewStatusBadge.classList.remove("d-none");
+                if (selectedOption === qData.answer) {
+                    reviewStatusBadge.className = "badge bg-success text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-check-circle me-1"></i>Correct';
+                } else if (selectedOption === null) {
+                    reviewStatusBadge.className = "badge bg-secondary text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-dash-circle me-1"></i>Unanswered';
+                } else {
+                    reviewStatusBadge.className = "badge bg-danger text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-x-circle me-1"></i>Incorrect';
+                }
+                explanationBox.classList.remove("d-none");
+                const userChoiceText = selectedOption !== null
+                    ? `You selected <strong>Option ${optionLetters[selectedOption]}</strong>.`
+                    : `You <strong>did not answer</strong> this question.`;
+                explanationText.innerHTML = `${userChoiceText} The correct answer is <strong>Option ${optionLetters[qData.answer]}</strong>.<br><span class="text-dark mt-1 d-inline-block">${qData.explanation}</span>`;
+            } else {
+                reviewStatusBadge.classList.add("d-none");
+                explanationBox.classList.add("d-none");
+            }
+
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === totalQs - 1;
+            clearChoiceBtn.disabled = isReviewMode || selectedOption === null;
+            updateGridHighlights();
+        }
+
+        function handleOptionSelect(optIdx) {
+            if (isReviewMode) return;
+            userAnswers[currentQuestionIndex] = optIdx;
+            updateProgressCounter();
+            renderQuestion(currentQuestionIndex);
+        }
+
+        function updateProgressCounter() {
+            const totalQs = getActiveQuestions().length;
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            answeredCounter.textContent = `${answeredCount} / ${totalQs} Answered`;
+        }
+
+        function updateGridHighlights() {
+            const activeQuestions = getActiveQuestions();
+            navigatorGrid.querySelectorAll(".jamb-grid-btn").forEach((btn, idx) => {
+                btn.classList.remove("active-q", "answered", "review-pass", "review-fail");
+                if (idx === currentQuestionIndex) btn.classList.add("active-q");
+                if (!isReviewMode) {
+                    if (userAnswers[idx] !== null) btn.classList.add("answered");
+                } else {
+                    btn.classList.add(userAnswers[idx] === activeQuestions[idx].answer ? "review-pass" : "review-fail");
+                }
+            });
+        }
+
+        function enterReviewMode(studentName) {
+            stopExamTimer();
+            isReviewMode = true;
+            const activeQuestions = getActiveQuestions();
+            const totalQs = activeQuestions.length;
+            const correctCount = activeQuestions.reduce((sum, q, idx) => sum + (userAnswers[idx] === q.answer ? 1 : 0), 0);
+            const percentage = Math.round((correctCount / totalQs) * 100);
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) +
+                " " + now.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+
+            saveAttemptToStorage({ studentName, topicId: getActiveTopicId(), topicTitle: getActiveTopicTitle(), score: correctCount, total: totalQs, percentage, date: formattedDate });
+
+            submitQuizBtn.classList.add("d-none");
+            retakeQuizBtn.classList.remove("d-none");
+            clearChoiceBtn.disabled = true;
+            quizLegend.classList.add("d-none");
+            reviewLegend.classList.remove("d-none");
+            jambCandidateLabel.innerHTML = `Candidate: <strong>${escapeHtml(studentName)}</strong> &bull; REVIEW MODE`;
+
+            scoreCard.classList.remove("d-none");
+            document.getElementById("studentNameDisplay").textContent = studentName;
+            document.getElementById("scoreSubjectTopic").textContent = `${QUIZ_CONFIG.subjectShort} — ${getActiveTopicTitle()}`;
+            document.getElementById("actualScoreText").textContent = `${correctCount}/${totalQs}`;
+            document.getElementById("percentageText").textContent = `${percentage}%`;
+
+            const progressBar = document.getElementById("scoreProgressBar");
+            const gradeRemark = document.getElementById("gradeRemarkText");
+            progressBar.style.width = `${percentage}%`;
+            progressBar.className = `progress-bar progress-bar-striped ${percentage >= 70 ? "bg-success" : (percentage >= 50 ? "bg-warning" : "bg-danger")}`;
+            gradeRemark.className = percentage >= 70 ? "text-success" : (percentage >= 50 ? "text-warning" : "text-danger");
+            gradeRemark.textContent = percentage >= 70 ? "Excellent Distinction!" : (percentage >= 50 ? "Credit / Good Effort" : "Needs Revision");
+
+            renderQuestion(0);
+        }
+
+        // Event Listeners
+        startQuizTopBtn.addEventListener("click", () => { if (persistCandidateName(getActiveCandidateName())) openQuizView(); else candidateNameInput.focus(); });
+        startQuizBottomBtn.addEventListener("click", () => { if (persistCandidateName(getActiveCandidateName())) openQuizView(); else candidateNameInput.focus(); });
+        startRandomQuizBtn.addEventListener("click", startRandomizedExam);
+        viewNotesBtn.addEventListener("click", openStudyNotesView);
+        switchTopicBtn.addEventListener("click", openStudyNotesView);
+        openHistoryBtn.addEventListener("click", () => { renderHistoryModalContent(); historyModal.show(); });
+        document.getElementById("clearHistoryBtn").addEventListener("click", () => { localStorage.removeItem(QUIZ_CONFIG.appId); refreshProgressUI(); renderHistoryModalContent(); });
+        prevBtn.addEventListener("click", () => { if (currentQuestionIndex > 0) renderQuestion(currentQuestionIndex - 1); });
+        nextBtn.addEventListener("click", () => { if (currentQuestionIndex < getActiveQuestions().length - 1) renderQuestion(currentQuestionIndex + 1); });
+        clearChoiceBtn.addEventListener("click", () => { if (!isReviewMode) { userAnswers[currentQuestionIndex] = null; updateProgressCounter(); renderQuestion(currentQuestionIndex); } });
+        openCalcBtn.addEventListener("click", () => calcModal.show());
+        saveCandidateNameBtn.addEventListener("click", () => { if (persistCandidateName(candidateNameInput.value)) refreshProgressUI(); else candidateNameInput.focus(); });
+        candidateNameInput.addEventListener("change", () => { if (candidateNameInput.value.trim()) { persistCandidateName(candidateNameInput.value); refreshProgressUI(); } });
+
+        timingModeSelect.addEventListener("change", () => {
+            timingMode = timingModeSelect.value;
+            customSecondsWrapper.classList.toggle("d-none", timingMode !== "custom");
+            updateTimingPreviewLabel();
+            renderTopicSelector();
+            renderStudyNotesForTopic(subjectTopics[currentTopicIndex]);
+            examSecondsRemaining = getProportionalSeconds(getActiveQuestions().length);
+            updateTimerDisplay();
+        });
+
+        customSecondsInput.addEventListener("input", () => {
+            const val = parseInt(customSecondsInput.value, 10);
+            if (Number.isFinite(val) && val >= 5) {
+                customSecondsPerQuestion = Math.min(val, 600);
+                updateTimingPreviewLabel();
+                renderTopicSelector();
+                renderStudyNotesForTopic(subjectTopics[currentTopicIndex]);
+                examSecondsRemaining = getProportionalSeconds(getActiveQuestions().length);
+                updateTimerDisplay();
+            }
+        });
+
+        submitQuizBtn.addEventListener("click", () => {
+            const totalQs = getActiveQuestions().length;
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            confirmProgressMessage.textContent = `Are you sure? You have answered ${answeredCount}/${totalQs} questions.`;
+            confirmCandidateNameDisplay.textContent = getActiveCandidateName() || "Candidate";
+            confirmSubjectDisplay.textContent = QUIZ_CONFIG.subjectShort;
+            confirmTopicDisplay.textContent = getActiveTopicTitle();
+            confirmModal.show();
+        });
+
+        confirmFinalSubmitBtn.addEventListener("click", () => {
+            confirmModal.hide();
+            enterReviewMode(getActiveCandidateName() || "Candidate");
+        });
+
+        retakeQuizBtn.addEventListener("click", () => {
+            if (isRandomExamMode) startRandomizedExam();
+            else selectTopic(currentTopicIndex, false);
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (quizMainSection.classList.contains("d-none") || document.querySelector(".modal.show")) return;
+            const key = e.key.toUpperCase();
+            if (!isReviewMode && ["A", "B", "C", "D"].includes(key)) { e.preventDefault(); handleOptionSelect(["A", "B", "C", "D"].indexOf(key)); }
+            else if (key === "P" || e.key === "ArrowLeft") { if (currentQuestionIndex > 0) renderQuestion(currentQuestionIndex - 1); }
+            else if (key === "N" || e.key === "ArrowRight") { if (currentQuestionIndex < getActiveQuestions().length - 1) renderQuestion(currentQuestionIndex + 1); }
+            else if (key === "S" && !isReviewMode) { e.preventDefault(); submitQuizBtn.click(); }
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("subjectHeading").textContent = `SUBJECT: ${QUIZ_CONFIG.subjectTitle}`;
+            document.getElementById("selectorHeading").textContent = QUIZ_CONFIG.sectionSelectorHeading;
+            jambSubjectTab.innerHTML = `<i class="bi bi-journal-check"></i> ${QUIZ_CONFIG.subjectShort.toUpperCase()}`;
+            refreshProgressUI();
+            selectTopic(0, true);
+        });
+    </script>
+</body>
+</html>
