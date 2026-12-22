@@ -1,0 +1,2654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE SCIENCE SQUARE TUTORIALS - Biology Part 2A (Form and Functions)</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- MathJax for crisp mathematical equations & fractions -->
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+    
+    <style>
+        :root {
+            --brand-primary: #0f294a;
+            --brand-secondary: #1d4ed8;
+            --brand-accent: #f59e0b;
+            --bg-surface: #f1f5f9;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-surface);
+            color: #1e293b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Prevent MathJax & long equations from overflowing on narrow screens */
+        mjx-container {
+            max-width: 100% !important;
+            overflow-x: auto !important;
+            overflow-y: hidden !important;
+            vertical-align: middle;
+        }
+
+        /* Branded Header Styling */
+        .brand-header {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, #1e3a8a 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--brand-accent);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .phone-badge {
+            background-color: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.4rem 0.9rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .subject-banner {
+            background-color: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        /* Card & Layout Enhancements */
+        .quiz-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+            background: #ffffff;
+        }
+
+        /* Option Buttons */
+        .option-btn {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            text-align: left;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.85rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            background-color: #ffffff;
+            color: #1e293b;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--brand-secondary);
+            background-color: #eff6ff;
+            transform: translateY(-1px);
+        }
+
+        .option-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 8px;
+            background-color: #f1f5f9;
+            color: #475569;
+            font-weight: 700;
+            margin-right: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        /* Active Selection State (During Quiz) */
+        .option-btn.selected {
+            border-color: var(--brand-secondary);
+            background-color: #dbeafe;
+            color: #1e3a8a;
+            font-weight: 600;
+        }
+
+        .option-btn.selected .option-badge {
+            background-color: var(--brand-secondary);
+            color: #ffffff;
+        }
+
+        /* Review Mode States */
+        .option-btn.review-correct {
+            border-color: #16a34a !important;
+            background-color: #dcfce7 !important;
+            color: #14532d !important;
+            font-weight: 600;
+        }
+
+        .option-btn.review-correct .option-badge {
+            background-color: #16a34a !important;
+            color: #ffffff !important;
+        }
+
+        .option-btn.review-wrong {
+            border-color: #dc2626 !important;
+            background-color: #fee2e2 !important;
+            color: #7f1d1d !important;
+            font-weight: 600;
+        }
+
+        .option-btn.review-wrong .option-badge {
+            background-color: #dc2626 !important;
+            color: #ffffff !important;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+            opacity: 0.95;
+        }
+
+        /* Question Navigator Grid */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            max-height: 360px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        @media (min-width: 576px) and (max-width: 991px) {
+            .nav-grid {
+                grid-template-columns: repeat(10, 1fr);
+            }
+        }
+
+        .grid-btn {
+            aspect-ratio: 1 / 1;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            background-color: #f8fafc;
+            color: #475569;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            padding: 0;
+        }
+
+        .grid-btn:hover {
+            border-color: var(--brand-secondary);
+            background-color: #e2e8f0;
+        }
+
+        /* Answered State in Grid */
+        .grid-btn.answered {
+            background-color: #2563eb;
+            border-color: #1d4ed8;
+            color: #ffffff;
+        }
+
+        /* Review Mode Grid Colors */
+        .grid-btn.review-pass {
+            background-color: #16a34a !important;
+            border-color: #15803d !important;
+            color: #ffffff !important;
+        }
+
+        .grid-btn.review-fail {
+            background-color: #dc2626 !important;
+            border-color: #b91c1c !important;
+            color: #ffffff !important;
+        }
+
+        /* Active Question Indicator in Grid */
+        .grid-btn.active-q {
+            outline: 3px solid var(--brand-accent);
+            outline-offset: 2px;
+            transform: scale(1.06);
+            z-index: 2;
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            background-color: #f8fafc;
+            border-left: 5px solid var(--brand-secondary);
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Score Card Styling */
+        .score-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border: 2px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 1.25rem;
+        }
+
+        /* Study Note Landing Cards */
+        .note-section-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            background-color: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            height: 100%;
+        }
+
+        .note-section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 41, 74, 0.06);
+        }
+
+        .note-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .note-list li {
+            margin-bottom: 0.5rem;
+            line-height: 1.55;
+        }
+
+        /* Diagram Containers */
+        .diagram-box {
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 0.85rem;
+            margin-top: 0.85rem;
+            text-align: center;
+        }
+
+        .diagram-box svg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .question-diagram-wrapper {
+            background-color: #f8fafc;
+            border: 1px dashed #94a3b8;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.25rem;
+            text-align: center;
+        }
+
+        .question-diagram-wrapper.passage-mode {
+            background-color: #fffbeb;
+            border: 1.5px solid #fcd34d;
+            border-left: 5px solid #d97706;
+            text-align: left;
+        }
+
+        .question-diagram-wrapper svg {
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* =========================================================
+           JAMB UTME CBT EXAM DISPLAY STYLING
+           ========================================================= */
+        .jamb-cbt-shell {
+            background-color: #eef2f6;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+        }
+
+        .jamb-topbar {
+            background: linear-gradient(90deg, #065f46 0%, #047857 100%);
+            color: #ffffff;
+            padding: 0.65rem 1.25rem;
+            border-bottom: 3px solid #fbbf24;
+        }
+
+        .jamb-subject-tab {
+            background-color: #ffffff;
+            color: #065f46;
+            font-weight: 800;
+            font-size: 0.85rem;
+            padding: 0.4rem 1rem;
+            border-radius: 6px 6px 0 0;
+            border-bottom: 3px solid #fbbf24;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            letter-spacing: 0.3px;
+        }
+
+        .jamb-timer-box {
+            background-color: #022c22;
+            border: 1px solid #34d399;
+            color: #fef08a;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: 800;
+            font-size: 1.15rem;
+            padding: 0.3rem 0.85rem;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+
+        .jamb-timer-box.timer-warning {
+            background-color: #7f1d1d;
+            border-color: #f87171;
+            color: #ffffff;
+            animation: pulseTimer 1s infinite;
+        }
+
+        @keyframes pulseTimer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .jamb-question-pane {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        .jamb-q-header {
+            background-color: #f1f5f9;
+            border-bottom: 1px solid #cbd5e1;
+            padding: 0.65rem 1.1rem;
+            border-radius: 8px 8px 0 0;
+        }
+
+        /* JAMB Radio-Style Option Rows */
+        .jamb-option-btn {
+            display: flex;
+            align-items: flex-start;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 0.9rem;
+            margin-bottom: 0.6rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: #0f172a;
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.45;
+            word-break: break-word;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .jamb-option-btn:hover:not(:disabled) {
+            background-color: #ecfdf5;
+            border-color: #059669;
+        }
+
+        .jamb-radio-circle {
+            width: 20px;
+            height: 20px;
+            min-width: 20px;
+            border-radius: 50%;
+            border: 2px solid #64748b;
+            margin-right: 0.65rem;
+            margin-top: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+        }
+
+        .jamb-option-letter {
+            font-weight: 800;
+            margin-right: 0.5rem;
+            color: #0f172a;
+        }
+
+        .jamb-option-btn.selected {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.selected .jamb-radio-circle {
+            border-color: #16a34a;
+            background-color: #16a34a;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        .jamb-option-btn.review-correct {
+            background-color: #dcfce7 !important;
+            border-color: #16a34a !important;
+            color: #14532d !important;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.review-correct .jamb-radio-circle {
+            border-color: #16a34a;
+            background-color: #16a34a;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        .jamb-option-btn.review-wrong {
+            background-color: #fee2e2 !important;
+            border-color: #dc2626 !important;
+            color: #7f1d1d !important;
+            font-weight: 600;
+        }
+
+        .jamb-option-btn.review-wrong .jamb-radio-circle {
+            border-color: #dc2626;
+            background-color: #dc2626;
+            box-shadow: inset 0 0 0 3px #ffffff;
+        }
+
+        /* JAMB Question Number Palette Grid (Desktop, Tablet & Mobile) */
+        .jamb-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 6px;
+            max-height: 290px;
+            overflow-y: auto;
+            padding: 6px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+
+        @media (min-width: 576px) and (max-width: 991.98px) {
+            .jamb-nav-grid {
+                grid-template-columns: repeat(10, minmax(0, 1fr));
+                gap: 6px;
+            }
+        }
+
+        /* Small-Screen Responsive Adjustments */
+        @media (max-width: 575.98px) {
+            .brand-header h1 {
+                font-size: 1.05rem;
+            }
+            .phone-badge {
+                font-size: 0.82rem;
+                padding: 0.3rem 0.75rem;
+            }
+            #subjectHeading {
+                font-size: 0.95rem;
+                line-height: 1.35;
+            }
+            .jamb-topbar {
+                padding: 0.6rem 0.85rem;
+            }
+            .jamb-timer-box {
+                font-size: 0.98rem;
+                padding: 0.25rem 0.6rem;
+            }
+            .jamb-subject-tab {
+                font-size: 0.75rem;
+                padding: 0.35rem 0.7rem;
+            }
+            .jamb-nav-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+                gap: 5px;
+                max-height: 220px;
+            }
+            .jamb-grid-btn {
+                height: 34px;
+                font-size: 0.8rem;
+            }
+        }
+
+        .jamb-grid-btn {
+            width: 100%;
+            height: 36px;
+            border: 1.5px solid #94a3b8;
+            border-radius: 5px;
+            background-color: #ffffff;
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            cursor: pointer;
+            transition: all 0.12s ease;
+        }
+
+        .jamb-grid-btn:hover {
+            border-color: #059669;
+            background-color: #f0fdf4;
+        }
+
+        .jamb-grid-btn.answered {
+            background-color: #16a34a;
+            border-color: #15803d;
+            color: #ffffff;
+        }
+
+        .jamb-grid-btn.review-pass {
+            background-color: #16a34a !important;
+            border-color: #14532d !important;
+            color: #ffffff !important;
+        }
+
+        .jamb-grid-btn.review-fail {
+            background-color: #dc2626 !important;
+            border-color: #991b1b !important;
+            color: #ffffff !important;
+        }
+
+        .jamb-grid-btn.active-q {
+            outline: 2.5px solid #f59e0b;
+            outline-offset: 1px;
+            box-shadow: 0 0 0 2px #0f172a;
+            z-index: 2;
+        }
+
+        .kbd-hint {
+            font-size: 0.72rem;
+            background-color: #e2e8f0;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 1px 5px;
+            font-family: monospace;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BRANDED HEADER -->
+    <header class="brand-header py-3">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
+                <div>
+                    <h1 class="h4 fw-extrabold mb-0 tracking-tight">
+                        <i class="bi bi-mortarboard-fill text-warning me-2"></i>THE SCIENCE SQUARE TUTORIALS
+                    </h1>
+                    <small class="text-white-50">JAMB UTME Computer-Based Test (CBT) Portal</small>
+                </div>
+                <div class="phone-badge">
+                    <i class="bi bi-telephone-fill text-warning"></i> 08137450840
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SUBJECT BANNER & CONTROLS -->
+    <div class="subject-banner py-3 mb-4">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                <div>
+                    <span class="badge bg-primary text-uppercase mb-1" id="modeBadge">Topic Selection &amp; Study Guide</span>
+                    <h2 class="h5 fw-bold text-dark mb-1" id="subjectHeading">SUBJECT: BIOLOGY — PART 2 &amp; 3: FORM, FUNCTIONS &amp; ECOLOGY</h2>
+                    <p class="text-muted small mb-0" id="topicHeading">Select a topic below to study its key points and take the CBT assessment</p>
+                    <h3 class="h5 fw-extrabold text-dark mb-0" id="selectorHeading">Part 2 &amp; 3: Form, Functions &amp; Ecology (171 Questions)</h3>
+                </div>
+                <div class="d-flex align-items-center justify-content-between justify-content-md-end gap-2 flex-wrap w-100 w-md-auto pt-2 pt-md-0 border-top border-md-0">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <!-- Quick switch topic button -->
+                        <button type="button" id="switchTopicBtn" class="btn btn-outline-dark btn-sm fw-semibold rounded-pill px-3 d-none">
+                            <i class="bi bi-collection me-1"></i> Change Set
+                        </button>
+                        <!-- Quick toggle back to Study Notes while in Quiz Mode -->
+                        <button type="button" id="viewNotesBtn" class="btn btn-outline-primary btn-sm fw-semibold rounded-pill px-3 d-none">
+                            <i class="bi bi-book-half me-1"></i> Study Notes
+                        </button>
+                        <!-- Progress History Button -->
+                        <button type="button" id="openHistoryBtn" class="btn btn-outline-success btn-sm fw-semibold rounded-pill px-3">
+                            <i class="bi bi-clock-history me-1"></i> Progress (<span id="savedAttemptsBadge">0</span>)
+                        </button>
+                    </div>
+                    <div class="text-start text-md-end ms-md-2" id="progressWrapper">
+                        <span class="d-block small text-muted fw-semibold" style="font-size: 0.72rem;">Quiz Status</span>
+                        <span class="fw-bold text-primary fs-6" id="answeredCounter">0 / 15 Answered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOPIC SELECTOR & KEY POINT STUDY NOTES LANDING VIEW -->
+    <section id="studyNotesSection" class="container flex-grow-1 pb-5">
+        <!-- Student Profile & Saved Device Progress Summary Bar -->
+        <div id="progressOverviewBanner" class="quiz-card p-3 p-md-4 mb-4 border-start border-4 border-success">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <div class="note-icon-box bg-success-subtle text-success flex-shrink-0">
+                            <i class="bi bi-person-check-fill"></i>
+                        </div>
+                        <div>
+                            <h4 class="h6 fw-extrabold text-dark mb-0">Candidate Profile &amp; Device Progress</h4>
+                            <small class="text-muted" id="lastStudentGreeting">Enter your name once below to personalize your exam &amp; save progress.</small>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column flex-sm-row gap-2">
+                        <div class="input-group input-group-sm flex-grow-1">
+                            <span class="input-group-text bg-light fw-bold text-dark">
+                                <i class="bi bi-person-fill text-success me-1"></i>Name
+                            </span>
+                            <input type="text" id="candidateNameInput" class="form-control fw-semibold" placeholder="Enter full name (e.g., Adewale Samuel)">
+                        </div>
+                        <button type="button" id="saveCandidateNameBtn" class="btn btn-success btn-sm fw-bold px-3 py-2 py-sm-1 flex-shrink-0">
+                            Save Name
+                        </button>
+                    </div>
+                    <div class="invalid-feedback d-block small text-danger fw-semibold d-none" id="candidateNameError">
+                        Please enter your full name before starting or submitting the quiz.
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="row g-2 text-center">
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Attempts</small>
+                                <span class="fw-extrabold text-dark fs-6" id="statTotalAttempts">0</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Avg Score</small>
+                                <span class="fw-extrabold text-primary fs-6" id="statAvgScore">0%</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="bg-light rounded-3 p-2 border">
+                                <small class="text-muted d-block fw-semibold" style="font-size: 0.72rem;">Best Score</small>
+                                <span class="fw-extrabold text-success fs-6" id="statBestScore">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timing Preference Controls -->
+            <div class="mt-3 pt-3 border-top d-flex flex-column flex-md-row align-items-stretch align-items-md-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-stopwatch-fill text-primary fs-5"></i>
+                    <div>
+                        <div class="small fw-bold text-dark lh-sm">CBT Timing Mode</div>
+                        <div class="text-muted" style="font-size: 0.74rem;" id="timingPreviewLabel">JAMB Standard: 40 secs per question</div>
+                    </div>
+                </div>
+                <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2">
+                    <select id="timingModeSelect" class="form-select form-select-sm fw-semibold text-dark" style="min-width: 225px;">
+                        <option value="standard" selected>JAMB Standard (40s / question)</option>
+                        <option value="custom">Custom (secs / question)</option>
+                        <option value="untimed">No Timer (Practice Mode)</option>
+                    </select>
+                    <div id="customSecondsWrapper" class="input-group input-group-sm d-none" style="max-width: 170px;">
+                        <input type="number" id="customSecondsInput" class="form-control fw-bold text-center" min="5" max="600" step="5" value="60" aria-label="Seconds per question">
+                        <span class="input-group-text bg-light fw-semibold">sec/Q</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Topic Selector Bar + Randomized Exam Generator -->
+        <div class="quiz-card p-4 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                <div>
+                    <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-bold px-3 py-1 rounded-pill mb-1">
+                        <i class="bi bi-ui-checks-grid me-1"></i> STEP 1: CHOOSE A TOPIC OR RANDOMIZED EXAM
+                    </span>
+                    <h3 class="h5 fw-extrabold text-dark mb-0" id="selectorHeading">Part 2: Form and Functions (121 Questions)</h3>
+                </div>
+                <span class="text-muted small fw-semibold" id="totalBankSummary"><i class="bi bi-check2-circle text-success me-1"></i>Total Bank Questions</span>
+            </div>
+
+            <div id="topicSelectorGrid" class="row g-2 mb-3">
+                <!-- Dynamically populated topic selector cards -->
+            </div>
+
+            <!-- Randomized Multi-Topic Exam Generator Card -->
+            <div class="p-3 p-md-4 rounded-4 border border-2 border-warning-subtle" style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);">
+                <div class="row align-items-center g-3">
+                    <div class="col-lg-6">
+                        <span class="badge bg-dark text-warning fw-bold px-2 py-1 rounded-pill mb-1">
+                            <i class="bi bi-shuffle me-1"></i> EXAM SIMULATOR MODE
+                        </span>
+                        <h4 class="h6 fw-extrabold text-dark mb-1">Randomized Cross-Set Question Generator</h4>
+                        <h4 class="h6 fw-extrabold text-dark mb-1">Randomized Cross-Topic Question Generator</h4>
+                        <p class="text-secondary small mb-0">
+                            Randomly shuffles questions and answer options across <strong>all 12 Biology topics</strong> in the bank. Ideal for mock UTME practice!
+                        </p>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center justify-content-lg-end gap-2">
+                            <div class="input-group w-100" style="max-width: 100%;">
+                                <label class="input-group-text bg-white fw-semibold small" for="randomCountSelect">Questions:</label>
+                                <select id="randomCountSelect" class="form-select fw-bold text-dark">
+                                    <option value="10">10 Questions</option>
+                                    <option value="15">15 Questions</option>
+                                    <option value="20" selected>20 Questions</option>
+                                    <option value="30">30 Questions</option>
+                                    <option value="50">50 Questions</option>
+                                    <option value="ALL">All Available (171)</option>
+                                </select>
+                            </div>
+                            <button type="button" id="startRandomQuizBtn" class="btn btn-dark fw-bold px-4 py-2 rounded-3 shadow-sm flex-shrink-0">
+                                <i class="bi bi-shuffle text-warning me-1"></i> Start Random Set
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selected Topic Key Point Study Notes -->
+        <div class="quiz-card p-3 p-sm-4 p-md-5 mb-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-stretch align-items-md-center gap-3 pb-4 mb-4 border-bottom">
+                <div>
+                    <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill mb-2">
+                        <i class="bi bi-journal-bookmark-fill me-1"></i> STEP 2: KEY POINT REVISION NOTES &amp; DIAGRAMS
+                    </span>
+                    <h3 class="h5 h4-md fw-extrabold text-dark mb-1" id="noteTopicTitle">Section 1: Separation of Mixtures and Purification</h3>
+                    <p class="text-muted small mb-0" id="noteTopicSubtitle">Review these key thermal formulas, calibration rules, and diagrams before starting your assessment.</p>
+                </div>
+                <div class="flex-shrink-0">
+                    <button type="button" id="startQuizTopBtn" class="btn btn-primary w-100 w-md-auto px-4 py-3 fw-bold rounded-3 shadow-sm">
+                        Proceed to CBT Quiz <i class="bi bi-arrow-right-circle-fill ms-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Study Note Cards for the Active Topic -->
+            <div id="topicNotesContainer" class="row g-3 g-md-4">
+                <!-- Dynamically injected study note cards -->
+            </div>
+
+            <!-- Bottom Call-to-Action Banner -->
+            <div class="mt-4 pt-4 border-top d-flex flex-column flex-sm-row justify-content-between align-items-stretch align-items-sm-center gap-3 bg-light p-3 p-md-4 rounded-4">
+                <div>
+                    <h5 class="h6 fw-bold text-dark mb-1" id="bottomCtaTitle">Ready for the quiz on this section?</h5>
+                    <p class="text-muted small mb-0">You can switch sections or return to these study notes and diagrams at any time.</p>
+                </div>
+                <button type="button" id="startQuizBottomBtn" class="btn btn-success px-4 py-3 fw-bold rounded-3 shadow-sm flex-shrink-0">
+                    Start Quiz Now <i class="bi bi-play-fill ms-1"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN JAMB UTME CBT EXAM CONTAINER (Hidden until student proceeds from study notes) -->
+    <main id="quizMainSection" class="container flex-grow-1 pb-5 d-none">
+        <div class="jamb-cbt-shell">
+            <!-- JAMB CBT TOP CONTROL BAR -->
+            <div class="jamb-topbar">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-2">
+                    <div class="d-flex align-items-center gap-2 gap-sm-3">
+                        <div class="bg-white text-success rounded-circle d-flex align-items-center justify-content-center fw-bold flex-shrink-0" style="width: 34px; height: 34px;">
+                            <i class="bi bi-person-badge-fill fs-6"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="fw-bold small text-uppercase text-warning" style="letter-spacing: 0.4px; font-size: 0.72rem;">UTME COMPUTER-BASED TEST (CBT)</div>
+                            <div class="fw-semibold small text-white text-break" id="jambCandidateLabel">Candidate: Practice Mode &bull; <span id="jambSectionLabel">Section 1</span></div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center justify-content-between justify-content-md-end gap-2 w-100 w-md-auto pt-1 pt-md-0 border-top border-success-subtle border-md-0">
+                        <!-- Built-in JAMB On-Screen Calculator Button -->
+                        <button type="button" id="openCalcBtn" class="btn btn-light btn-sm fw-bold text-dark px-2 px-sm-3" title="Open UTME Calculator">
+                            <i class="bi bi-calculator-fill text-success me-1"></i> Calculator
+                        </button>
+
+                        <!-- Countdown Timer -->
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="small fw-semibold text-white-50">Time:</span>
+                            <div id="jambTimerDisplay" class="jamb-timer-box">00:08:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subject Tab Strip -->
+                    <div class="d-flex justify-content-between align-items-end">
+                    <div class="jamb-subject-tab" id="jambSubjectTab">
+                        <i class="bi bi-journal-check"></i> USE OF ENGLISH (SECTION A)
+                    </div>
+                    <small class="text-white-50 d-none d-md-inline">
+                        Keyboard Shortcuts: <span class="badge bg-dark text-warning">A</span> <span class="badge bg-dark text-warning">B</span> <span class="badge bg-dark text-warning">C</span> <span class="badge bg-dark text-warning">D</span> to Answer &bull; <span class="badge bg-dark text-warning">P</span> Prev &bull; <span class="badge bg-dark text-warning">N</span> Next
+                    </small>
+                </div>
+            </div>
+
+            <!-- JAMB CBT BODY (TWO-COLUMN EXAM WORKSPACE) -->
+            <div class="p-2 p-sm-3 p-md-4">
+                <div class="row g-3">
+                    <!-- LEFT COLUMN: QUESTION PANE -->
+                    <div class="col-lg-8">
+                        <div class="jamb-question-pane h-100 d-flex flex-column justify-content-between">
+                            <div>
+                                <!-- Question Header Strip -->
+                                <div class="jamb-q-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="fw-extrabold text-dark fs-6" id="questionNumberBadge">
+                                            Question 1 of 12
+                                        </span>
+                                        <span class="badge bg-success-subtle text-success-emphasis border border-success-subtle px-2 py-1 d-none" id="questionSourceTopicBadge">
+                                            Section
+                                        </span>
+                                    </div>
+                                    <span id="reviewStatusBadge" class="badge d-none px-3 py-1"></span>
+                                </div>
+
+                                <!-- Question Prompt & Options Body -->
+                                <div class="p-3 p-md-4">
+                                    <h3 class="h6 h5-md fw-bold text-dark lh-base mb-3" id="questionText">
+                                        Loading question...
+                                    </h3>
+
+                                    <!-- Optional Question Diagram Container -->
+                                    <div id="questionDiagramContainer" class="question-diagram-wrapper d-none"></div>
+
+                                    <!-- JAMB Radio Options Container -->
+                                    <div id="optionsContainer" class="mt-3">
+                                        <!-- Dynamically injected radio-style option rows -->
+                                    </div>
+
+                                    <!-- Hidden Explanation Box (Revealed in Review Mode) -->
+                                    <div id="explanationBox" class="explanation-box d-none">
+                                        <div class="d-flex align-items-center gap-2 mb-2">
+                                            <i class="bi bi-lightbulb-fill text-warning fs-5"></i>
+                                            <h6 class="fw-bold mb-0 text-dark">Answer &amp; Worked Solution</h6>
+                                        </div>
+                                        <p class="mb-0 text-secondary small lh-base" id="explanationText"></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- JAMB Bottom Control Footer -->
+                            <div class="bg-light border-top p-2 p-sm-3 d-flex flex-wrap justify-content-between align-items-center gap-2 rounded-bottom">
+                                <div class="d-flex gap-2 flex-grow-1 flex-sm-grow-0">
+                                    <button type="button" id="prevBtn" class="btn btn-secondary fw-bold px-3 px-md-4 flex-fill flex-sm-grow-0">
+                                        <i class="bi bi-caret-left-fill me-1"></i> Prev <span class="kbd-hint ms-1 d-none d-sm-inline">P</span>
+                                    </button>
+                                    <button type="button" id="nextBtn" class="btn btn-success fw-bold px-3 px-md-4 flex-fill flex-sm-grow-0">
+                                        Next <i class="bi bi-caret-right-fill ms-1"></i> <span class="kbd-hint ms-1 d-none d-sm-inline">N</span>
+                                    </button>
+                                </div>
+
+                                <button type="button" id="clearChoiceBtn" class="btn btn-outline-secondary btn-sm fw-semibold w-100 w-sm-auto">
+                                    <i class="bi bi-eraser me-1"></i> Clear Choice
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT COLUMN: JAMB QUESTION PALETTE & SUBMIT -->
+                    <div class="col-lg-4">
+                        <div class="jamb-question-pane p-3 sticky-lg-top" style="top: 16px; z-index: 10;">
+                            <!-- SCORE CARD (Hidden until submitted) -->
+                            <div id="scoreCard" class="score-card mb-3 d-none">
+                                <div class="text-center border-bottom pb-2 mb-2">
+                                    <span class="badge bg-success text-white px-3 py-1 rounded-pill mb-1">
+                                        <i class="bi bi-check-circle-fill me-1"></i> UTME RESULT SLIP
+                                    </span>
+                                    <h5 class="fw-bold text-dark mb-0 mt-1" id="studentNameDisplay">Student Name</h5>
+                                    <small class="text-muted d-block" id="scoreSubjectTopic">Chemistry — Part One</small>
+                                </div>
+
+                                <div class="row text-center g-2 mb-2">
+                                    <div class="col-6">
+                                        <div class="p-2 bg-white rounded-3 border">
+                                            <small class="text-muted d-block fw-semibold">Raw Score</small>
+                                            <span class="fs-4 fw-extrabold text-success" id="actualScoreText">0/20</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-2 bg-white rounded-3 border">
+                                            <small class="text-muted d-block fw-semibold">Percentage</small>
+                                            <span class="fs-4 fw-extrabold text-dark" id="percentageText">0%</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-1">
+                                    <div class="d-flex justify-content-between small fw-semibold mb-1">
+                                        <span>Performance</span>
+                                        <span id="gradeRemarkText" class="text-success">Pending</span>
+                                    </div>
+                                    <div class="progress" style="height: 12px; border-radius: 50px;">
+                                        <div id="scoreProgressBar" class="progress-bar progress-bar-striped bg-success" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Palette Header -->
+                            <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                                <h6 class="fw-extrabold mb-0 text-dark text-uppercase">
+                                    <i class="bi bi-grid-3x3-gap-fill text-success me-1"></i> Question Palette
+                                </h6>
+                                <span class="badge bg-dark text-white" id="totalQuestionsBadge">1 - 20</span>
+                            </div>
+
+                            <!-- JAMB Palette Color Key -->
+                            <div id="quizLegend" class="d-flex flex-wrap gap-2 small text-muted mb-2 pb-2 border-bottom" style="font-size: 0.78rem;">
+                                <span><i class="bi bi-square-fill text-success me-1"></i>Attempted</span>
+                                <span><i class="bi bi-square border border-secondary me-1"></i>Unattempted</span>
+                                <span><i class="bi bi-square-fill text-warning me-1"></i>Current</span>
+                            </div>
+
+                            <div id="reviewLegend" class="d-none d-flex flex-wrap gap-2 small text-muted mb-2 pb-2 border-bottom" style="font-size: 0.78rem;">
+                                <span><i class="bi bi-square-fill text-success me-1"></i>Correct</span>
+                                <span><i class="bi bi-square-fill text-danger me-1"></i>Wrong</span>
+                                <span><i class="bi bi-square-fill text-warning me-1"></i>Viewing</span>
+                            </div>
+
+                            <!-- JAMB Question Grid -->
+                            <div id="navigatorGrid" class="jamb-nav-grid mb-3">
+                                <!-- Dynamically generated grid buttons -->
+                            </div>
+
+                            <!-- Prominent Submit Button -->
+                            <button type="button" id="submitQuizBtn" class="btn btn-danger btn-lg w-100 py-2 fw-bold shadow-sm">
+                                <i class="bi bi-check2-square me-1"></i> SUBMIT EXAM <span class="kbd-hint ms-1">S</span>
+                            </button>
+
+                            <!-- Retake Button (Visible only in Review Mode) -->
+                            <button type="button" id="retakeQuizBtn" class="btn btn-outline-success w-100 py-2 fw-bold mt-2 d-none">
+                                <i class="bi bi-arrow-clockwise me-1"></i>Retake Current Section
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- BUILT-IN JAMB UTME CALCULATOR MODAL -->
+    <div class="modal fade" id="jambCalcModal" tabindex="-1" aria-labelledby="jambCalcModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-3">
+                <div class="modal-header bg-success text-white py-2">
+                    <h6 class="modal-title fw-bold" id="jambCalcModalLabel"><i class="bi bi-calculator me-1"></i> UTME Calculator</h6>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-light p-3">
+                    <input type="text" id="calcScreen" class="form-control form-control-lg text-end fw-bold font-monospace mb-2 bg-white" value="0" readonly>
+                    <div class="row g-1">
+                        <div class="col-3"><button type="button" class="btn btn-danger w-100 fw-bold calc-key" data-val="C">C</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-secondary w-100 fw-bold calc-key" data-val="DEL">⌫</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-secondary w-100 fw-bold calc-key" data-val="SQRT">√</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="/">÷</button></div>
+
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="7">7</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="8">8</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="9">9</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="*">×</button></div>
+
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="4">4</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="5">5</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="6">6</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="-">−</button></div>
+
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="1">1</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="2">2</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="3">3</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-warning w-100 fw-bold calc-key" data-val="+">+</button></div>
+
+                        <div class="col-6"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val="0">0</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-white border bg-white w-100 fw-bold calc-key" data-val=".">.</button></div>
+                        <div class="col-3"><button type="button" class="btn btn-success w-100 fw-bold calc-key" data-val="=">=</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-top py-3 mt-auto">
+        <div class="container text-center text-muted small">
+            &copy; 2026 <strong>THE SCIENCE SQUARE TUTORIALS</strong> (08137450840). All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- SUBMISSION CONFIRMATION & STUDENT DETAILS MODAL -->
+    <div class="modal fade" id="submitConfirmModal" tabindex="-1" aria-labelledby="submitConfirmModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-danger text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="submitConfirmModalLabel">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>Confirm Quiz Submission
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="alert alert-warning border-warning d-flex align-items-center gap-2 mb-3" role="alert">
+                        <i class="bi bi-info-circle-fill fs-5"></i>
+                        <div id="confirmProgressMessage" class="fw-semibold">
+                            Are you sure? You have answered 0/20 questions.
+                        </div>
+                    </div>
+
+                    <div class="p-3 bg-light rounded-3 border">
+                        <div class="small text-muted fw-semibold">Candidate Name</div>
+                        <div class="fw-bold text-dark fs-6" id="confirmCandidateNameDisplay">Candidate</div>
+                        <hr class="my-2">
+                        <div class="row g-2 small">
+                            <div class="col-sm-5">
+                                <span class="text-muted d-block">Subject</span>
+                                <span class="fw-semibold text-dark" id="confirmSubjectDisplay">Use of English</span>
+                            </div>
+                            <div class="col-sm-7">
+                                <span class="text-muted d-block">Selected Section</span>
+                                <span class="fw-semibold text-dark" id="confirmTopicDisplay">Set 1: Urban Flooding &amp; Medicine Cloze</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light rounded-bottom-4">
+                    <button type="button" class="btn btn-secondary px-4 fw-semibold" data-bs-dismiss="modal">Return to Quiz</button>
+                    <button type="button" id="confirmFinalSubmitBtn" class="btn btn-danger px-4 fw-bold">
+                        Yes, Submit &amp; View Result
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- PROGRESS HISTORY MODAL -->
+    <div class="modal fade" id="progressHistoryModal" tabindex="-1" aria-labelledby="progressHistoryModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 shadow-lg rounded-4">
+                <div class="modal-header bg-dark text-white rounded-top-4">
+                    <h5 class="modal-title fw-bold" id="progressHistoryModalLabel">
+                        <i class="bi bi-trophy-fill text-warning me-2"></i>Saved Quiz Attempts &amp; Topic Mastery
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div id="topicMasterySummary" class="mb-4">
+                        <!-- Per-topic best scores injected here -->
+                    </div>
+                    <h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Recent Attempt Log (Stored on This Device)</h6>
+                    <div id="attemptHistoryList">
+                        <!-- Attempt history table/cards injected here -->
+                    </div>
+                </div>
+                <div class="modal-footer bg-light rounded-bottom-4 d-flex justify-content-between">
+                    <button type="button" id="clearHistoryBtn" class="btn btn-outline-danger btn-sm fw-semibold">
+                        <i class="bi bi-trash3 me-1"></i>Clear Saved History
+                    </button>
+                    <button type="button" class="btn btn-secondary px-4 fw-semibold" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modular Boilerplate & Multi-Topic Quiz Application Logic -->
+    <script>
+        /**
+         * ============================================================================
+         * BOILERPLATE CONFIGURATION (Biology — Part 2A & 2B: Q56–Q130, Q155–Q200)
+         * ============================================================================
+         */
+        const QUIZ_CONFIG = {
+            appId: "science_square_biology_part2_3_q56_250_v1",
+            institutionName: "THE SCIENCE SQUARE TUTORIALS",
+            contactPhone: "08137450840",
+            subjectTitle: "BIOLOGY — PART 2 & 3: FORM, FUNCTIONS & ECOLOGY",
+            subjectShort: "Biology (Parts 2 & 3)",
+            sectionSelectorHeading: "Part 2 & 3: Form, Functions & Ecology (171 Questions)",
+            defaultRandomCount: 20,
+            shuffleOptionsInRandomMode: true,
+            jambTotalQuestions: 180,
+            jambTotalMinutes: 120 // 120 mins / 180 Qs = 40 seconds per question
+        };
+
+        // Complete Biology Part 2 Question Bank (Q56–Q130 & Q155–Q200)
+        const subjectTopics = [
+            {
+                id: "topic4InternalStructure",
+                shortTitle: "Topic 4: Internal Structure (Q56–Q70)",
+                title: "Topic 4: Internal Structure of a Flowering Plant & a Mammal (Q56 – Q70)",
+                subtitle: "Plant vascular tissues, root/stem anatomy, leaf mesophyll, mammalian skin, thoracic organs, and gut lining.",
+                badgeClass: "bg-primary",
+                icon: "bi-diagram-3-fill",
+                notes: [
+                    {
+                        title: "Flowering Plant Anatomy",
+                        icon: "bi-flower1",
+                        colorClass: "bg-primary-subtle text-primary",
+                        points: [
+                            "<strong>Transport &amp; Support:</strong> <strong>Xylem</strong> carries water/minerals upward; <strong>collenchyma</strong> supports young dicot stems; <strong>vascular &amp; cork cambium</strong> drive secondary growth.",
+                            "<strong>Root, Stem &amp; Leaf:</strong> Dicot roots have star-shaped xylem &amp; Casparian strip in the <strong>endodermis</strong>; monocot stems have scattered vascular bundles; photosynthesis peaks in the <strong>palisade mesophyll</strong>."
+                        ]
+                    },
+                    {
+                        title: "Mammalian Internal Structure",
+                        icon: "bi-heart-pulse-fill",
+                        colorClass: "bg-danger-subtle text-danger",
+                        points: [
+                            "<strong>Skin &amp; Protection:</strong> <strong>Sebaceous glands</strong> secrete oil (sebum); <strong>melanin</strong> in the Malpighian layer protects against UV radiation.",
+                            "<strong>Cavities &amp; Organs:</strong> The <strong>diaphragm</strong> separates thorax (heart, lungs) from abdomen; <strong>epiglottis</strong> guards the trachea; <strong>villi</strong> line the small intestine."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "56. Which of the following tissues in a flowering plant is responsible for the upward transport of water and mineral salts?", options: ["Phloem", "Xylem", "Cambium", "Parenchyma"], answer: 1, explanation: "Xylem vessels and tracheids conduct water and dissolved mineral salts upward from roots to leaves." },
+                    { q: "57. In the transverse section of a dicotyledonous root, the xylem is characteristically", options: ["scattered throughout the cortex", "star-shaped (radiate) at the centre", "arranged in a ring around a large pith", "located outside the pericycle"], answer: 1, explanation: "In dicot roots, the xylem forms a central star-shaped (radiate) core with phloem tucked between its arms." },
+                    { q: "58. The vascular bundles in a monocotyledonous stem are", options: ["arranged in a single concentric ring", "scattered throughout the ground tissue", "restricted to the central pith", "separated by a continuous vascular cambium"], answer: 1, explanation: "Monocot stems lack a ring arrangement and instead have closed vascular bundles scattered across the ground tissue." },
+                    { q: "59. Which of the following tissues provides mechanical support and flexibility in young growing dicotyledonous stems?", options: ["Sclerenchyma", "Collenchyma", "Xylem vessels", "Sieve tubes"], answer: 1, explanation: "Collenchyma has unevenly thickened cellulose walls that give flexible mechanical support to young stems." },
+                    { q: "60. Secondary growth (increase in girth) in dicotyledonous stems is brought about by the activity of the", options: ["apical meristem", "vascular cambium and cork cambium", "endodermis and pericycle", "palisade mesophyll"], answer: 1, explanation: "Lateral meristems—the vascular cambium and cork cambium—produce secondary tissues that increase stem girth." },
+                    { q: "61. The layer of cells in a root that regulates the movement of water into the vascular cylinder via the Casparian strip is the", options: ["epidermis", "cortex", "endodermis", "piliferous layer"], answer: 2, explanation: "The endodermis contains the waxy Casparian strip, which forces water to pass selectively through cell membranes." },
+                    { q: "62. In a dorsiventral dicotyledonous leaf, photosynthesis occurs most actively in the", options: ["upper epidermis", "palisade mesophyll", "spongy mesophyll", "lower epidermis"], answer: 1, explanation: "Palisade mesophyll cells are densely packed with chloroplasts near the upper surface to maximize light absorption." },
+                    { q: "63. Stomatal opening and closing in flowering plants is controlled by changes in the turgidity of", options: ["epidermal cells", "guard cells", "companion cells", "subsidiary cells"], answer: 1, explanation: "When guard cells become turgid they bow outward to open the stoma; when flaccid they close it." },
+                    { q: "64. Which of the following structures in the mammalian skin produces an oily secretion that keeps the hair and epidermis waterproof?", options: ["Sweat gland", "Sebaceous gland", "Hair follicle", "Malpighian layer"], answer: 1, explanation: "Sebaceous glands secrete oily sebum to lubricate and waterproof hair and skin." },
+                    { q: "65. The muscular dome-shaped sheet that separates the thoracic cavity from the abdominal cavity in mammals is the", options: ["pleura", "pericardium", "diaphragm", "peritoneum"], answer: 2, explanation: "The diaphragm divides the thoracic and abdominal cavities and plays a major role in breathing." },
+                    { q: "66. Which of the following mammalian organs is located inside the thoracic cavity?", options: ["Liver", "Pancreas", "Heart", "Spleen"], answer: 2, explanation: "The heart (along with the lungs) resides within the thoracic cavity above the diaphragm." },
+                    { q: "67. The inner lining of the mammalian small intestine is folded into numerous finger-like projections called", options: ["alveoli", "villi", "nephrons", "glomeruli"], answer: 1, explanation: "Villi greatly increase the surface area of the small intestine for absorption of digested food." },
+                    { q: "68. Which tissue lines the inner surface of blood vessels and body cavities in mammals?", options: ["Connective tissue", "Epithelial tissue", "Muscular tissue", "Nervous tissue"], answer: 1, explanation: "Epithelial tissue forms protective linings covering organs, blood vessels (endothelium), and body cavities." },
+                    { q: "69. The pigment in the Malpighian layer of the mammalian skin that protects against ultraviolet radiation is", options: ["keratin", "melanin", "sebum", "haemoglobin"], answer: 1, explanation: "Melanin absorbs harmful UV radiation from sunlight, protecting deeper skin cells." },
+                    { q: "70. Which of the following structures prevents food from entering the trachea during swallowing in mammals?", options: ["Glottis", "Epiglottis", "Larynx", "Pharynx"], answer: 1, explanation: "The epiglottis folds over the glottis during swallowing to direct food down the oesophagus." }
+                ]
+            },
+            {
+                id: "topic5Nutrition",
+                shortTitle: "Topic 5: Nutrition (Q71–Q92)",
+                title: "Topic 5: Nutrition (Q71 – Q92)",
+                subtitle: "Photosynthesis, mineral nutrition, modes of feeding, human digestion, food tests, vitamins, and deficiency diseases.",
+                badgeClass: "bg-success",
+                icon: "bi-apple",
+                notes: [
+                    {
+                        title: "Plant Nutrition & Photosynthesis",
+                        icon: "bi-sun-fill",
+                        colorClass: "bg-success-subtle text-success",
+                        points: [
+                            "<strong>Stages:</strong> Light-dependent photolysis occurs in the <strong>grana</strong>; the dark reaction (Calvin cycle) occurs in the <strong>stroma</strong>.",
+                            "<strong>Minerals:</strong> <strong>Magnesium</strong> is required for chlorophyll; <strong>nitrogen</strong> deficiency causes stunted growth and chlorosis; carnivorous plants trap insects for nitrates."
+                        ]
+                    },
+                    {
+                        title: "Human Digestion & Food Tests",
+                        icon: "bi-droplet-half",
+                        colorClass: "bg-warning-subtle text-warning-emphasis",
+                        points: [
+                            "<strong>Enzymes &amp; Bile:</strong> Salivary amylase digests cooked starch; stomach HCl activates pepsin; <strong>bile</strong> emulsifies fats; <strong>trypsin</strong> digests proteins in alkaline medium.",
+                            "<strong>Food Tests &amp; Health:</strong> <strong>Benedict's/Fehling's</strong> tests reducing sugars; <strong>Biuret</strong> turns purple for protein; <strong>Vitamin K</strong> aids clotting; lack of <strong>Vitamin D</strong> causes rickets; lack of protein causes <strong>kwashiorkor</strong>."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "71. Organisms that synthesize their own organic food from simple inorganic substances using light energy are called", options: ["chemoautotrophs", "photoautotrophs", "saprophytes", "holozoic heterotrophs"], answer: 1, explanation: "Photoautotrophs (e.g., green plants) capture light energy to produce organic food via photosynthesis." },
+                    { q: "72. Which of the following equations correctly summarizes the process of photosynthesis?", options: ["\\(6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2\\)", "\\(\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\rightarrow 6\\text{CO}_2 + 6\\text{H}_2\\text{O}\\)", "\\(6\\text{CO}_2 + 12\\text{O}_2 \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{H}_2\\text{O}\\)", "\\(\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{CO}_2\\)"], answer: 0, explanation: "Photosynthesis combines carbon dioxide and water using light energy to yield glucose and oxygen." },
+                    { q: "73. During the light-dependent stage of photosynthesis, water molecules are split into hydrogen ions, electrons, and oxygen in a process called", options: ["phosphorylation", "photolysis", "carboxylation", "reduction"], answer: 1, explanation: "Photolysis uses light energy to split water molecules into H⁺, electrons, and O₂ gas." },
+                    { q: "74. The dark reaction (Calvin cycle) of photosynthesis takes place in the", options: ["grana of the chloroplast", "stroma of the chloroplast", "cristae of the mitochondrion", "cytoplasm of the epidermal cell"], answer: 1, explanation: "Light reactions occur in the grana/thylakoids, while the Calvin cycle occurs in the chloroplast stroma." },
+                    { q: "75. Which of the following mineral elements is essential for the formation of chlorophyll in green plants?", options: ["Calcium", "Magnesium", "Potassium", "Phosphorus"], answer: 1, explanation: "Magnesium is the central atom in the chlorophyll molecule." },
+                    { q: "76. Stunted growth and yellowing of older leaves (chlorosis) in plants are classic deficiency symptoms of", options: ["nitrogen", "boron", "zinc", "copper"], answer: 0, explanation: "Nitrogen is essential for proteins and chlorophyll; its deficiency causes stunted growth and chlorosis." },
+                    { q: "77. Carnivorous plants such as Drosera (sundew) and Nepenthes (pitcher plant) trap insects primarily to obtain", options: ["carbohydrates", "nitrates/nitrogenous compounds", "water", "carbon dioxide"], answer: 1, explanation: "These plants grow in nitrogen-poor soils and digest insects to supplement nitrogenous compounds." },
+                    { q: "78. Which of the following organisms exhibits a saprophytic mode of nutrition?", options: ["Plasmodium", "Rhizopus", "Tapeworm", "Dodder (Cuscuta)"], answer: 1, explanation: "Rhizopus (bread mould) secretes enzymes onto dead organic matter and absorbs the digested nutrients." },
+                    { q: "79. The relationship between Rhizobium bacteria and the root nodules of leguminous plants is an example of", options: ["parasitism", "commensalism", "mutualism", "epiphytism"], answer: 2, explanation: "Both partners benefit: bacteria fix nitrogen for the plant, while the plant supplies carbohydrates and shelter." },
+                    { q: "80. Which of the following food substances is broken down by salivary amylase (ptyalin) in the human mouth?", options: ["Proteins", "Cooked starch", "Emulsified fats", "Cellulose"], answer: 1, explanation: "Salivary amylase hydrolyses cooked starch into maltose." },
+                    { q: "81. The main function of hydrochloric acid secreted in the mammalian stomach is to", options: ["emulsify fats", "provide an acidic medium for pepsin and kill ingested bacteria", "convert maltose to glucose", "neutralize chyme from the duodenum"], answer: 1, explanation: "Gastric HCl creates the optimal acidic pH for pepsin and destroys swallowed microbes." },
+                    { q: "82. Bile is produced by the liver and stored in the gall bladder; its primary role in digestion is to", options: ["digest proteins into peptides", "emulsify fats into tiny droplets", "hydrolyse sucrose into glucose and fructose", "activate trypsinogen"], answer: 1, explanation: "Bile salts physically break large fat globules into tiny droplets (emulsification) for lipase action." },
+                    { q: "83. Which of the following enzymes is found in pancreatic juice and acts on proteins in an alkaline medium?", options: ["Pepsin", "Rennin", "Trypsin", "Erepsin"], answer: 2, explanation: "Trypsin is secreted in pancreatic juice (as trypsinogen) and digests proteins in the alkaline duodenum." },
+                    { q: "84. The end products of the complete digestion of proteins, carbohydrates, and fats are respectively", options: ["glycerol, glucose, and amino acids", "amino acids, simple sugars, and fatty acids + glycerol", "peptides, maltose, and fatty acids", "amino acids, starch, and glycerol"], answer: 1, explanation: "Proteins → amino acids; carbohydrates → simple sugars; fats → fatty acids and glycerol." },
+                    { q: "85. Fatty acids and glycerol are absorbed into the lacteals of the villi, whereas glucose and amino acids are absorbed into the", options: ["lymph vessels", "blood capillaries", "hepatic duct", "bile duct"], answer: 1, explanation: "Glucose and amino acids enter the blood capillaries of the villi and travel via the hepatic portal vein." },
+                    { q: "86. Which of the following reagents is used to test for the presence of reducing sugars in a food sample?", options: ["Biuret reagent", "Millon's reagent", "Benedict's or Fehling's solution", "Sudan III solution"], answer: 2, explanation: "Heating reducing sugars with Benedict's or Fehling's solution produces a brick-red precipitate." },
+                    { q: "87. A food sample mixed with dilute sodium hydroxide and a few drops of 1% copper(II) sulphate turns purple/violet; this confirms the presence of", options: ["starch", "protein", "reducing sugar", "lipid"], answer: 1, explanation: "This is the Biuret test; a purple/violet colour confirms the presence of peptide bonds in protein." },
+                    { q: "88. Which of the following vitamins is fat-soluble and essential for blood clotting?", options: ["Vitamin B1", "Vitamin C", "Vitamin K", "Vitamin B12"], answer: 2, explanation: "Vitamin K is a fat-soluble vitamin necessary for synthesizing blood-clotting factors." },
+                    { q: "89. Deficiency of Vitamin D in children leads to a bone-deforming disease known as", options: ["scurvy", "rickets", "beriberi", "pellagra"], answer: 1, explanation: "Vitamin D deficiency impairs calcium absorption, causing weak, deformed bones (rickets)." },
+                    { q: "90. Which of the following minerals is required for the formation of haemoglobin in red blood cells?", options: ["Iodine", "Calcium", "Iron", "Sodium"], answer: 2, explanation: "Iron is a core component of haemoglobin, enabling oxygen transport in erythrocytes." },
+                    { q: "91. The dental formula of an adult human is", options: ["\\(i \\frac{2}{2}, c \\frac{1}{1}, pm \\frac{2}{2}, m \\frac{3}{3}\\)", "\\(i \\frac{3}{3}, c \\frac{1}{1}, pm \\frac{4}{4}, m \\frac{2}{3}\\)", "\\(i \\frac{0}{3}, c \\frac{0}{1}, pm \\frac{3}{3}, m \\frac{3}{3}\\)", "\\(i \\frac{2}{2}, c \\frac{0}{0}, pm \\frac{3}{3}, m \\frac{3}{3}\\)"], answer: 0, explanation: "Each half-jaw of an adult human has 2 incisors, 1 canine, 2 premolars, and 3 molars (32 teeth total)." },
+                    { q: "92. Kwashiorkor in young children is caused primarily by a severe dietary deficiency of", options: ["carbohydrates", "proteins", "lipids", "roughage"], answer: 1, explanation: "Kwashiorkor is a protein-deficiency malnutrition condition characterized by oedema and stunted growth." }
+                ]
+            },
+            {
+                id: "topic6Transport",
+                shortTitle: "Topic 6: Transport (Q93–Q110)",
+                title: "Topic 6: Transport (Q93 – Q110)",
+                subtitle: "Translocation, transpiration, potometer, blood cells, clotting, heart chambers, valves, and circulation.",
+                badgeClass: "bg-info text-dark",
+                icon: "bi-heart-pulse",
+                notes: [
+                    {
+                        title: "Plant Transport",
+                        icon: "bi-droplet-fill",
+                        colorClass: "bg-info-subtle text-info-emphasis",
+                        points: [
+                            "<strong>Pathways:</strong> <strong>Phloem</strong> translocates sucrose; <strong>xylem</strong> carries water via <strong>transpiration pull and cohesion-tension</strong>.",
+                            "<strong>Transpiration:</strong> Measured with a <strong>potometer</strong>; fastest at high temperature, low humidity, and strong wind."
+                        ]
+                    },
+                    {
+                        title: "Animal Circulatory System",
+                        icon: "bi-heart-fill",
+                        colorClass: "bg-danger-subtle text-danger",
+                        points: [
+                            "<strong>Blood:</strong> Enucleated <strong>erythrocytes</strong> carry O₂; <strong>platelets</strong> initiate clotting; <strong>thrombin</strong> converts fibrinogen to fibrin.",
+                            "<strong>Heart &amp; Vessels:</strong> <strong>Left ventricle</strong> has the thickest wall; <strong>bicuspid valve</strong> guards left AV opening; <strong>pulmonary vein</strong> returns oxygenated blood; <strong>coronary artery</strong> feeds heart muscle."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "93. Large multicellular organisms require a specialized transport system primarily because", options: ["their cells do not require oxygen", "their surface-area-to-volume ratio is too small for diffusion alone", "they lack an excretory system", "their metabolic rate is extremely low"], answer: 1, explanation: "As body size increases, surface-area-to-volume ratio drops, making simple diffusion too slow." },
+                    { q: "94. Which of the following is the liquid medium of transport in flowering plants?", options: ["Blood", "Haemolymph", "Cell sap", "Lymph"], answer: 2, explanation: "Cell sap (and xylem/phloem sap) serves as the liquid transport medium in flowering plants." },
+                    { q: "95. Translocation of manufactured organic food (mainly sucrose) in flowering plants occurs through the", options: ["xylem vessels", "phloem sieve tubes", "cortex parenchyma", "root hairs"], answer: 1, explanation: "Phloem sieve tubes translocate dissolved organic nutrients such as sucrose throughout the plant." },
+                    { q: "96. The loss of water vapour from the aerial parts of a plant through the stomata is known as", options: ["guttation", "transpiration", "translocation", "plasmolysis"], answer: 1, explanation: "Transpiration is the evaporation and diffusion of water vapour from leaves through stomata." },
+                    { q: "97. Which of the following environmental conditions will cause the highest rate of transpiration in a leafy shoot?", options: ["High humidity and low temperature", "High temperature, low humidity, and strong wind", "Darkness and still air", "High soil salinity and low light intensity"], answer: 1, explanation: "Warmth, dry air, and wind steepen the water-vapour concentration gradient, speeding transpiration." },
+                    { q: "98. The instrument used to measure the rate of water uptake by a cut leafy shoot is the", options: ["photometer", "potometer", "hygrometer", "anemometer"], answer: 1, explanation: "A potometer measures the rate of water uptake, which approximates the transpiration rate." },
+                    { q: "99. The upward movement of water from the roots to the leaves of tall trees is explained mainly by the", options: ["root pressure theory alone", "transpiration pull and cohesion-tension theory", "active transport in dead xylem vessels", "osmotic gradient in the pith"], answer: 1, explanation: "Evaporation from leaves creates a tension pull transmitted down continuous cohesive water columns in xylem." },
+                    { q: "100. Which of the following components of mammalian blood is responsible for transporting oxygen?", options: ["Leucocytes", "Thrombocytes", "Erythrocytes", "Plasma proteins"], answer: 2, explanation: "Erythrocytes (red blood cells) contain haemoglobin, which binds and transports oxygen." },
+                    { q: "101. Mature mammalian red blood cells lack a nucleus in order to", options: ["divide rapidly in the bloodstream", "provide more space for haemoglobin to carry oxygen", "engulf invading bacteria", "produce antibodies"], answer: 1, explanation: "Losing the nucleus creates a biconcave shape packed with maximum haemoglobin for oxygen transport." },
+                    { q: "102. Which blood component initiates the blood clotting cascade when a blood vessel is injured?", options: ["Erythrocytes", "Lymphocytes", "Platelets (thrombocytes)", "Monocytes"], answer: 2, explanation: "Damaged platelets release thromboplastin to trigger the blood clotting cascade." },
+                    { q: "103. In the blood clotting mechanism, the soluble plasma protein fibrinogen is converted into insoluble fibrin by the enzyme", options: ["prothrombin", "thrombin", "thromboplastin", "heparin"], answer: 1, explanation: "Thrombin catalyses the conversion of soluble fibrinogen into an insoluble fibrin mesh." },
+                    { q: "104. Which of the following is a structural difference between an artery and a vein?", options: ["Arteries have thin walls and wide lumens", "Arteries have thick elastic muscular walls and lack valves (except semilunar valves)", "Veins carry blood away from the heart under high pressure", "Veins have thicker muscular layers than arteries"], answer: 1, explanation: "Arteries withstand high pressure with thick elastic muscular walls and do not have internal valves along their length." },
+                    { q: "105. The blood vessel that carries oxygenated blood from the lungs back to the left atrium of the heart is the", options: ["pulmonary artery", "pulmonary vein", "vena cava", "aorta"], answer: 1, explanation: "The pulmonary vein is the only vein carrying oxygenated blood—from the lungs to the left atrium." },
+                    { q: "106. Which chamber of the mammalian heart has the thickest muscular wall because it pumps blood to the entire body?", options: ["Right atrium", "Left atrium", "Right ventricle", "Left ventricle"], answer: 3, explanation: "The left ventricle generates high pressure to pump oxygenated blood through the aorta to the whole body." },
+                    { q: "107. The bicuspid (mitral) valve prevents the backflow of blood from the", options: ["right ventricle into the right atrium", "left ventricle into the left atrium", "aorta into the left ventricle", "pulmonary artery into the right ventricle"], answer: 1, explanation: "Located between the left atrium and left ventricle, the bicuspid valve stops backflow into the left atrium." },
+                    { q: "108. Insects possess an open circulatory system in which the circulating fluid is called", options: ["blood plasma", "haemolymph", "interstitial fluid", "serum"], answer: 1, explanation: "In open circulatory systems of arthropods, haemolymph bathes organs directly in the haemocoel." },
+                    { q: "109. Which blood vessel supplies oxygenated blood directly to the heart muscle itself?", options: ["Carotid artery", "Coronary artery", "Hepatic artery", "Renal artery"], answer: 1, explanation: "Coronary arteries branch off the aorta to nourish the cardiac muscle." },
+                    { q: "110. The hepatic portal vein transports digested nutrients directly from the small intestine to the", options: ["heart", "kidneys", "liver", "lungs"], answer: 2, explanation: "The hepatic portal vein carries nutrient-rich blood from the gut directly to the liver for processing." }
+                ]
+            },
+            {
+                id: "topic7Respiration",
+                shortTitle: "Topic 7: Respiration (Q111–Q124)",
+                title: "Topic 7: Respiration (Q111 – Q124)",
+                subtitle: "Aerobic & anaerobic respiration, glycolysis, ATP yield, respiratory surfaces, gills, tracheae, lungs, and lenticels.",
+                badgeClass: "bg-warning text-dark",
+                icon: "bi-wind",
+                notes: [
+                    {
+                        title: "Cellular Respiration",
+                        icon: "bi-lightning-charge-fill",
+                        colorClass: "bg-warning-subtle text-warning-emphasis",
+                        points: [
+                            "<strong>Aerobic vs. Anaerobic:</strong> <strong>Glycolysis</strong> occurs in the cytoplasm; complete aerobic respiration yields <strong>38 ATP</strong> vs. <strong>2 ATP</strong> anaerobically.",
+                            "<strong>Products:</strong> Yeast fermentation produces <strong>ethanol + CO₂</strong>; overworked mammalian muscles produce <strong>lactic acid</strong>."
+                        ]
+                    },
+                    {
+                        title: "Gas Exchange Organs",
+                        icon: "bi-lungs-fill",
+                        colorClass: "bg-success-subtle text-success",
+                        points: [
+                            "<strong>Structures:</strong> Insects use <strong>tracheae</strong>; earthworms use moist skin; fish use counter-current gills; mammals use <strong>alveoli</strong>; woody stems use <strong>lenticels</strong>.",
+                            "<strong>Inhalation:</strong> External intercostal muscles contract and pull ribs upward/outward; amphibians use buccal pumping because they lack ribs and a diaphragm."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "111. Cellular respiration is best defined as the process by which", options: ["oxygen is inhaled into the lungs", "glucose is oxidized within living cells to release energy (ATP)", "carbon dioxide is expelled from the body", "haemoglobin binds to oxygen"], answer: 1, explanation: "Cellular respiration is the intracellular oxidation of glucose to release usable energy (ATP)." },
+                    { q: "112. Which of the following is the correct equation for anaerobic respiration (alcoholic fermentation) in yeast?", options: ["\\(\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 2\\text{C}_2\\text{H}_5\\text{OH} + 2\\text{CO}_2 + \\text{Energy}\\)", "\\(\\text{C}_6\\text{H}_{12}\\text{O}_6 \\rightarrow 2\\text{C}_3\\text{H}_6\\text{O}_3 + \\text{Energy}\\)", "\\(\\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2 \\rightarrow 6\\text{CO}_2 + 6\\text{H}_2\\text{O} + \\text{Energy}\\)", "\\(2\\text{C}_2\\text{H}_5\\text{OH} + \\text{O}_2 \\rightarrow 2\\text{CH}_3\\text{COOH} + \\text{H}_2\\text{O}\\)"], answer: 0, explanation: "Yeast ferments glucose anaerobically into ethanol, carbon dioxide, and a small amount of energy." },
+                    { q: "113. During strenuous exercise in mammals, anaerobic respiration in skeletal muscles produces", options: ["ethanol", "lactic acid", "pyruvic acid", "carbonic acid"], answer: 1, explanation: "When oxygen supply lags behind demand, mammalian muscle cells convert pyruvate to lactic acid." },
+                    { q: "114. Glycolysis, the first stage of both aerobic and anaerobic respiration, occurs in the", options: ["mitochondrial matrix", "cytoplasm", "cristae", "nucleus"], answer: 1, explanation: "Glycolysis takes place in the cytoplasm (cytosol) and does not require oxygen." },
+                    { q: "115. How many ATP molecules are produced from the complete aerobic oxidation of one molecule of glucose compared to anaerobic respiration?", options: ["2 ATP vs 38 ATP", "38 ATP vs 2 ATP", "18 ATP vs 4 ATP", "36 ATP vs 12 ATP"], answer: 1, explanation: "Complete aerobic respiration yields about 38 ATP per glucose, compared to just 2 ATP in anaerobic respiration." },
+                    { q: "116. Which of the following is NOT a characteristic feature of an efficient respiratory surface?", options: ["Large surface area", "Thin, permeable membrane", "Dry, thick keratinized surface", "Rich supply of blood capillaries"], answer: 2, explanation: "Respiratory surfaces must be moist and thin for rapid gas diffusion—not dry and thick." },
+                    { q: "117. Gaseous exchange in adult insects takes place through a network of air tubes called", options: ["book lungs", "tracheae and tracheoles", "gill filaments", "alveoli"], answer: 1, explanation: "Insects breathe through spiracles leading into branching tracheae and tracheoles." },
+                    { q: "118. In bony fishes such as Tilapia, counter-current flow between water and blood in the gills ensures", options: ["rapid cooling of the fish", "maximum diffusion of oxygen into the blood across the entire gill lamella", "prevention of water entry into the mouth", "excretion of solid uric acid"], answer: 1, explanation: "Opposite flow directions maintain a favourable oxygen gradient along the full length of the gill lamella." },
+                    { q: "119. Which of the following structures serves as the respiratory organ in an earthworm (Lumbricus)?", options: ["Nephridia", "Moist vascularized skin (cuticle)", "Malpighian tubules", "Spiracles"], answer: 1, explanation: "Earthworms exchange gases directly across their moist, richly vascularized skin." },
+                    { q: "120. During inspiration (inhalation) in mammals, the", options: ["diaphragm relaxes and domes upward", "external intercostal muscles contract, pulling the ribcage upward and outward", "thoracic volume decreases", "air pressure inside the lungs becomes higher than atmospheric pressure"], answer: 1, explanation: "External intercostal muscles contract to lift the ribs upward and outward while the diaphragm flattens." },
+                    { q: "121. Gaseous exchange in the woody stems of mature dicotyledonous plants occurs through small openings called", options: ["stomata", "lenticels", "hydathodes", "root hairs"], answer: 1, explanation: "Lenticels are porous openings in woody bark that allow gas exchange." },
+                    { q: "122. Which of the following structures in the mammalian lung is the actual site of gaseous exchange?", options: ["Bronchus", "Bronchiole", "Alveolus", "Trachea"], answer: 2, explanation: "Alveoli are thin-walled air sacs surrounded by capillaries where O₂ and CO₂ diffuse." },
+                    { q: "123. When exhaled air is bubbled through clear limewater (calcium hydroxide solution), the limewater turns milky due to the presence of", options: ["oxygen", "carbon dioxide", "nitrogen", "water vapour"], answer: 1, explanation: "Carbon dioxide reacts with calcium hydroxide to form insoluble white calcium carbonate." },
+                    { q: "124. In amphibians like the toad, buccal pumping is used to force air into the lungs because amphibians lack", options: ["nostrils", "a diaphragm and ribs", "a glottis", "moist skin"], answer: 1, explanation: "Lacking a diaphragm and ribs, toads swallow/pump air from the buccal cavity into the lungs." }
+                ]
+            },
+            {
+                id: "topic8Excretion",
+                shortTitle: "Topic 8: Excretion (Q125–Q130)",
+                title: "Topic 8: Excretion (Q125 – Q130)",
+                subtitle: "Metabolic waste removal, excretory organs across phyla, uric acid, nephron ultrafiltration, and reabsorption.",
+                badgeClass: "bg-danger",
+                icon: "bi-droplet",
+                notes: [
+                    {
+                        title: "Excretory Organs & Wastes",
+                        icon: "bi-funnel-fill",
+                        colorClass: "bg-danger-subtle text-danger",
+                        points: [
+                            "<strong>Definition:</strong> Excretion removes <strong>metabolic waste products</strong> (distinct from egestion of undigested food).",
+                            "<strong>Matchings:</strong> Flatworm (<em>Planaria</em>) &rarr; <strong>flame cells</strong>; Insects &rarr; Malpighian tubules excreting insoluble <strong>uric acid</strong>."
+                        ]
+                    },
+                    {
+                        title: "The Mammalian Nephron",
+                        icon: "bi-filter-circle-fill",
+                        colorClass: "bg-primary-subtle text-primary",
+                        points: [
+                            "<strong>Functional Unit:</strong> The <strong>nephron</strong>.",
+                            "<strong>Processes:</strong> <strong>Ultrafiltration</strong> occurs between the glomerulus and Bowman's capsule; <strong>glucose</strong> is completely reabsorbed in the proximal convoluted tubule."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "125. Excretion is defined as the removal of", options: ["undigested food materials from the anus", "metabolic waste products from the body of an organism", "excess water through sweating only", "digestive enzymes into the gut"], answer: 1, explanation: "Excretion eliminates waste products formed by cellular metabolism (e.g., urea, CO₂)." },
+                    { q: "126. Which of the following pairs correctly matches an organism with its excretory structure?", options: ["Earthworm — Malpighian tubules", "Cockroach — Nephridia", "Flatworm (Planaria) — Flame cells", "Amoeba — Kidney"], answer: 2, explanation: "Flatworms (Platyhelminthes) use flame cells (protonephridia) for excretion and osmoregulation." },
+                    { q: "127. Insects excrete their nitrogenous waste primarily in the form of insoluble crystals of", options: ["ammonia", "urea", "uric acid", "creatinine"], answer: 2, explanation: "Excreting dry uric acid crystals helps terrestrial insects conserve water." },
+                    { q: "128. The functional unit of the mammalian kidney is the", options: ["neuron", "nephron", "alveolus", "villus"], answer: 1, explanation: "Each kidney contains roughly a million nephrons that filter blood and form urine." },
+                    { q: "129. Ultrafiltration in the mammalian nephron occurs between the", options: ["loop of Henle and collecting duct", "glomerulus and Bowman's capsule", "proximal convoluted tubule and renal vein", "distal convoluted tubule and ureter"], answer: 1, explanation: "High hydrostatic pressure in the glomerulus forces water and small solutes into Bowman's capsule." },
+                    { q: "130. Which of the following substances is normally completely reabsorbed in the proximal convoluted tubule of a healthy mammal?", options: ["Urea", "Glucose", "Uric acid", "Excess sodium ions"], answer: 1, explanation: "In healthy mammals, 100% of filtered glucose is actively reabsorbed in the proximal convoluted tubule." }
+                ]
+            },
+            {
+                id: "topic10Reproduction",
+                shortTitle: "Topic 10: Reproduction (Q155–Q170)",
+                title: "Topic 10: Reproduction in Plants & Animals (Q155 – Q170)",
+                subtitle: "Pollination, double fertilization, seed dispersal, metamorphosis, mammalian gametes, hormones, and embryonic membranes.",
+                badgeClass: "bg-success",
+                icon: "bi-egg-fill",
+                notes: [
+                    {
+                        title: "Plant Reproduction & Dispersal",
+                        icon: "bi-flower2",
+                        colorClass: "bg-success-subtle text-success",
+                        points: [
+                            "<strong>Pollination &amp; Fertilization:</strong> Wind-pollinated flowers have <strong>feathery stigmas</strong> and light, smooth pollen; <strong>protandry</strong> (anthers mature first) promotes cross-pollination; double fertilization forms a diploid zygote and <strong>triploid endosperm</strong>.",
+                            "<strong>Fruits &amp; Propagation:</strong> Ovule becomes the <strong>seed</strong>; <em>Pride of Barbados</em> disperses by <strong>explosive mechanism</strong>; grafting joins <strong>scion to stock</strong>."
+                        ]
+                    },
+                    {
+                        title: "Animal Reproduction & Hormones",
+                        icon: "bi-gender-ambiguous",
+                        colorClass: "bg-danger-subtle text-danger",
+                        points: [
+                            "<strong>Development:</strong> Houseflies &amp; butterflies undergo <strong>complete metamorphosis</strong>; sharks/vipers show <strong>ovoviviparity</strong>; the <strong>amnion</strong> encloses amniotic fluid.",
+                            "<strong>Mammalian Hormones:</strong> <strong>LH</strong> triggers ovulation &amp; corpus luteum; <strong>oxytocin</strong> stimulates childbirth contractions; the placenta never mixes maternal and foetal blood directly."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "155. Which of the following features is typical of a wind-pollinated (anemophilous) flower?", options: ["Large, brightly coloured petals", "Sweet nectar and strong scent", "Feathery stigmas and abundant light, smooth pollen grains", "Sticky, spiky pollen grains"], answer: 2, explanation: "Wind-pollinated flowers lack showy petals/nectar and instead produce abundant light, smooth pollen and feathery stigmas to trap airborne pollen." },
+                    { q: "156. Double fertilization in angiosperms results in the formation of a diploid zygote and a", options: ["haploid endosperm", "diploid perisperm", "triploid endosperm nucleus", "tetraploid embryo"], answer: 2, explanation: "One sperm fuses with the egg to form a diploid zygote; the second fuses with two polar nuclei to form a triploid (3n) endosperm nucleus." },
+                    { q: "157. After fertilization in a flowering plant, the ovule develops into the", options: ["fruit", "seed", "pericarp", "receptacle"], answer: 1, explanation: "Following fertilization, the ovary develops into the fruit while the ovule develops into the seed." },
+                    { q: "158. Which of the following fruits is dispersed primarily by explosive mechanism?", options: ["Coconut", "Pride of Barbados (Caesalpinia)", "Tridax", "Mango"], answer: 1, explanation: "Pods of Pride of Barbados dry out, split suddenly along seams, and fling seeds away by an explosive mechanism." },
+                    { q: "159. External fertilization in water is characteristic of", options: ["reptiles and birds", "amphibians and most bony fishes", "mammals and insects", "terrestrial snails"], answer: 1, explanation: "Amphibians and most bony fishes release eggs and sperm directly into water where external fertilization occurs." },
+                    { q: "160. Which of the following insects undergoes complete metamorphosis (egg → larva → pupa → adult)?", options: ["Grasshopper", "Cockroach", "Housefly and butterfly", "Termite"], answer: 2, explanation: "Houseflies and butterflies pass through all four distinct stages: egg, larva, pupa, and adult." },
+                    { q: "161. The main function of the mammalian testes is to produce", options: ["ova and oestrogen", "spermatozoa and testosterone", "progesterone and prolactin", "seminal fluid only"], answer: 1, explanation: "Testes produce male gametes (spermatozoa) and the male sex hormone testosterone." },
+                    { q: "162. Fertilization of the human ovum normally takes place in the", options: ["uterus", "ovary", "Fallopian tube (oviduct)", "vagina"], answer: 2, explanation: "The human ovum is normally fertilized in the upper portion (ampulla) of the Fallopian tube (oviduct)." },
+                    { q: "163. Which hormone stimulates ovulation and the development of the corpus luteum in female mammals?", options: ["Follicle-stimulating hormone (FSH)", "Luteinizing hormone (LH)", "Oxytocin", "Prolactin"], answer: 1, explanation: "A surge of Luteinizing Hormone (LH) triggers ovulation and converts the ruptured follicle into the corpus luteum." },
+                    { q: "164. The placenta connects the mammalian foetus to the uterine wall and performs all of the following functions EXCEPT", options: ["exchange of oxygen and nutrients", "removal of foetal carbon dioxide and urea", "mixing of maternal and foetal blood directly", "secretion of progesterone to maintain pregnancy"], answer: 2, explanation: "Maternal and foetal blood are kept separate across the placental membrane; substances cross by diffusion and active transport." },
+                    { q: "165. Which of the following is an example of ovoviviparity?", options: ["Duck-billed platypus laying eggs", "Certain sharks and vipers retaining eggs internally until hatching", "Humans giving birth via a placenta", "Frogs laying eggs in pond water"], answer: 1, explanation: "In ovoviviparity, embryos develop inside eggs retained within the mother's body and hatch internally before birth." },
+                    { q: "166. The protective membrane that encloses the amniotic fluid around a developing mammalian embryo is the", options: ["chorion", "amnion", "allantois", "yolk sac"], answer: 1, explanation: "The amnion surrounds the amniotic cavity filled with fluid that cushions the embryo against shock." },
+                    { q: "167. Grafting and budding are horticultural techniques of artificial vegetative propagation that require joining the", options: ["root hair to the pith", "scion to the stock", "anther to the stigma", "radicle to the plumule"], answer: 1, explanation: "A shoot or bud (scion) is grafted onto a rooted plant (stock) so their vascular tissues fuse." },
+                    { q: "168. Which of the following structures in a bird's egg provides the developing embryo with proteins and water?", options: ["Chalaza", "Albumen", "Air space", "Shell membrane"], answer: 1, explanation: "The albumen (egg white) supplies water and proteins to the developing avian embryo." },
+                    { q: "169. Cross-pollination is favoured over self-pollination in plants that exhibit protandry, which means the", options: ["anthers mature before the stigma", "stigma matures before the anthers", "male and female flowers are on separate plants", "anthers are positioned below the stigma"], answer: 0, explanation: "Protandry occurs when anthers shed pollen before the stigma of the same flower becomes receptive." },
+                    { q: "170. Which hormone stimulates uterine contractions during childbirth (parturition) in mammals?", options: ["Progesterone", "Oxytocin", "Oestrogen", "Thyroxine"], answer: 1, explanation: "Oxytocin secreted by the posterior pituitary triggers strong smooth-muscle contractions of the uterus during labour." }
+                ]
+            },
+            {
+                id: "topic11Growth",
+                shortTitle: "Topic 11: Growth (Q171–Q180)",
+                title: "Topic 11: Growth (Q171 – Q180)",
+                subtitle: "Seed germination, epigeal vs hypogeal growth, apical meristems, auxin, dry mass, dormancy, and sigmoid curves.",
+                badgeClass: "bg-warning text-dark",
+                icon: "bi-graph-up-arrow",
+                notes: [
+                    {
+                        title: "Germination & Dormancy",
+                        icon: "bi-seedling",
+                        colorClass: "bg-warning-subtle text-warning-emphasis",
+                        points: [
+                            "<strong>Requirements:</strong> Water, warmth, and oxygen are essential for all viable seeds.",
+                            "<strong>Types:</strong> <strong>Epigeal</strong> (cowpea, castor) lifts cotyledons above soil; <strong>hypogeal</strong> (maize) leaves cotyledons below soil with the plumule protected by the <strong>coleoptile</strong>."
+                        ]
+                    },
+                    {
+                        title: "Meristems & Growth Curves",
+                        icon: "bi-activity",
+                        colorClass: "bg-primary-subtle text-primary",
+                        points: [
+                            "<strong>Measurement &amp; Curve:</strong> <strong>Dry mass</strong> is the most accurate measure of true growth; typical growth follows a <strong>sigmoid (S-shaped)</strong> curve.",
+                            "<strong>Hormones &amp; Zones:</strong> <strong>Apical meristems</strong> drive primary growth in length; <strong>auxin</strong> maintains apical dominance."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "171. Growth in living organisms is best defined as a", options: ["temporary increase in body weight due to water uptake", "permanent and irreversible increase in size and dry mass", "reversible change in shape", "rapid division of cells without enlargement"], answer: 1, explanation: "True biological growth is an irreversible increase in size, cell number, and dry mass." },
+                    { q: "172. Which of the following sets of environmental conditions is strictly necessary for the germination of all viable seeds?", options: ["Light, soil, and fertilizer", "Water, warmth (suitable temperature), and oxygen", "Carbon dioxide, chlorophyll, and humus", "Darkness, high salinity, and nitrates"], answer: 1, explanation: "All viable seeds require water (for enzyme activation), warmth (optimal temperature), and oxygen (for respiration)." },
+                    { q: "173. Epigeal germination, in which the cotyledons are carried above the soil surface, occurs in", options: ["maize and guinea corn", "cowpea and castor oil seed", "oil palm and coconut", "wheat and rice"], answer: 1, explanation: "In dicots like cowpea and castor oil, the hypocotyl elongates to push the cotyledons above the soil." },
+                    { q: "174. During hypogeal germination in maize, the protective sheath covering the emerging plumule is called the", options: ["coleorhiza", "coleoptile", "testa", "micropyle"], answer: 1, explanation: "The coleoptile protects the young shoot (plumule), while the coleorhiza protects the radicle." },
+                    { q: "175. Primary growth in length of a plant root and shoot occurs at the", options: ["vascular cambium", "apical meristems", "cork cambium", "pericycle"], answer: 1, explanation: "Apical meristems located at shoot and root tips produce primary growth in length." },
+                    { q: "176. The region of a growing root tip just behind the root cap where cells actively divide by mitosis is the zone of", options: ["elongation", "cell division (meristematic zone)", "maturation", "differentiation"], answer: 1, explanation: "Just behind the root cap lies the meristematic zone of active mitotic cell division." },
+                    { q: "177. Apical dominance in flowering plants is maintained by the hormone", options: ["cytokinin", "auxin", "abscisic acid", "ethylene"], answer: 1, explanation: "Auxin produced at the shoot apex inhibits the outgrowth of lateral buds." },
+                    { q: "178. Which of the following parameters is the most accurate measure of true growth in a multicellular organism?", options: ["Fresh weight", "Dry mass", "Body length", "Surface area"], answer: 1, explanation: "Dry mass eliminates fluctuations caused by temporary water uptake or loss." },
+                    { q: "179. Seed dormancy can be broken artificially by", options: ["storing seeds in dry, freezing conditions", "scarification (scratching the hard testa) or soaking in water", "treating seeds with abscisic acid", "depriving seeds of oxygen"], answer: 1, explanation: "Scarification weakens hard seed coats so water and oxygen can enter and initiate germination." },
+                    { q: "180. The typical growth curve of an annual flowering plant or a population under ideal conditions is", options: ["linear", "sigmoid (S-shaped)", "J-shaped", "bell-shaped"], answer: 1, explanation: "Growth typically shows a lag phase, rapid exponential phase, and plateau phase—forming an S-shaped (sigmoid) curve." }
+                ]
+            },
+            {
+                id: "topic12Coordination",
+                shortTitle: "Topic 12: Co-ordination (Q181–Q200)",
+                title: "Topic 12: Co-ordination and Control (Q181 – Q200)",
+                subtitle: "Neurons, synapses, brain parts, reflex arcs, eye & ear, endocrine hormones, homeostasis, and plant tropisms.",
+                badgeClass: "bg-info text-dark",
+                icon: "bi-cpu-fill",
+                notes: [
+                    {
+                        title: "Nervous System & Sense Organs",
+                        icon: "bi-lightning-fill",
+                        colorClass: "bg-info-subtle text-info-emphasis",
+                        points: [
+                            "<strong>Brain &amp; Reflexes:</strong> <strong>Cerebellum</strong> controls balance/posture; <strong>medulla oblongata</strong> controls heartbeat/breathing; reflex arc runs Receptor &rarr; Sensory &rarr; Relay &rarr; Motor &rarr; Effector.",
+                            "<strong>Eye &amp; Ear:</strong> <strong>Retina</strong> has rods/cones; myopia is corrected with <strong>concave lenses</strong>; <strong>Eustachian tube</strong> equalizes air pressure; <strong>cochlea</strong> detects sound."
+                        ]
+                    },
+                    {
+                        title: "Hormones, Homeostasis & Plant Responses",
+                        icon: "bi-thermometer-half",
+                        colorClass: "bg-danger-subtle text-danger",
+                        points: [
+                            "<strong>Endocrine:</strong> <strong>Pituitary</strong> is the master gland; excess thyroxine causes <strong>exophthalmic goitre</strong>; <strong>insulin</strong> lowers blood glucose; <strong>adrenaline</strong> triggers fight-or-flight.",
+                            "<strong>Plants:</strong> <strong>Auxins</strong> accumulating on the shaded side cause positive phototropism; <strong>ethylene</strong> ripens fruit; <em>Mimosa pudica</em> shows <strong>thigmonastic</strong> movement."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "181. The structural and functional unit of the mammalian nervous system is the", options: ["nephron", "neuron", "sarcomere", "ganglion"], answer: 1, explanation: "A neuron (nerve cell) is the basic structural and functional unit of the nervous system." },
+                    { q: "182. Which part of a neuron carries nerve impulses away from the cell body?", options: ["Dendron", "Axon", "Myelin sheath", "Nissl granule"], answer: 1, explanation: "The axon conducts electrical impulses away from the cell body toward axon terminals." },
+                    { q: "183. Transmission of a nerve impulse across a chemical synapse from one neuron to another is mediated by", options: ["hormones", "neurotransmitters such as acetylcholine", "enzymes like amylase", "red blood cells"], answer: 1, explanation: "Chemical neurotransmitters (e.g., acetylcholine) diffuse across the synaptic cleft to stimulate the next neuron." },
+                    { q: "184. Which part of the human brain controls balance, posture, and coordination of voluntary muscular movements?", options: ["Cerebrum", "Cerebellum", "Medulla oblongata", "Hypothalamus"], answer: 1, explanation: "The cerebellum integrates sensory inputs to maintain balance, posture, and smooth muscle coordination." },
+                    { q: "185. Involuntary actions such as heartbeat, breathing rate, and blood pressure are regulated by the", options: ["cerebrum", "olfactory lobe", "medulla oblongata", "optic lobe"], answer: 2, explanation: "The medulla oblongata in the hindbrain controls vital autonomic functions like heartbeat and respiration." },
+                    { q: "186. A simple spinal reflex arc follows which correct pathway?", options: ["Effector → Motor neuron → Relay neuron → Sensory neuron → Receptor", "Receptor → Sensory neuron → Relay neuron → Motor neuron → Effector", "Receptor → Motor neuron → Sensory neuron → Effector", "Relay neuron → Receptor → Sensory neuron → Effector"], answer: 1, explanation: "Impulses travel from the receptor via a sensory neuron to a relay neuron in the spinal cord, then via a motor neuron to the effector." },
+                    { q: "187. Which part of the mammalian eye contains light-sensitive photoreceptor cells (rods and cones)?", options: ["Sclera", "Choroid", "Retina", "Cornea"], answer: 2, explanation: "The retina houses rods (dim-light vision) and cones (colour vision)." },
+                    { q: "188. Short-sightedness (myopia) is corrected by wearing spectacles fitted with", options: ["convex (converging) lenses", "concave (diverging) lenses", "cylindrical lenses", "bifocal lenses"], answer: 1, explanation: "Concave lenses diverge light rays before they enter the eye so the image focuses sharply on the retina." },
+                    { q: "189. Which structure in the mammalian ear equalizes air pressure on both sides of the tympanic membrane (eardrum)?", options: ["Cochlea", "Semicircular canals", "Eustachian tube", "Auditory nerve"], answer: 2, explanation: "The Eustachian tube connects the middle ear to the pharynx to equalize air pressure." },
+                    { q: "190. The organ responsible for detecting sound vibrations and converting them into nerve impulses in the inner ear is the", options: ["semicircular canal", "cochlea", "utriculus", "ossicles"], answer: 1, explanation: "The spiral cochlea contains sensory hair cells that convert sound vibrations into nerve impulses." },
+                    { q: "191. Which endocrine gland is referred to as the \"master gland\" because its secretions regulate several other endocrine glands?", options: ["Thyroid gland", "Adrenal gland", "Pituitary gland", "Pancreas"], answer: 2, explanation: "The pituitary gland secretes tropic hormones that control the thyroid, adrenal cortex, and gonads." },
+                    { q: "192. Over-secretion of thyroxine in adults leads to", options: ["cretinism", "exophthalmic goitre", "myxoedema", "gigantism"], answer: 1, explanation: "Hyperthyroidism in adults causes exophthalmic goitre (bulging eyes and elevated metabolic rate)." },
+                    { q: "193. Which hormone is secreted by the adrenal medulla during emergencies to prepare the body for \"fight or flight\"?", options: ["Insulin", "Adrenaline", "Glucagon", "Oestrogen"], answer: 1, explanation: "Adrenaline increases heart rate, breathing rate, and blood glucose during emergencies." },
+                    { q: "194. When blood glucose concentration rises above normal, the islets of Langerhans in the pancreas secrete", options: ["glucagon", "insulin", "adrenaline", "thyroxine"], answer: 1, explanation: "Insulin stimulates liver and muscle cells to absorb glucose and store it as glycogen." },
+                    { q: "195. Homeostasis is best defined as the", options: ["breakdown of complex food substances", "maintenance of a fairly constant internal environment in an organism", "elimination of undigested waste", "response of plants to unilateral light"], answer: 1, explanation: "Homeostasis keeps internal variables (temperature, pH, glucose, water) within narrow optimal limits." },
+                    { q: "196. Which of the following responses occurs in the human skin when body temperature rises above normal?", options: ["Vasoconstriction of skin arterioles and shivering", "Vasodilation of skin arterioles and increased sweating", "Contraction of hair erector muscles", "Decreased sweat production"], answer: 1, explanation: "Vasodilation boosts heat loss by radiation, while sweat evaporation cools the skin." },
+                    { q: "197. Positive phototropism in plant shoots is caused by the unequal distribution of", options: ["gibberellins", "auxins accumulating on the shaded side", "cytokinins on the illuminated side", "abscisic acid in the root tip"], answer: 1, explanation: "Auxins migrate to the shaded side of the shoot, stimulating faster cell elongation there so the shoot bends toward light." },
+                    { q: "198. The bending of plant roots downward toward gravity is known as", options: ["negative geotropism", "positive geotropism", "positive phototropism", "hydrotropism"], answer: 1, explanation: "Roots grow toward the pull of gravity, which is positive geotropism (gravitropism)." },
+                    { q: "199. Which plant hormone promotes fruit ripening and leaf abscission?", options: ["Cytokinin", "Ethylene (ethene)", "Gibberellin", "Auxin"], answer: 1, explanation: "Ethylene is a gaseous plant hormone that triggers fruit ripening and leaf fall." },
+                    { q: "200. The rapid folding of leaflets of Mimosa pudica when touched is an example of a", options: ["phototropic movement", "nastic (thigmonastic) movement", "tactic movement", "geotropic movement"], answer: 1, explanation: "Touch-induced folding in Mimosa pudica is independent of stimulus direction, making it a nastic (thigmonastic) movement." }
+                ]
+            },
+            {
+                id: "topic13DistributionFactors",
+                shortTitle: "Topic 13: Distribution Factors (Q201–Q212)",
+                title: "Topic 13: Factors Affecting the Distribution of Organisms (Q201 – Q212)",
+                subtitle: "Abiotic & biotic factors, edaphic factors, ecological instruments, turbidity, light, and CO₂ limits.",
+                badgeClass: "bg-primary",
+                icon: "bi-thermometer-sun",
+                notes: [
+                    {
+                        title: "Abiotic, Biotic & Edaphic Factors",
+                        icon: "bi-cloud-sun-fill",
+                        colorClass: "bg-primary-subtle text-primary",
+                        points: [
+                            "<strong>Types:</strong> <strong>Abiotic</strong> = non-living physical/chemical factors; <strong>biotic</strong> = living interactions (e.g., predation); <strong>edaphic</strong> = soil factors.",
+                            "<strong>Aquatic Limits:</strong> Salinity and turbidity affect aquatic habitats only; light decreases with depth; high turbidity blocks photosynthesis."
+                        ]
+                    },
+                    {
+                        title: "Ecological Measuring Instruments",
+                        icon: "bi-speedometer2",
+                        colorClass: "bg-success-subtle text-success",
+                        points: [
+                            "<strong>Weather &amp; Water:</strong> <strong>Anemometer</strong> (wind speed), <strong>wet-and-dry bulb hygrometer</strong> (relative humidity).",
+                            "<strong>Aquatic:</strong> <strong>Secchi disc</strong> (turbidity/transparency), <strong>flow meter</strong> (water current speed)."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "201. The non-living physical and chemical components of an ecosystem that influence the distribution of organisms are called", options: ["biotic factors", "abiotic factors", "edaphic populations", "trophic levels"], answer: 1, explanation: "Abiotic factors are the non-living physical and chemical elements (e.g., temperature, light, pH) of an ecosystem." },
+                    { q: "202. Which of the following is an abiotic factor that affects only aquatic habitats?", options: ["Temperature", "Light intensity", "Salinity and turbidity", "Wind speed"], answer: 2, explanation: "Salinity and turbidity are specific abiotic properties of water bodies." },
+                    { q: "203. The instrument used to measure wind speed in a terrestrial habitat is the", options: ["hygrometer", "anemometer", "barometer", "Secchi disc"], answer: 1, explanation: "An anemometer measures wind speed using rotating cups." },
+                    { q: "204. A Secchi disc is used by ecologists to determine the", options: ["dissolved oxygen concentration of a pond", "turbidity (transparency) of water", "speed of water current", "pH of soil"], answer: 1, explanation: "A Secchi disc is lowered into water until it disappears from sight to gauge turbidity/transparency." },
+                    { q: "205. Which of the following instruments is used to measure relative humidity in the atmosphere?", options: ["Rain gauge", "Photometer", "Wet-and-dry bulb hygrometer", "Thermometer"], answer: 2, explanation: "A wet-and-dry bulb hygrometer compares the temperature difference to determine relative humidity." },
+                    { q: "206. Edaphic factors in an ecosystem refer specifically to factors related to the", options: ["atmosphere", "soil", "freshwater bodies", "altitude"], answer: 1, explanation: "Edaphic factors cover soil properties such as pH, texture, water content, and humus." },
+                    { q: "207. Which of the following is a biotic factor affecting the population of grasshoppers in a savanna grassland?", options: ["Annual rainfall", "Soil pH", "Predation by lizards and birds", "Ambient temperature"], answer: 2, explanation: "Predation by lizards and birds is an interaction with living organisms (biotic factor)." },
+                    { q: "208. Steep slopes in mountainous regions generally support sparse vegetation primarily because of", options: ["excessive waterlogging", "rapid surface runoff and soil erosion", "absence of sunlight", "high atmospheric pressure"], answer: 1, explanation: "Steep slopes lose water and fertile topsoil rapidly due to gravity-driven runoff and erosion." },
+                    { q: "209. Light intensity is a major limiting factor for photosynthesis in deep aquatic habitats because", options: ["water reflects all red light", "light is absorbed and scattered as depth increases", "aquatic plants lack chlorophyll", "carbon dioxide is absent in deep water"], answer: 1, explanation: "Water absorbs and scatters sunlight with increasing depth, limiting photosynthesis in deeper zones." },
+                    { q: "210. Which instrument is used to measure the rate of water flow (current speed) in a stream or river?", options: ["Hydrometer", "Flow meter (or float and stopwatch)", "Manometer", "Clinometer"], answer: 1, explanation: "Ecologists measure stream velocity with a flow meter or by timing a float over a measured distance." },
+                    { q: "211. High turbidity in a river negatively affects submerged aquatic plants mainly by", options: ["increasing water temperature", "reducing light penetration needed for photosynthesis", "raising dissolved oxygen levels", "decreasing water density"], answer: 1, explanation: "Suspended particles cloud the water and block sunlight required by submerged plants." },
+                    { q: "212. Which of the following atmospheric gases is the primary limiting factor for terrestrial plants during bright sunlight?", options: ["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"], answer: 2, explanation: "In bright light, carbon dioxide concentration (~0.04%) becomes the main limiting factor for photosynthesis." }
+                ]
+            },
+            {
+                id: "topic14EnergyNutrients",
+                shortTitle: "Topic 14: Energy & Nutrient Cycles (Q213–Q228)",
+                title: "Topic 14: Symbiotic Interactions, Energy Flow & Nutrient Cycling (Q213 – Q228)",
+                subtitle: "Food chains, 10% energy law, pyramids of numbers, symbiosis, nitrogen cycle, and carbon cycle.",
+                badgeClass: "bg-success",
+                icon: "bi-arrow-repeat",
+                notes: [
+                    {
+                        title: "Energy Flow & Symbiosis",
+                        icon: "bi-lightning-charge-fill",
+                        colorClass: "bg-warning-subtle text-warning-emphasis",
+                        points: [
+                            "<strong>Energy Law:</strong> Unidirectional flow; only ~<strong>10%</strong> passes to the next trophic level (heat lost at each step limits food chain length to 4–5 levels).",
+                            "<strong>Symbiosis:</strong> <strong>Commensalism</strong> (shark &amp; remora, epiphytes); <strong>mutualism</strong> (lichens); <strong>parasitism</strong> (dodder)."
+                        ]
+                    },
+                    {
+                        title: "Nitrogen & Carbon Cycles",
+                        icon: "bi-recycle",
+                        colorClass: "bg-success-subtle text-success",
+                        points: [
+                            "<strong>Nitrogen Bacteria:</strong> <em>Nitrosomonas</em> (ammonium &rarr; nitrites); <em>Nitrobacter</em> (nitrites &rarr; nitrates); <em>Pseudomonas</em> (denitrification: nitrates &rarr; N₂).",
+                            "<strong>Carbon Cycle:</strong> Respiration, combustion, and decomposition return CO₂; <strong>photosynthesis</strong> removes CO₂."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "213. In any ecosystem, green plants and photosynthetic algae occupy the first trophic level and are known as", options: ["primary consumers", "producers (autotrophs)", "decomposers", "secondary consumers"], answer: 1, explanation: "Producers synthesize organic food using sunlight and form the base (first trophic level) of food chains." },
+                    { q: "214. Which of the following represents a correct terrestrial food chain?", options: ["Hawk → Snake → Toad → Grasshopper → Grass", "Grass → Grasshopper → Toad → Snake → Hawk", "Grasshopper → Grass → Toad → Hawk → Snake", "Grass → Toad → Grasshopper → Snake → Hawk"], answer: 1, explanation: "Energy flows from producer (Grass) → primary consumer (Grasshopper) → Toad → Snake → Hawk." },
+                    { q: "215. According to the 10% law of energy transfer in an ecosystem, if producers fix 10,000 kJ of solar energy, how much energy is available to secondary consumers?", options: ["1,000 kJ", "100 kJ", "10 kJ", "1 kJ"], answer: 1, explanation: "Primary consumers receive 10% of 10,000 kJ = 1,000 kJ; secondary consumers receive 10% of 1,000 kJ = 100 kJ." },
+                    { q: "216. Energy flow through an ecosystem is described as", options: ["cyclic and reversible", "unidirectional (non-cyclic), with progressive heat loss at each trophic level", "constant across all trophic levels", "dependent solely on decomposers"], answer: 1, explanation: "Unlike nutrients, energy flows in one direction and is gradually dissipated as heat." },
+                    { q: "217. The ecological relationship between a shark and a remora fish, where the remora attaches to the shark for transport and leftover food without harming the shark, is", options: ["parasitism", "mutualism", "commensalism", "predation"], answer: 2, explanation: "In commensalism, one organism benefits while the other is neither helped nor harmed." },
+                    { q: "218. Lichens represent a close mutualistic association between", options: ["a bacterium and a protozoan", "an alga (or cyanobacterium) and a fungus", "a fern and a moss", "a flowering plant and an insect"], answer: 1, explanation: "In lichens, the alga/cyanobacterium photosynthesizes food while the fungus provides shelter and water." },
+                    { q: "219. Which of the following organisms functions as a decomposer (saprophyte) in nutrient cycling?", options: ["Spirogyra", "Mucor and putrefying bacteria", "Plasmodium", "Cuscuta (Dodder)"], answer: 1, explanation: "Saprophytic fungi like Mucor and putrefying bacteria break down dead organic matter into simple nutrients." },
+                    { q: "220. In the nitrogen cycle, the conversion of atmospheric nitrogen gas into nitrates by lightning or nitrogen-fixing bacteria is called", options: ["denitrification", "nitrification", "nitrogen fixation", "ammonification"], answer: 2, explanation: "Nitrogen fixation converts inert atmospheric N₂ into usable nitrogen compounds." },
+                    { q: "221. Which of the following bacteria converts nitrites (\\(\\text{NO}_2^-\\)) into nitrates (\\(\\text{NO}_3^-\\)) in the soil?", options: ["Nitrosomonas", "Nitrobacter", "Pseudomonas", "Azotobacter"], answer: 1, explanation: "Nitrobacter oxidizes nitrites into nitrates during the second step of nitrification." },
+                    { q: "222. Denitrifying bacteria such as Pseudomonas reduce soil fertility by converting", options: ["atmospheric nitrogen into ammonia", "soil nitrates into free atmospheric nitrogen gas", "proteins into amino acids", "nitrites into nitrates"], answer: 1, explanation: "Denitrifying bacteria convert nitrates back into atmospheric N₂ gas, depleting soil nitrogen." },
+                    { q: "223. Carbon is returned to the atmosphere in the carbon cycle through all of the following processes EXCEPT", options: ["cellular respiration", "combustion of fossil fuels", "photosynthesis", "decomposition of dead organic matter"], answer: 2, explanation: "Photosynthesis removes CO₂ from the atmosphere rather than returning it." },
+                    { q: "224. A pyramid of numbers may be inverted when", options: ["a single large tree supports thousands of herbivorous insects", "grass supports a few antelopes", "phytoplankton support zooplankton", "maize supports rats and snakes"], answer: 0, explanation: "One massive producer (tree) can feed thousands of smaller insects, inverting the pyramid of numbers." },
+                    { q: "225. Epiphytes such as orchids growing on the branches of tall rainforest trees illustrate", options: ["parasitism", "commensalism", "saprophytism", "predation"], answer: 1, explanation: "Epiphytes use trees solely for physical support and access to sunlight without harming the host tree." },
+                    { q: "226. Which of the following organisms is a total stem parasite on flowering plants?", options: ["Mistletoe", "Dodder (Cuscuta)", "Rhizopus", "Bracket fungus"], answer: 1, explanation: "Dodder (Cuscuta) lacks chlorophyll and relies completely on its host stem via haustoria." },
+                    { q: "227. The role of Nitrosomonas in the nitrogen cycle is to oxidize", options: ["nitrates to nitrogen gas", "ammonium compounds to nitrites", "atmospheric nitrogen to nitrates", "organic proteins to urea"], answer: 1, explanation: "Nitrosomonas carries out the first step of nitrification: ammonium → nitrites." },
+                    { q: "228. Why are food chains in nature rarely longer than four or five trophic levels?", options: ["Producers cannot grow fast enough", "Too much energy is lost as heat at each successive trophic transfer", "Decomposers consume all primary consumers", "Predators are too small to eat larger prey"], answer: 1, explanation: "Because ~90% of energy is lost at each step, insufficient energy remains to support higher levels." }
+                ]
+            },
+            {
+                id: "topic15NaturalHabitats",
+                shortTitle: "Topic 15: Natural Habitats (Q229–Q243)",
+                title: "Topic 15: Natural Habitats (Q229 – Q243)",
+                subtitle: "Aquatic zones, estuaries, mangroves, plankton/nekton/benthos, rainforests, deserts, and marshes.",
+                badgeClass: "bg-info text-dark",
+                icon: "bi-water",
+                notes: [
+                    {
+                        title: "Aquatic Habitats & Groups",
+                        icon: "bi-tsunami",
+                        colorClass: "bg-info-subtle text-info-emphasis",
+                        points: [
+                            "<strong>Groups:</strong> <strong>Plankton</strong> (floating, oil droplets/gas vacuoles); <strong>nekton</strong> (active swimmers like fish/whales); <strong>benthos</strong> (bottom dwellers).",
+                            "<strong>Zones:</strong> <strong>Littoral</strong> (shallow sunlit shore); <strong>lentic</strong> (standing ponds/lakes); <strong>estuary</strong> (fluctuating salinity)."
+                        ]
+                    },
+                    {
+                        title: "Terrestrial & Swamp Adaptations",
+                        icon: "bi-tree-fill",
+                        colorClass: "bg-success-subtle text-success",
+                        points: [
+                            "<strong>Swamps &amp; Rainforest:</strong> <strong>Stilt roots</strong> anchor red mangroves; <strong>buttress roots</strong> support emergent rainforest trees; arboreal animals have <strong>prehensile tails</strong>.",
+                            "<strong>Marshes &amp; Deserts:</strong> Marshes hold soft herbaceous plants; kangaroo rats stay in burrows and excrete concentrated urine."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "229. Which of the following organisms is typically found in the intertidal zone of a marine rocky shore?", options: ["Tilapia", "Barnacles and periwinkles", "Water hyacinth", "Paramecium"], answer: 1, explanation: "Barnacles and periwinkles cling tightly to rocks to resist waves and drying out at low tide." },
+                    { q: "230. An estuarine habitat is characterized primarily by", options: ["permanently frozen surface water", "fluctuating salinity due to the mixing of freshwater and seawater", "complete absence of tides", "zero dissolved oxygen"], answer: 1, explanation: "Estuaries form where rivers meet the sea, producing constantly fluctuating brackish salinity." },
+                    { q: "231. Which of the following plants is a free-floating freshwater hydrophyte?", options: ["Ceratophyllum", "Pistia (Water lettuce) and Eichhornia (Water hyacinth)", "Rhizophora (Red mangrove)", "Opuntia"], answer: 1, explanation: "Pistia and Eichhornia float freely on freshwater surfaces using spongy, air-filled tissues." },
+                    { q: "232. Red mangrove (Rhizophora racemosa) survives in muddy, waterlogged brackish swamps by possessing", options: ["deep taproots and thick bark", "stilt roots for anchorage and breathing", "fleshy leaves without stomata", "underground bulbs"], answer: 1, explanation: "Arching stilt roots stabilize the red mangrove in soft mud and aid aeration." },
+                    { q: "233. Which of the following is a lentic (standing) freshwater habitat?", options: ["River", "Stream", "Pond or lake", "Waterfall"], answer: 2, explanation: "Lentic habitats are still/standing freshwater bodies such as ponds and lakes." },
+                    { q: "234. Organisms living on the bottom sediment of an aquatic habitat are collectively referred to as", options: ["plankton", "nekton", "benthos", "neuston"], answer: 2, explanation: "Benthos are organisms inhabiting the floor/bottom sediment of lakes, rivers, or oceans." },
+                    { q: "235. Actively swimming aquatic animals such as fishes, whales, and squids belong to the ecological group called", options: ["phytoplankton", "zooplankton", "nekton", "benthos"], answer: 2, explanation: "Nekton are strong, active swimmers capable of moving independently of water currents." },
+                    { q: "236. Which of the following is an adaptation of planktonic organisms to prevent sinking in water?", options: ["Heavy calcareous shells", "Oil droplets, gas vacuoles, and feathery projections", "Strong muscular tails", "Suckers and hooks"], answer: 1, explanation: "Oil droplets, gas vacuoles, and spines/projections increase buoyancy and reduce sinking." },
+                    { q: "237. The shallow, sunlit zone near the shore of a lake where rooted aquatic plants grow is the", options: ["profundal zone", "littoral zone", "benthic zone", "abyssal zone"], answer: 1, explanation: "The littoral zone is the shallow, well-lit shoreline region supporting rooted plants." },
+                    { q: "238. Which of the following terrestrial habitats is characterized by high rainfall, high relative humidity, and distinct stratification (canopy layers)?", options: ["Sahel savanna", "Tropical rainforest", "Montane grassland", "Arid desert"], answer: 1, explanation: "Tropical rainforests have abundant rain, high humidity, and multi-layered canopies." },
+                    { q: "239. Arboreal animals in a tropical rainforest often possess which structural adaptation?", options: ["Webbed feet", "Prehensile tails and opposable digits for grasping branches", "Streamlined scales", "Hooves for fast running on open plains"], answer: 1, explanation: "Prehensile tails and opposable digits enable secure climbing and gripping in tree canopies." },
+                    { q: "240. Which of the following adaptations helps mudskippers (Periophthalmus) survive in mangrove swamps?", options: ["Ability to breathe through moist skin and gill chambers out of water, plus modified pectoral fins for crawling", "Thick fur coat", "Large wings for gliding", "Hollow pneumatic bones"], answer: 0, explanation: "Mudskippers breathe air using moist skin/gill chambers and crawl across mudflats on strong pectoral fins." },
+                    { q: "241. Desert mammals such as the kangaroo rat conserve water primarily by", options: ["sweating continuously", "remaining in cool burrows during the day and excreting concentrated urine", "drinking large amounts of seawater", "shedding their skin weekly"], answer: 1, explanation: "Burrowing avoids daytime heat, and concentrated urine drastically cuts water loss." },
+                    { q: "242. Buttress roots are commonly found in tall emergent trees of the tropical rainforest to", options: ["store starch during winter", "provide extra mechanical support in shallow rainforest soils", "absorb atmospheric nitrogen", "trap insects"], answer: 1, explanation: "Wide buttress roots anchor tall trees firmly in thin, shallow rainforest topsoil." },
+                    { q: "243. Which of the following is a characteristic feature of marshes?", options: ["Dominance of tall woody trees", "Waterlogged soil dominated by soft-stemmed herbaceous plants like grasses and sedges", "Complete absence of aquatic invertebrates", "High salinity exceeding ocean water"], answer: 1, explanation: "Marshes are wetlands dominated by soft-stemmed plants like grasses, reeds, and sedges." }
+                ]
+            },
+            {
+                id: "topic16NigerianBiomes",
+                shortTitle: "Topic 16: Nigerian Biomes (Q244–Q250)",
+                title: "Topic 16: Local (Nigerian) Biomes (Q244 – Q250)",
+                subtitle: "South-to-north vegetation belt sequence, Guinea/Sudan/Sahel savannas, rainforest timber, and montane zones.",
+                badgeClass: "bg-danger",
+                icon: "bi-geo-alt-fill",
+                notes: [
+                    {
+                        title: "Nigerian Vegetation Belt Sequence",
+                        icon: "bi-map-fill",
+                        colorClass: "bg-danger-subtle text-danger",
+                        points: [
+                            "<strong>South to North:</strong> Mangrove swamp &rarr; Tropical rainforest &rarr; Guinea savanna &rarr; Sudan savanna &rarr; Sahel savanna.",
+                            "<strong>Extremes:</strong> <strong>Guinea savanna</strong> is the largest biome; <strong>Sahel savanna</strong> has the lowest rainfall (&lt;500 mm)."
+                        ]
+                    },
+                    {
+                        title: "Characteristic Nigerian Flora",
+                        icon: "bi-tree",
+                        colorClass: "bg-success-subtle text-success",
+                        points: [
+                            "<strong>Forest &amp; Savanna:</strong> Rainforest has <strong>Iroko, Mahogany, Obeche</strong>; Sudan savanna has <strong>Acacia &amp; Baobab</strong>; savanna trees have thick fire-resistant bark.",
+                            "<strong>Montane:</strong> Exemplified on the <strong>Jos and Mambilla Plateaus</strong>."
+                        ]
+                    }
+                ],
+                questions: [
+                    { q: "244. Which of the following represents the correct sequence of Nigerian vegetation belts from the southern coast to the far north?", options: ["Mangrove swamp → Tropical rainforest → Guinea savanna → Sudan savanna → Sahel savanna", "Sahel savanna → Sudan savanna → Guinea savanna → Tropical rainforest → Mangrove swamp", "Tropical rainforest → Mangrove swamp → Sudan savanna → Guinea savanna → Sahel savanna", "Guinea savanna → Tropical rainforest → Mangrove swamp → Sahel savanna → Sudan savanna"], answer: 0, explanation: "Moving inland from the Atlantic coast to the north, rainfall decreases across these five belts in that exact order." },
+                    { q: "245. The largest vegetation zone (biome) in Nigeria, characterized by tall grasses and scattered deciduous trees, is the", options: ["Mangrove swamp", "Guinea savanna", "Sahel savanna", "Montane forest"], answer: 1, explanation: "The Guinea savanna covers the largest portion of Nigeria's land area." },
+                    { q: "246. Which Nigerian biome experiences the lowest annual rainfall (often below 500 mm) and a prolonged dry season of up to 9 months?", options: ["Tropical rainforest", "Southern Guinea savanna", "Sahel savanna", "Freshwater swamp forest"], answer: 2, explanation: "Located in the extreme northeast, the Sahel savanna is the driest Nigerian biome." },
+                    { q: "247. Timber trees such as Iroko, Mahogany, and Obeche are characteristic economic species of the Nigerian", options: ["Sudan savanna", "Tropical rainforest", "Sahel savanna", "Mangrove swamp"], answer: 1, explanation: "These tall hardwood timber species thrive in the humid tropical rainforest belt." },
+                    { q: "248. Which of the following plants is most characteristic of the Nigerian Sudan savanna?", options: ["Rhizophora (Red mangrove)", "Acacia and Baobab (Adansonia digitata)", "Oil palm and cocoa", "Nymphaea (Water lily)"], answer: 1, explanation: "Drought-tolerant Acacia and Baobab trees dominate the Sudan savanna." },
+                    { q: "249. Montane vegetation in Nigeria is best exemplified on the", options: ["Niger Delta creeks", "Jos and Mambilla Plateaus", "Lake Chad basin", "Sokoto plains"], answer: 1, explanation: "High-altitude montane vegetation occurs on the Jos and Mambilla Plateaus." },
+                    { q: "250. Fire-resistant thick bark and shedding of leaves during the dry season are typical adaptations of trees in the Nigerian", options: ["mangrove swamp", "savanna biomes", "freshwater swamp", "tropical rainforest"], answer: 1, explanation: "Thick corky bark protects savanna trees from bushfires, while leaf shedding reduces dry-season water loss." }
+                ]
+            }
+        ];
+
+        // ============================================================================
+        // APPLICATION STATE
+        // ============================================================================
+        let currentTopicIndex = 0;
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let isReviewMode = false;
+        let isRandomExamMode = false;
+        let randomExamQuestions = [];
+        let examTimerInterval = null;
+        let examSecondsRemaining = 0;
+        let timingMode = "standard"; // "standard" | "custom" | "untimed"
+        let customSecondsPerQuestion = 60;
+
+        // DOM Elements
+        const studyNotesSection = document.getElementById("studyNotesSection");
+        const quizMainSection = document.getElementById("quizMainSection");
+        const modeBadge = document.getElementById("modeBadge");
+        const viewNotesBtn = document.getElementById("viewNotesBtn");
+        const switchTopicBtn = document.getElementById("switchTopicBtn");
+        const openHistoryBtn = document.getElementById("openHistoryBtn");
+        const savedAttemptsBadge = document.getElementById("savedAttemptsBadge");
+        const startQuizTopBtn = document.getElementById("startQuizTopBtn");
+        const startQuizBottomBtn = document.getElementById("startQuizBottomBtn");
+        const startRandomQuizBtn = document.getElementById("startRandomQuizBtn");
+        const randomCountSelect = document.getElementById("randomCountSelect");
+        const timingModeSelect = document.getElementById("timingModeSelect");
+        const customSecondsWrapper = document.getElementById("customSecondsWrapper");
+        const customSecondsInput = document.getElementById("customSecondsInput");
+        const timingPreviewLabel = document.getElementById("timingPreviewLabel");
+        const bottomCtaTitle = document.getElementById("bottomCtaTitle");
+
+        const jambCandidateLabel = document.getElementById("jambCandidateLabel");
+        const jambTimerDisplay = document.getElementById("jambTimerDisplay");
+        const jambSubjectTab = document.getElementById("jambSubjectTab");
+        const openCalcBtn = document.getElementById("openCalcBtn");
+        const clearChoiceBtn = document.getElementById("clearChoiceBtn");
+
+        const questionNumberBadge = document.getElementById("questionNumberBadge");
+        const questionSourceTopicBadge = document.getElementById("questionSourceTopicBadge");
+        const reviewStatusBadge = document.getElementById("reviewStatusBadge");
+        const questionText = document.getElementById("questionText");
+        const questionDiagramContainer = document.getElementById("questionDiagramContainer");
+        const optionsContainer = document.getElementById("optionsContainer");
+        const explanationBox = document.getElementById("explanationBox");
+        const explanationText = document.getElementById("explanationText");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const navigatorGrid = document.getElementById("navigatorGrid");
+        const answeredCounter = document.getElementById("answeredCounter");
+        const totalQuestionsBadge = document.getElementById("totalQuestionsBadge");
+        const submitQuizBtn = document.getElementById("submitQuizBtn");
+        const retakeQuizBtn = document.getElementById("retakeQuizBtn");
+        const scoreCard = document.getElementById("scoreCard");
+        const quizLegend = document.getElementById("quizLegend");
+        const reviewLegend = document.getElementById("reviewLegend");
+
+        const confirmModal = new bootstrap.Modal(document.getElementById("submitConfirmModal"));
+        const historyModal = new bootstrap.Modal(document.getElementById("progressHistoryModal"));
+        const calcModal = new bootstrap.Modal(document.getElementById("jambCalcModal"));
+        const confirmProgressMessage = document.getElementById("confirmProgressMessage");
+        const candidateNameInput = document.getElementById("candidateNameInput");
+        const saveCandidateNameBtn = document.getElementById("saveCandidateNameBtn");
+        const candidateNameError = document.getElementById("candidateNameError");
+        const confirmCandidateNameDisplay = document.getElementById("confirmCandidateNameDisplay");
+        const confirmSubjectDisplay = document.getElementById("confirmSubjectDisplay");
+        const confirmTopicDisplay = document.getElementById("confirmTopicDisplay");
+        const confirmFinalSubmitBtn = document.getElementById("confirmFinalSubmitBtn");
+        const clearHistoryBtn = document.getElementById("clearHistoryBtn");
+
+        const optionLetters = ["A", "B", "C", "D"];
+
+        function getActiveCandidateName() {
+            const typed = candidateNameInput.value.trim();
+            if (typed) return typed;
+            const saved = getSavedProgress().studentName;
+            return saved ? saved.trim() : "";
+        }
+
+        function persistCandidateName(nameVal) {
+            const cleanName = nameVal.trim();
+            if (!cleanName) {
+                candidateNameInput.classList.add("is-invalid");
+                candidateNameError.classList.remove("d-none");
+                return false;
+            }
+            candidateNameInput.classList.remove("is-invalid");
+            candidateNameError.classList.add("d-none");
+            candidateNameInput.value = cleanName;
+            try {
+                const data = getSavedProgress();
+                data.studentName = cleanName;
+                localStorage.setItem(QUIZ_CONFIG.appId, JSON.stringify(data));
+            } catch (e) {
+                console.warn("Could not save candidate name:", e);
+            }
+            updateCandidateBannerLabels();
+            return true;
+        }
+
+        function updateCandidateBannerLabels() {
+            const nameVal = getActiveCandidateName();
+            const labelEl = document.getElementById("jambCandidateLabel");
+            if (labelEl) {
+                const sectionText = isRandomExamMode
+                    ? `Randomized Exam (${randomExamQuestions.length} Qs)`
+                    : subjectTopics[currentTopicIndex].shortTitle;
+                labelEl.innerHTML = nameVal
+                    ? `Candidate: <strong>${escapeHtml(nameVal)}</strong> &bull; <strong>${escapeHtml(sectionText)}</strong>`
+                    : `Candidate: Practice Mode &bull; <strong>${escapeHtml(sectionText)}</strong>`;
+            }
+        }
+
+        function getSavedProgress() {
+            try {
+                const raw = localStorage.getItem(QUIZ_CONFIG.appId);
+                if (!raw) return { studentName: "", attempts: [] };
+                const parsed = JSON.parse(raw);
+                return {
+                    studentName: parsed.studentName || "",
+                    attempts: Array.isArray(parsed.attempts) ? parsed.attempts : []
+                };
+            } catch (e) {
+                return { studentName: "", attempts: [] };
+            }
+        }
+
+        function getProportionalSeconds(questionCount) {
+            if (timingMode === "untimed") return 0;
+            if (timingMode === "custom") {
+                const secs = parseInt(customSecondsPerQuestion, 10);
+                return questionCount * (Number.isFinite(secs) && secs >= 5 ? secs : 60);
+            }
+            return Math.round(questionCount * ((QUIZ_CONFIG.jambTotalMinutes * 60) / QUIZ_CONFIG.jambTotalQuestions));
+        }
+
+        function getTimingLabel(questionCount) {
+            if (timingMode === "untimed") return "Untimed";
+            return formatTime(getProportionalSeconds(questionCount));
+        }
+
+        function updateTimingPreviewLabel() {
+            if (timingMode === "untimed") {
+                timingPreviewLabel.textContent = "No Timer: Work freely without a countdown";
+            } else if (timingMode === "custom") {
+                timingPreviewLabel.textContent = `Custom Pace: ${customSecondsPerQuestion} secs per question`;
+            } else {
+                timingPreviewLabel.textContent = "JAMB Standard: 40 secs per question";
+            }
+        }
+
+        function saveAttemptToStorage(attemptRecord) {
+            try {
+                const data = getSavedProgress();
+                data.studentName = attemptRecord.studentName;
+                data.attempts.unshift(attemptRecord);
+                if (data.attempts.length > 100) data.attempts.pop();
+                localStorage.setItem(QUIZ_CONFIG.appId, JSON.stringify(data));
+                refreshProgressUI();
+            } catch (e) {
+                console.warn("Could not save progress to localStorage:", e);
+            }
+        }
+
+        function getBestTopicPercentage(topicId, attempts) {
+            const matching = attempts.filter(a => a.topicId === topicId);
+            if (matching.length === 0) return null;
+            return Math.max(...matching.map(a => a.percentage));
+        }
+
+        function refreshProgressUI() {
+            const data = getSavedProgress();
+            const attempts = data.attempts;
+            savedAttemptsBadge.textContent = attempts.length;
+            document.getElementById("statTotalAttempts").textContent = attempts.length;
+
+            if (data.studentName && !candidateNameInput.value) {
+                candidateNameInput.value = data.studentName;
+            }
+
+            if (attempts.length > 0) {
+                const sumPct = attempts.reduce((acc, item) => acc + item.percentage, 0);
+                const avgPct = Math.round(sumPct / attempts.length);
+                const bestPct = Math.max(...attempts.map(item => item.percentage));
+                document.getElementById("statAvgScore").textContent = `${avgPct}%`;
+                document.getElementById("statBestScore").textContent = `${bestPct}%`;
+                document.getElementById("lastStudentGreeting").innerHTML =
+                    `Candidate: <strong>${escapeHtml(data.studentName || "Student")}</strong> &bull; Last score: <strong>${attempts[0].score}/${attempts[0].total} (${attempts[0].percentage}%)</strong> in ${escapeHtml(attempts[0].topicTitle)}.`;
+            } else {
+                document.getElementById("statAvgScore").textContent = "0%";
+                document.getElementById("statBestScore").textContent = "0%";
+                document.getElementById("lastStudentGreeting").innerHTML = data.studentName
+                    ? `Candidate: <strong>${escapeHtml(data.studentName)}</strong> &bull; Ready to start your first quiz.`
+                    : "Enter your name once above to personalize your exam &amp; save progress.";
+            }
+            updateCandidateBannerLabels();
+        }
+
+        function renderHistoryModalContent() {
+            const data = getSavedProgress();
+            const attempts = data.attempts;
+            const masteryContainer = document.getElementById("topicMasterySummary");
+            const historyList = document.getElementById("attemptHistoryList");
+
+            let masteryHtml = `<h6 class="fw-bold text-dark border-bottom pb-2 mb-3">Section Mastery Overview</h6><div class="row g-2">`;
+            subjectTopics.forEach(t => {
+                const best = getBestTopicPercentage(t.id, attempts);
+                const badgeColor = best === null ? "bg-secondary-subtle text-secondary" : (best >= 70 ? "bg-success text-white" : (best >= 50 ? "bg-warning text-dark" : "bg-danger text-white"));
+                masteryHtml += `
+                    <div class="col-md-6">
+                        <div class="p-2 px-3 border rounded-3 bg-light d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-dark text-truncate me-2">${t.shortTitle}</span>
+                            <span class="badge ${badgeColor}">${best === null ? "Not Attempted" : "Best: " + best + "%"}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            const randBest = getBestTopicPercentage("random_exam", attempts);
+            masteryHtml += `
+                <div class="col-md-6">
+                    <div class="p-2 px-3 border border-warning rounded-3 bg-warning-subtle d-flex justify-content-between align-items-center">
+                        <span class="small fw-bold text-dark text-truncate me-2"><i class="bi bi-shuffle me-1"></i>Randomized Exam Set</span>
+                        <span class="badge ${randBest === null ? "bg-dark text-warning" : "bg-success text-white"}">${randBest === null ? "Not Attempted" : "Best: " + randBest + "%"}</span>
+                    </div>
+                </div>
+            </div>`;
+            masteryContainer.innerHTML = masteryHtml;
+
+            if (attempts.length === 0) {
+                historyList.innerHTML = `<div class="text-center text-muted py-4">No quiz attempts recorded on this device yet.</div>`;
+                return;
+            }
+
+            let tableHtml = `
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle small mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Date &amp; Time</th>
+                                <th>Student</th>
+                                <th>Section / Mode</th>
+                                <th class="text-center">Score</th>
+                                <th class="text-end">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            attempts.forEach(item => {
+                const pillClass = item.percentage >= 70 ? "bg-success" : (item.percentage >= 50 ? "bg-warning text-dark" : "bg-danger");
+                tableHtml += `
+                    <tr>
+                        <td class="text-muted">${escapeHtml(item.date)}</td>
+                        <td class="fw-semibold text-dark">${escapeHtml(item.studentName)}</td>
+                        <td>${escapeHtml(item.topicTitle)}</td>
+                        <td class="text-center fw-bold">${item.score}/${item.total}</td>
+                        <td class="text-end"><span class="badge ${pillClass}">${item.percentage}%</span></td>
+                    </tr>
+                `;
+            });
+            tableHtml += `</tbody></table></div>`;
+            historyList.innerHTML = tableHtml;
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, s => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+            }[s]));
+        }
+
+        // ============================================================================
+        // JAMB CBT COUNTDOWN TIMER (PROPORTIONAL: 180 Qs = 120 MINS => 40s / Q)
+        // ============================================================================
+        function formatTime(totalSeconds) {
+            const hrs = Math.floor(totalSeconds / 3600);
+            const mins = Math.floor((totalSeconds % 3600) / 60);
+            const secs = totalSeconds % 60;
+            return [hrs, mins, secs].map(v => String(v).padStart(2, "0")).join(":");
+        }
+
+        function updateTimerDisplay() {
+            if (timingMode === "untimed") {
+                jambTimerDisplay.textContent = "UNTIMED";
+                jambTimerDisplay.classList.remove("timer-warning");
+                return;
+            }
+            jambTimerDisplay.textContent = formatTime(examSecondsRemaining);
+            if (examSecondsRemaining <= 120 && examSecondsRemaining > 0 && !isReviewMode) {
+                jambTimerDisplay.classList.add("timer-warning");
+            } else {
+                jambTimerDisplay.classList.remove("timer-warning");
+            }
+        }
+
+        function startExamTimer(durationSeconds) {
+            stopExamTimer();
+            if (timingMode === "untimed") {
+                examSecondsRemaining = 0;
+                updateTimerDisplay();
+                return;
+            }
+            examSecondsRemaining = durationSeconds;
+            updateTimerDisplay();
+            examTimerInterval = setInterval(() => {
+                if (isReviewMode) {
+                    stopExamTimer();
+                    return;
+                }
+                examSecondsRemaining--;
+                updateTimerDisplay();
+                if (examSecondsRemaining <= 0) {
+                    stopExamTimer();
+                    autoSubmitOnTimeout();
+                }
+            }, 1000);
+        }
+
+        function stopExamTimer() {
+            if (examTimerInterval) {
+                clearInterval(examTimerInterval);
+                examTimerInterval = null;
+            }
+        }
+
+        function autoSubmitOnTimeout() {
+            const savedData = getSavedProgress();
+            const defaultName = (candidateNameInput.value.trim() || savedData.studentName || "UTME Candidate (Time Up)");
+            candidateNameInput.value = defaultName;
+            confirmModal.hide();
+            enterReviewMode(defaultName);
+        }
+
+        // ============================================================================
+        // BUILT-IN UTME CALCULATOR LOGIC
+        // ============================================================================
+        let calcExpression = "";
+        const calcScreen = document.getElementById("calcScreen");
+
+        document.querySelectorAll(".calc-key").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const val = btn.dataset.val;
+                if (val === "C") {
+                    calcExpression = "";
+                    calcScreen.value = "0";
+                } else if (val === "DEL") {
+                    calcExpression = calcExpression.slice(0, -1);
+                    calcScreen.value = calcExpression || "0";
+                } else if (val === "SQRT") {
+                    try {
+                        const num = parseFloat(calcExpression || calcScreen.value);
+                        if (num < 0) {
+                            calcScreen.value = "Error";
+                            calcExpression = "";
+                        } else {
+                            const res = Math.sqrt(num);
+                            calcExpression = String(Number(res.toFixed(6)));
+                            calcScreen.value = calcExpression;
+                        }
+                    } catch {
+                        calcScreen.value = "Error";
+                        calcExpression = "";
+                    }
+                } else if (val === "=") {
+                    try {
+                        if (!/^[0-9+\-*/.() ]+$/.test(calcExpression)) throw new Error("Invalid");
+                        const result = Function('"use strict";return (' + calcExpression + ')')();
+                        calcExpression = String(Number(result.toFixed(6)));
+                        calcScreen.value = calcExpression;
+                    } catch {
+                        calcScreen.value = "Error";
+                        calcExpression = "";
+                    }
+                } else {
+                    calcExpression += val;
+                    calcScreen.value = calcExpression;
+                }
+            });
+        });
+
+        // ============================================================================
+        // RANDOMIZED CROSS-TOPIC EXAM GENERATOR
+        // ============================================================================
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function startRandomizedExam() {
+            const candidateName = getActiveCandidateName();
+            if (!persistCandidateName(candidateName)) {
+                candidateNameInput.focus();
+                return;
+            }
+
+            const allQuestions = [];
+            subjectTopics.forEach(topic => {
+                topic.questions.forEach(qObj => {
+                    allQuestions.push({
+                        ...qObj,
+                        sourceTopic: topic.shortTitle
+                    });
+                });
+            });
+
+            const requested = randomCountSelect.value === "ALL"
+                ? allQuestions.length
+                : Math.min(parseInt(randomCountSelect.value, 10) || QUIZ_CONFIG.defaultRandomCount, allQuestions.length);
+
+            const picked = shuffleArray(allQuestions).slice(0, requested).map(qObj => {
+                if (!QUIZ_CONFIG.shuffleOptionsInRandomMode) return qObj;
+                const indexedOpts = qObj.options.map((optText, idx) => ({
+                    optText,
+                    isCorrect: idx === qObj.answer
+                }));
+                const shuffledOpts = shuffleArray(indexedOpts);
+                return {
+                    ...qObj,
+                    options: shuffledOpts.map(o => o.optText),
+                    answer: shuffledOpts.findIndex(o => o.isCorrect)
+                };
+            });
+
+            isRandomExamMode = true;
+            randomExamQuestions = picked;
+            currentQuestionIndex = 0;
+            userAnswers = new Array(picked.length).fill(null);
+            isReviewMode = false;
+
+            const examLabel = `Randomized Exam Set (${picked.length} Questions)`;
+            topicHeading.textContent = `${examLabel} — Mixed Across All Sections`;
+            jambCandidateLabel.innerHTML = `Candidate: <strong>${escapeHtml(candidateName)}</strong> &bull; <strong>${examLabel}</strong>`;
+            totalQuestionsBadge.textContent = `1 - ${picked.length}`;
+
+            scoreCard.classList.add("d-none");
+            submitQuizBtn.classList.remove("d-none");
+            retakeQuizBtn.classList.add("d-none");
+            retakeQuizBtn.innerHTML = `<i class="bi bi-arrow-clockwise me-1"></i>New Random Set`;
+            quizLegend.classList.remove("d-none");
+            reviewLegend.classList.add("d-none");
+            clearChoiceBtn.disabled = false;
+
+            startExamTimer(getProportionalSeconds(picked.length));
+            buildNavigatorGrid();
+            updateProgressCounter();
+            renderQuestion(0);
+            openQuizView();
+        }
+
+        function getActiveQuestions() {
+            return isRandomExamMode ? randomExamQuestions : subjectTopics[currentTopicIndex].questions;
+        }
+
+        function getActiveTopicTitle() {
+            return isRandomExamMode
+                ? `Randomized Exam (${randomExamQuestions.length} Qs)`
+                : subjectTopics[currentTopicIndex].title;
+        }
+
+        function getActiveTopicId() {
+            return isRandomExamMode ? "random_exam" : subjectTopics[currentTopicIndex].id;
+        }
+
+        // ============================================================================
+        // RENDER TOPIC SELECTOR & KEY POINT STUDY NOTES
+        // ============================================================================
+        function renderTopicSelector() {
+            const savedData = getSavedProgress();
+            const totalQsInBank = subjectTopics.reduce((sum, t) => sum + t.questions.length, 0);
+            const summaryEl = document.getElementById("totalBankSummary");
+            if (summaryEl) {
+                summaryEl.innerHTML = `<i class="bi bi-check2-circle text-success me-1"></i>${subjectTopics.length} Sections &bull; ${totalQsInBank} Total Questions`;
+            }
+
+            topicSelectorGrid.innerHTML = "";
+            subjectTopics.forEach((topic, idx) => {
+                const isSelected = idx === currentTopicIndex;
+                const bestPct = getBestTopicPercentage(topic.id, savedData.attempts);
+                const col = document.createElement("div");
+                col.className = "col-sm-6 col-lg-3";
+                col.innerHTML = `
+                    <button type="button" class="btn w-100 text-start p-3 rounded-3 border-2 ${isSelected ? 'btn-primary text-white border-primary shadow-sm' : 'btn-outline-secondary bg-white text-dark'}" data-topic-idx="${idx}">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge ${isSelected ? 'bg-warning text-dark' : topic.badgeClass}">${topic.questions.length} Qs &bull; ${getTimingLabel(topic.questions.length)}</span>
+                            ${bestPct !== null
+                                ? `<span class="badge ${isSelected ? 'bg-light text-success' : 'bg-success-subtle text-success'}">Best: ${bestPct}%</span>`
+                                : (isSelected ? '<i class="bi bi-check-circle-fill text-warning"></i>' : '')}
+                        </div>
+                        <div class="fw-bold small lh-sm mt-1">${topic.shortTitle}</div>
+                    </button>
+                `;
+                col.querySelector("button").addEventListener("click", () => selectTopic(idx, true));
+                topicSelectorGrid.appendChild(col);
+            });
+        }
+
+        function renderStudyNotesForTopic(topic) {
+            const propTimeStr = getTimingLabel(topic.questions.length);
+            noteTopicTitle.textContent = topic.title;
+            noteTopicSubtitle.textContent = `${topic.subtitle} (${timingMode === "untimed" ? "Untimed Practice" : "Pacing: " + propTimeStr})`;
+            bottomCtaTitle.textContent = `Ready for the ${topic.questions.length}-question CBT (${propTimeStr}) on ${topic.shortTitle}?`;
+            startQuizTopBtn.innerHTML = `Start ${topic.questions.length}-Question CBT (${propTimeStr}) <i class="bi bi-arrow-right-circle-fill ms-2"></i>`;
+
+            topicNotesContainer.innerHTML = "";
+            topic.notes.forEach(card => {
+                const col = document.createElement("div");
+                col.className = "col-md-6";
+                const listItems = card.points.map(pt => `<li>${pt}</li>`).join("");
+                const diagramHtml = card.diagram ? `<div class="diagram-box">${card.diagram}</div>` : "";
+                col.innerHTML = `
+                    <div class="note-section-card p-4">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="note-icon-box ${card.colorClass}">
+                                <i class="bi ${card.icon}"></i>
+                            </div>
+                            <h4 class="h6 fw-bold mb-0 text-dark">${card.title}</h4>
+                        </div>
+                        <ul class="note-list small text-secondary ps-3 mb-0">
+                            ${listItems}
+                        </ul>
+                        ${diagramHtml}
+                    </div>
+                `;
+                topicNotesContainer.appendChild(col);
+            });
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([topicNotesContainer]).catch(() => {});
+            }
+        }
+
+        // ============================================================================
+        // INITIALIZATION & TOPIC SWITCHING
+        // ============================================================================
+        function selectTopic(topicIdx, stayOnNotes = true) {
+            isRandomExamMode = false;
+            currentTopicIndex = topicIdx;
+            const topic = subjectTopics[currentTopicIndex];
+            const totalQs = topic.questions.length;
+
+            currentQuestionIndex = 0;
+            userAnswers = new Array(totalQs).fill(null);
+            isReviewMode = false;
+
+            topicHeading.textContent = `${topic.title} — CBT Assessment`;
+            updateCandidateBannerLabels();
+            totalQuestionsBadge.textContent = `1 - ${totalQs}`;
+
+            scoreCard.classList.add("d-none");
+            submitQuizBtn.classList.remove("d-none");
+            retakeQuizBtn.classList.add("d-none");
+            retakeQuizBtn.innerHTML = `<i class="bi bi-arrow-clockwise me-1"></i>Retake Current Section`;
+            quizLegend.classList.remove("d-none");
+            reviewLegend.classList.add("d-none");
+            clearChoiceBtn.disabled = false;
+
+            stopExamTimer();
+            examSecondsRemaining = getProportionalSeconds(totalQs);
+            updateTimerDisplay();
+
+            renderTopicSelector();
+            renderStudyNotesForTopic(topic);
+            buildNavigatorGrid();
+            updateProgressCounter();
+            renderQuestion(0);
+
+            if (stayOnNotes) {
+                openStudyNotesView();
+            } else {
+                startExamTimer(getProportionalSeconds(totalQs));
+                openQuizView();
+            }
+        }
+
+        function initQuiz() {
+            document.getElementById("subjectHeading").textContent = `SUBJECT: ${QUIZ_CONFIG.subjectTitle}`;
+            document.getElementById("selectorHeading").textContent = QUIZ_CONFIG.sectionSelectorHeading;
+            jambSubjectTab.innerHTML = `<i class="bi bi-journal-check"></i> ${QUIZ_CONFIG.subjectShort.toUpperCase()}`;
+
+            refreshProgressUI();
+            selectTopic(0, true);
+        }
+
+        function openStudyNotesView() {
+            stopExamTimer();
+            studyNotesSection.classList.remove("d-none");
+            quizMainSection.classList.add("d-none");
+            viewNotesBtn.classList.add("d-none");
+            switchTopicBtn.classList.add("d-none");
+            modeBadge.textContent = "Section Selection & Study Guide";
+            renderTopicSelector();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function openQuizView() {
+            studyNotesSection.classList.add("d-none");
+            quizMainSection.classList.remove("d-none");
+            viewNotesBtn.classList.remove("d-none");
+            switchTopicBtn.classList.remove("d-none");
+            if (timingMode === "untimed") {
+                modeBadge.textContent = "JAMB UTME CBT Simulator (Untimed)";
+            } else if (timingMode === "custom") {
+                modeBadge.textContent = `JAMB UTME CBT Simulator (${customSecondsPerQuestion}s/Question)`;
+            } else {
+                modeBadge.textContent = "JAMB UTME CBT Simulator (40s/Question)";
+            }
+            if (!isReviewMode && timingMode !== "untimed" && !examTimerInterval) {
+                startExamTimer(examSecondsRemaining || getProportionalSeconds(getActiveQuestions().length));
+            } else {
+                updateTimerDisplay();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // ============================================================================
+        // BUILD NAVIGATOR GRID & RENDER QUESTION
+        // ============================================================================
+        function buildNavigatorGrid() {
+            const activeQuestions = getActiveQuestions();
+            navigatorGrid.innerHTML = "";
+            activeQuestions.forEach((_, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "jamb-grid-btn";
+                btn.textContent = idx + 1;
+                btn.dataset.index = idx;
+                btn.setAttribute("aria-label", `Jump to Question ${idx + 1}`);
+                btn.addEventListener("click", () => renderQuestion(idx));
+                navigatorGrid.appendChild(btn);
+            });
+        }
+
+        function renderQuestion(index) {
+            const activeQuestions = getActiveQuestions();
+            const totalQs = activeQuestions.length;
+            currentQuestionIndex = index;
+            const qData = activeQuestions[index];
+            const selectedOption = userAnswers[index];
+
+            questionNumberBadge.textContent = `Question ${index + 1} of ${totalQs}`;
+            questionText.innerHTML = qData.q;
+
+            if (isRandomExamMode && qData.sourceTopic) {
+                questionSourceTopicBadge.textContent = qData.sourceTopic;
+                questionSourceTopicBadge.classList.remove("d-none");
+            } else {
+                questionSourceTopicBadge.classList.add("d-none");
+            }
+
+            if (qData.diagram) {
+                questionDiagramContainer.innerHTML = qData.diagram;
+                questionDiagramContainer.classList.add("passage-mode");
+                questionDiagramContainer.classList.remove("d-none");
+            } else {
+                questionDiagramContainer.innerHTML = "";
+                questionDiagramContainer.classList.remove("passage-mode");
+                questionDiagramContainer.classList.add("d-none");
+            }
+
+            optionsContainer.innerHTML = "";
+            qData.options.forEach((optText, optIdx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "jamb-option-btn";
+
+                if (!isReviewMode) {
+                    if (selectedOption === optIdx) btn.classList.add("selected");
+                    btn.addEventListener("click", () => handleOptionSelect(optIdx));
+                } else {
+                    btn.disabled = true;
+                    if (optIdx === qData.answer) {
+                        btn.classList.add("review-correct");
+                    } else if (selectedOption === optIdx && selectedOption !== qData.answer) {
+                        btn.classList.add("review-wrong");
+                    }
+                }
+
+                const radioCircle = document.createElement("span");
+                radioCircle.className = "jamb-radio-circle";
+
+                const letterSpan = document.createElement("span");
+                letterSpan.className = "jamb-option-letter";
+                letterSpan.textContent = `${optionLetters[optIdx]}.`;
+
+                const textSpan = document.createElement("span");
+                textSpan.className = "flex-grow-1";
+                textSpan.innerHTML = optText;
+
+                btn.appendChild(radioCircle);
+                btn.appendChild(letterSpan);
+                btn.appendChild(textSpan);
+
+                if (isReviewMode) {
+                    const icon = document.createElement("i");
+                    if (optIdx === qData.answer) {
+                        icon.className = "bi bi-check-circle-fill text-success fs-5 ms-2";
+                        btn.appendChild(icon);
+                    } else if (selectedOption === optIdx && selectedOption !== qData.answer) {
+                        icon.className = "bi bi-x-circle-fill text-danger fs-5 ms-2";
+                        btn.appendChild(icon);
+                    }
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            if (isReviewMode) {
+                reviewStatusBadge.classList.remove("d-none");
+                if (selectedOption === qData.answer) {
+                    reviewStatusBadge.className = "badge bg-success text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-check-circle me-1"></i>Correct';
+                } else if (selectedOption === null) {
+                    reviewStatusBadge.className = "badge bg-secondary text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-dash-circle me-1"></i>Unanswered';
+                } else {
+                    reviewStatusBadge.className = "badge bg-danger text-white px-3 py-1";
+                    reviewStatusBadge.innerHTML = '<i class="bi bi-x-circle me-1"></i>Incorrect';
+                }
+
+                explanationBox.classList.remove("d-none");
+                const correctLetter = optionLetters[qData.answer];
+                const userChoiceText = selectedOption !== null
+                    ? `You selected <strong>Option ${optionLetters[selectedOption]}</strong>.`
+                    : `You <strong>did not answer</strong> this question.`;
+                explanationText.innerHTML = `${userChoiceText} The correct answer is <strong>Option ${correctLetter}</strong>. <br><span class="text-dark mt-1 d-inline-block">${qData.explanation}</span>`;
+            } else {
+                reviewStatusBadge.classList.add("d-none");
+                explanationBox.classList.add("d-none");
+            }
+
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === totalQs - 1;
+            clearChoiceBtn.disabled = isReviewMode || selectedOption === null;
+
+            updateGridHighlights();
+
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise([questionText, optionsContainer, explanationBox]).catch(() => {});
+            }
+        }
+
+        function handleOptionSelect(optIdx) {
+            if (isReviewMode) return;
+            userAnswers[currentQuestionIndex] = optIdx;
+            updateProgressCounter();
+            renderQuestion(currentQuestionIndex);
+        }
+
+        function updateProgressCounter() {
+            const totalQs = getActiveQuestions().length;
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            answeredCounter.textContent = `${answeredCount} / ${totalQs} Answered`;
+        }
+
+        function updateGridHighlights() {
+            const activeQuestions = getActiveQuestions();
+            const gridButtons = navigatorGrid.querySelectorAll(".jamb-grid-btn");
+            gridButtons.forEach((btn, idx) => {
+                btn.classList.remove("active-q", "answered", "review-pass", "review-fail");
+                if (idx === currentQuestionIndex) btn.classList.add("active-q");
+
+                if (!isReviewMode) {
+                    if (userAnswers[idx] !== null) btn.classList.add("answered");
+                } else {
+                    if (userAnswers[idx] === activeQuestions[idx].answer) {
+                        btn.classList.add("review-pass");
+                    } else {
+                        btn.classList.add("review-fail");
+                    }
+                }
+            });
+        }
+
+        // ============================================================================
+        // SUBMISSION & REVIEW MODE
+        // ============================================================================
+        function enterReviewMode(studentName) {
+            stopExamTimer();
+            isReviewMode = true;
+            const activeQuestions = getActiveQuestions();
+            const totalQs = activeQuestions.length;
+            const topicTitle = getActiveTopicTitle();
+
+            let correctCount = 0;
+            activeQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answer) correctCount++;
+            });
+
+            const percentage = Math.round((correctCount / totalQs) * 100);
+
+            const now = new Date();
+            const formattedDate = now.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) +
+                " " + now.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+
+            saveAttemptToStorage({
+                studentName,
+                topicId: getActiveTopicId(),
+                topicTitle,
+                score: correctCount,
+                total: totalQs,
+                percentage,
+                date: formattedDate
+            });
+
+            submitQuizBtn.classList.add("d-none");
+            retakeQuizBtn.classList.remove("d-none");
+            clearChoiceBtn.disabled = true;
+            quizLegend.classList.add("d-none");
+            reviewLegend.classList.remove("d-none");
+            jambCandidateLabel.innerHTML = `Candidate: <strong>${escapeHtml(studentName)}</strong> &bull; REVIEW MODE`;
+
+            scoreCard.classList.remove("d-none");
+            document.getElementById("studentNameDisplay").textContent = studentName;
+            document.getElementById("scoreSubjectTopic").textContent = `${QUIZ_CONFIG.subjectShort} — ${topicTitle}`;
+            document.getElementById("actualScoreText").textContent = `${correctCount}/${totalQs}`;
+            document.getElementById("percentageText").textContent = `${percentage}%`;
+
+            const progressBar = document.getElementById("scoreProgressBar");
+            const gradeRemark = document.getElementById("gradeRemarkText");
+            progressBar.style.width = `${percentage}%`;
+            progressBar.setAttribute("aria-valuenow", percentage);
+
+            progressBar.classList.remove("bg-success", "bg-warning", "bg-danger");
+            gradeRemark.classList.remove("text-success", "text-warning", "text-danger");
+
+            if (percentage >= 70) {
+                progressBar.classList.add("bg-success");
+                gradeRemark.classList.add("text-success");
+                gradeRemark.textContent = "Excellent Distinction!";
+            } else if (percentage >= 50) {
+                progressBar.classList.add("bg-warning");
+                gradeRemark.classList.add("text-warning");
+                gradeRemark.textContent = "Credit / Good Effort";
+            } else {
+                progressBar.classList.add("bg-danger");
+                gradeRemark.classList.add("text-danger");
+                gradeRemark.textContent = "Needs Revision";
+            }
+
+            renderQuestion(0);
+        }
+
+        // ============================================================================
+        // EVENT LISTENERS & JAMB KEYBOARD SHORTCUTS
+        // ============================================================================
+        // Launch buttons for the selected set
+        startQuizTopBtn.addEventListener("click", () => {
+            openQuizView();
+        });
+
+        startQuizBottomBtn.addEventListener("click", () => {
+            openQuizView();
+        });
+
+        // Launch button for the randomized cross-set exam
+        startRandomQuizBtn.addEventListener("click", startRandomizedExam);
+
+        // Navigation back to Study Notes / Set Selection
+        viewNotesBtn.addEventListener("click", openStudyNotesView);
+        switchTopicBtn.addEventListener("click", openStudyNotesView);
+
+        // Progress history modal listeners
+        openHistoryBtn.addEventListener("click", () => {
+            renderHistoryModalContent();
+            historyModal.show();
+        });
+
+        clearHistoryBtn.addEventListener("click", () => {
+            try {
+                const data = getSavedProgress();
+                data.attempts = [];
+                localStorage.setItem(QUIZ_CONFIG.appId, JSON.stringify(data));
+                refreshProgressUI();
+                renderHistoryModalContent();
+            } catch (e) {
+                console.warn("Could not clear history:", e);
+            }
+        });
+
+        prevBtn.addEventListener("click", () => {
+            if (currentQuestionIndex > 0) renderQuestion(currentQuestionIndex - 1);
+        });
+
+        nextBtn.addEventListener("click", () => {
+            if (currentQuestionIndex < getActiveQuestions().length - 1) renderQuestion(currentQuestionIndex + 1);
+        });
+
+        clearChoiceBtn.addEventListener("click", () => {
+            if (isReviewMode) return;
+            userAnswers[currentQuestionIndex] = null;
+            updateProgressCounter();
+            renderQuestion(currentQuestionIndex);
+        });
+
+        openCalcBtn.addEventListener("click", () => calcModal.show());
+
+        saveCandidateNameBtn.addEventListener("click", () => {
+            if (persistCandidateName(candidateNameInput.value)) {
+                refreshProgressUI();
+            } else {
+                candidateNameInput.focus();
+            }
+        });
+
+        candidateNameInput.addEventListener("change", () => {
+            if (candidateNameInput.value.trim()) {
+                persistCandidateName(candidateNameInput.value);
+                refreshProgressUI();
+            }
+        });
+
+        // Timing Mode & Custom Seconds Event Listeners
+        timingModeSelect.addEventListener("change", () => {
+            timingMode = timingModeSelect.value;
+            if (timingMode === "custom") {
+                customSecondsWrapper.classList.remove("d-none");
+            } else {
+                customSecondsWrapper.classList.add("d-none");
+            }
+            updateTimingPreviewLabel();
+            renderTopicSelector();
+            renderStudyNotesForTopic(subjectTopics[currentTopicIndex]);
+            examSecondsRemaining = getProportionalSeconds(getActiveQuestions().length);
+            updateTimerDisplay();
+        });
+
+        customSecondsInput.addEventListener("input", () => {
+            const val = parseInt(customSecondsInput.value, 10);
+            if (Number.isFinite(val) && val >= 5) {
+                customSecondsPerQuestion = Math.min(val, 600);
+                updateTimingPreviewLabel();
+                renderTopicSelector();
+                renderStudyNotesForTopic(subjectTopics[currentTopicIndex]);
+                examSecondsRemaining = getProportionalSeconds(getActiveQuestions().length);
+                updateTimerDisplay();
+            }
+        });
+
+        submitQuizBtn.addEventListener("click", () => {
+            const totalQs = getActiveQuestions().length;
+            const answeredCount = userAnswers.filter(ans => ans !== null).length;
+            const candidateName = getActiveCandidateName() || "Candidate";
+            confirmProgressMessage.textContent = `Are you sure? You have answered ${answeredCount}/${totalQs} questions.`;
+            confirmCandidateNameDisplay.textContent = candidateName;
+            confirmSubjectDisplay.textContent = QUIZ_CONFIG.subjectShort;
+            confirmTopicDisplay.textContent = getActiveTopicTitle();
+            confirmModal.show();
+        });
+
+        confirmFinalSubmitBtn.addEventListener("click", () => {
+            const nameVal = getActiveCandidateName() || "Candidate";
+            confirmModal.hide();
+            enterReviewMode(nameVal);
+        });
+
+        retakeQuizBtn.addEventListener("click", () => {
+            if (isRandomExamMode) {
+                startRandomizedExam();
+            } else {
+                selectTopic(currentTopicIndex, false);
+            }
+        });
+
+        // Authentic JAMB UTME Keyboard Bindings (A/B/C/D, P/Left, N/Right, S)
+        document.addEventListener("keydown", (e) => {
+            if (quizMainSection.classList.contains("d-none")) return;
+            if (document.querySelector(".modal.show")) return;
+
+            const key = e.key.toUpperCase();
+            if (!isReviewMode && ["A", "B", "C", "D"].includes(key)) {
+                e.preventDefault();
+                handleOptionSelect(["A", "B", "C", "D"].indexOf(key));
+            } else if (key === "P" || e.key === "ArrowLeft") {
+                if (currentQuestionIndex > 0) renderQuestion(currentQuestionIndex - 1);
+            } else if (key === "N" || e.key === "ArrowRight") {
+                if (currentQuestionIndex < getActiveQuestions().length - 1) renderQuestion(currentQuestionIndex + 1);
+            } else if (key === "S" && !isReviewMode) {
+                e.preventDefault();
+                submitQuizBtn.click();
+            }
+        });
+
+        // Start application on page load
+        window.addEventListener("DOMContentLoaded", initQuiz);
+    </script>
+</body>
+</html>
